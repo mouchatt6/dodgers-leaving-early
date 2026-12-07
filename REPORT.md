@@ -2,7 +2,7 @@
 
 **Deployed URL:** https://dodgers-leaving-early.vercel.app (public; PDF at /paper.pdf)
 **Source:** https://github.com/mouchatt6/dodgers-leaving-early (private)
-Vercel project: `mc-personal2/dodgers-leaving-early` (account `mouchatt6`), deployed with the Vercel CLI from the local repo (not connected to GitHub).
+Vercel project: `mc-personal2/dodgers-leaving-early` (account `mouchatt6`), connected to the GitHub repo: every push to `main` deploys to production, and other branches get preview URLs.
 
 ## Run locally
 ```bash
