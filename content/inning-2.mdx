@@ -1,0 +1,60 @@
+We model the decision as a general-sum game with three players.
+
+### Players and strategies
+
+- **Players.** Fan 1, Fan 2 and Fan 3. Each player stands for a third of the crowd, so “one player leaves” means “a third of the crowd leaves.”
+- **Pure strategies.** Each fan has two: $L$, leave in the 7th inning, and $S$, stay to the end. The fans choose simultaneously and independently.
+- **Mixed strategies.** Fan $i$ plays $q_i L + (1 - q_i) S$ with $0 \le q_i \le 1$. Over many games $q_i$ is how often the fan leaves early; in a single game it is the chance the fan leaves. We treat each third as a bloc whose members move together, so $q_i$ is the chance that the bloc leaves.
+
+A profile is written $(q_1, q_2, q_3)$, so $(1, 0, 0)$ means Fan 1 leaves and the other two stay. Payoffs are in utils and written as triples $(U_1, U_2, U_3)$.
+
+### Parameters and the two payoff rules
+
+Three quantities drive everything:
+
+- $V$, the value of watching the rest of the game: $6$, $3$ or $1$ depending on the score.
+- $T$, the post-game traffic cost paid by everyone who stays: $6$.
+- $t(k)$, the early-traffic cost paid by each leaver when $k$ fans leave: $t(1) = 1$, $t(2) = 4$, $t(3) = 7$.
+
+Let $k$ be the number of fans who play $L$, counting the fan in question. Then:
+
+- If Fan $i$ stays, $U_i = V - T$, whatever the others do.
+- If Fan $i$ leaves, $U_i = -t(k)$.
+
+<Figure id="figure-1" title="One fan's payoff" caption="Payoff of one fan as a function of what the other two do (paper Table 2).">
+
+<OwnPayoffTable />
+
+</Figure>
+
+<Figure id="figure-2" title="The full payoff table" caption="Payoffs (U1, U2, U3) for every profile of pure strategies, one 2 x 2 table for each strategy of P3 (paper Table 3).">
+
+<PayoffTable />
+
+</Figure>
+
+<Note>
+
+Utils are not observable. The numbers are chosen to match the order of a fan’s preferences: an empty road is better than the post-game jam, and the early road gets worse with every additional third of the crowd that uses it.
+
+</Note>
+
+### The score as a chance move
+
+How much a fan values the rest of the game depends on the score. We model this with a chance move: Fortuna, the goddess of luck, moves first and picks the state of the game in the 7th inning. All fans see the state and then play the game above with the matching $V$.
+
+<Figure id="figure-3" title="The three score states" caption="The chance move: value of the rest of the game and its probability in each state. The probabilities are illustrative (paper Table 4).">
+
+<StateTable />
+
+</Figure>
+
+Since the fans know the state before they choose, each state is a separate game, and we solve the three games one at a time. With $T = 6$, staying pays $V - T = 0$ in a close game, $-3$ in an ordinary game and $-5$ in a blowout.
+
+### Assumptions
+
+- **The game is symmetric.** All three fans have the same strategies and the same payoff rules, so renaming the fans does not change the game.
+- **Leaving alone beats the post-game jam.** That is, $t(1) < T$.
+- **Early traffic gets worse with crowding.** That is, $t(1) < t(2) < t(3)$.
+- **Simplification.** Fans who leave early do not reduce the post-game traffic for those who stay, so $T$ is a constant. The paper returns to this in its limitations.
+- **The early exit is a bottleneck.** One third of the crowd fits through it without a queue, and each further third adds a long queue. We set $t(3)$ slightly above $T$ because fewer lanes and less traffic control are in place before the final out.

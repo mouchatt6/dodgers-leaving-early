@@ -13,3 +13,16 @@
 
 ## Run decisions
 - The user added `paper/math_167_final_project_v2.0.pdf` and `paper/nash_field_{ordinary,blowout}.png` (the PNGs sit in `paper/`, not `paper/figures/`). The PDF text contains the final edits (the §7 "Mixing pays more" wording, no TODO), so it is copied unchanged to `public/paper.pdf` and no recompile is needed. The PNGs are the visual reference for the recomputed SVG field figure; they are not embedded (kickoff answer).
+- No Tailwind: plain CSS with tokens.css + CSS Modules keeps the theme in one place and avoids fighting the SVG art.
+- MDX has no frontmatter; section metadata lives in `src/data/sections.ts`.
+- remark-gfm added so MDX can use simple tables; paper tables are still React figure components computed from the library.
+- Code appendix is highlighted at build time with shiki (no client JS, no CDN).
+- Static figure tables (Tables 2, 3, 4, 7, 8, 9, 10) are orchestrator components in `src/components/figures/`, computed from `src/lib` so no number is hand-typed.
+- `bestResponseStep`: the player with the largest positive gain switches, lowest index on ties. It's deterministic so the presenter demo is repeatable.
+- Rotating-signal policy: the expected sum is computed from the paper's printed state values (0, −7, −12). The paper prints no expected total for it, so the site labels it as computed.
+- Spec vs paper (the paper wins): CLAUDE.md's "single-bus transit" becomes the paper's wording ("a bus service from Union Station exists … no rail connection"). The bottleneck framing is cited to the §3.3 assumption plus the §2.2 mention.
+- FAQ calibration plan (minutes of delay, lot-clearing time, stated-preference survey, score margins) is NOT in the paper. It is framed as how one *would* calibrate and labeled "the paper does not carry this out".
+- FAQ "one fan vs the rest": the paper is silent, so the answer argues from the model's structure and is flagged in a Note.
+- Correlated-signal obedience check (−3 vs −5 when told to leave; a −5/−5 tie when told to stay, with uniformly chosen groups) is our derivation, labeled as such. Orchestrator verified it by hand.
+- `sabr` in refs.bib is not cited in main.tex, so it is left out of References.
+- Inning 3 reader-facing title: "Play it out: crowd and traffic".

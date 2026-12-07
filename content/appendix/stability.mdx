@@ -1,0 +1,40 @@
+### The map
+
+The proof that every finite game has a Nash equilibrium <Cite k="nash" /> uses a map $\mathcal{B}$ that moves each player’s weight toward a pure strategy that would improve their payoff. In our notation it sends $q_i$ to
+
+$$
+q_i' = \frac{q_i + c_{i,L}}{1 + c_{i,L} + c_{i,S}},
+$$
+
+where $c_{i,L}$ and $c_{i,S}$ are fan $i$’s gains from switching to $L$ or $S$. Its fixed points are exactly the Nash equilibria.
+
+The field below shows the displacement $D = \mathcal{B}(q) - q$, with all non-zero vectors drawn at the same length to show the structure. Since the cube of profiles is three-dimensional, the figure shows the square of profiles in which Fans 1 and 2 use the same $q$. Two fans with the same $q$ face the same situation, so $\mathcal{B}$ maps this square to itself.
+
+<Figure id="figure-10" title="Displacement field of the Nash map" caption="Displacement field of B on the square q1 = q2 for the ordinary game and the blowout. Dots mark the Nash equilibria that lie in the square (paper Section 5.5, recomputed for this site).">
+
+<NashField />
+
+</Figure>
+
+In the ordinary game the vectors on the left of the square point to the PNE $(0, 0, 1)$, and the vectors near the fully mixed equilibrium point away from it along one direction. The partly mixed equilibrium looks attracting in the figure, but only because the square keeps Fans 1 and 2 equal.
+
+### The experiment
+
+To test all directions, the authors moved each equilibrium by a random amount of at most $0.03$ in each coordinate, applied $\mathcal{B}$ $20{,}000$ times, and recorded whether the profile came back to within $0.01$ of the equilibrium. They did this $20$ times for each of the fourteen equilibria of the ordinary game and the blowout.
+
+- Every pure equilibrium came back in all $20$ trials.
+- No mixed equilibrium, partly or fully mixed, came back in any trial.
+
+### Why mixed equilibria fall apart
+
+Take $(\tfrac23, \tfrac23, 0)$ in the ordinary game. With Fan 3 staying, Fan 2’s expected payoff from leaving is $-1 - 3q_1$, which equals the payoff $-3$ from staying only at $q_1 = \tfrac23$. If Fan 1 leaves slightly more often, Fan 2 does better by staying and lowers $q_2$. This raises Fan 1’s payoff from leaving, $-1 - 3q_2$, so Fan 1 raises $q_1$ further. The two keep moving apart until the profile reaches the PNE $(1, 0, 0)$.
+
+At a PNE the preferences are strict, so a small change in the other fans’ $q$ does not change any best response.
+
+### Blocs versus one crowd
+
+This result treats the three players as three distinct groups that each act as a bloc, for example three sets of parking lots.
+
+If the fans are instead interchangeable members of one crowd and $q$ is the share who leave, the relevant dynamic is single-population. Then the expected gain from leaving is $2 - 6q$ in the ordinary game and $4 - 6q$ in the blowout. The symmetric equilibrium $q = \tfrac13$ (respectively $\tfrac23$) is the unique evolutionarily stable state, and the crowd moves to it from any starting point.
+
+In both readings the same share of the crowd leaves early: one third in an ordinary game and two thirds in a blowout. What differs is whether the same fans leave every time, and only the bloc reading can say that.

@@ -1,0 +1,21 @@
+Pick a score state, decide which sections stay and which leave, and play the 8th and 9th. Leaving sections empty out in the 7th and their cars stream onto the early-exit road. After the final out the stayers’ cars fill the main exit and form the jam.
+
+The scoreboard shows each section’s payoff and whether it would gain by switching. When nobody gains by switching, the profile is a Nash equilibrium. “Let the crowd adjust” lets one section switch at a time until that happens.
+
+<Figure id="figure-4" title="Crowd and traffic simulation" caption="Interactive: the paper's game played out on the stadium. Payoffs follow the stayer rule V - T and the leaver rule -t(k) (paper Section 3.2). The animation is illustrative and not to scale.">
+
+<CrowdSim />
+
+</Figure>
+
+<Note>
+
+The defaults are the paper’s illustrative numbers: $T = 6$, $t = (1, 4, 7)$, and $V = 6, 3, 1$. They have not been measured. The “advanced” toggle lets you change them.
+
+</Note>
+
+Things to try:
+
+- In the close game, make everyone stay and then try switching one section to Leave. It never pays.
+- In the ordinary game, one leaver gets $-1$ while the stayers get $-3$. A second leaver would get $-4$, which is worse than staying, so one section leaves.
+- In the blowout, a stayer beside a single leaver does better by leaving ($-4$ against $-5$). A third leaver would get $-7$, so two leave.

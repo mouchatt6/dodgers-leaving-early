@@ -1,0 +1,23 @@
+The stadium can supply coordination without changing any payoff. A correlated equilibrium is one where a signal privately tells each group what to do and no group gains by disobeying.
+
+### Ordinary game
+
+Following a rotating signal that picks which group leaves is an equilibrium, since no fan gains by leaving out of turn. It only selects among equilibria that already exist, which makes it the cheapest of the policies.
+
+### Blowout
+
+A signal that privately tells one group or two groups to leave, each with probability $\tfrac12$, is also a correlated equilibrium. It raises the expected sum from $-13$, the best Nash total, to $-12$. So coordination can do better than any Nash equilibrium.
+
+The $-12$ is the average of the one-leaver total ($-11$) and the two-leaver total ($-13$).
+
+### A check by hand
+
+<Note>
+
+This check is ours, not spelled out in the paper. It assumes the groups told to leave are chosen uniformly at random.
+
+</Note>
+
+A group told to leave learns that exactly one group leaves with probability $\tfrac13$ and two leave with probability $\tfrac23$. Obeying gives $\tfrac13(-1) + \tfrac23(-4) = -3$, and staying gives $-5$, so it obeys.
+
+A group told to stay learns that one group leaves with probability $\tfrac23$ and two with probability $\tfrac13$. Staying gives $-5$. Leaving would give $\tfrac23(-4) + \tfrac13(-7) = -5$. It is indifferent, so obeying is a best response.

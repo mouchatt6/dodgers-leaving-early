@@ -1,0 +1,49 @@
+<Faq q="Why three players, and not one fan against the rest of the crowd?">
+
+In the paper, each player stands for a third of the crowd, so the model has the structure of a three-player Game of Chicken: a fan wants to leave only if the others stay. The paper’s aim is a fully solvable version that fits the tools of the course.
+
+Three players give three distinct crowding levels, $t(1) < t(2) < t(3)$, and so three different outcomes in pure equilibrium: nobody, one third or two thirds of the crowd leaves. That is what lets a close game, an ordinary game and a blowout each land in a different regime.
+
+The paper also states the cost of this choice: three players stand for tens of thousands, so the share of the crowd that leaves can only be $0$, $\tfrac13$, $\tfrac23$ or $1$ in a pure equilibrium.
+
+<Note>
+
+The paper does not compare its model with a one-fan-against-the-rest version. The reasons above are what follows from the model as written.
+
+</Note>
+
+</Faq>
+
+<Faq q="Where do V, T and t(k) come from?">
+
+They are illustrative. The paper chose them to respect the order of a fan’s preferences (an empty road beats the post-game jam, and the early road gets worse with each extra third of the crowd), to put each score state in a distinct regime, and to avoid ties where $T - V$ equals some $t(k)$. They have not been measured: the paper found no measurements of how many fans leave early or how long the lots take to clear.
+
+The paper says that a future survey or traffic measurement could replace them. One way to do this, which the paper does not carry out, would be to measure everything in minutes of delay: lot-clearing time for $T$, queue time on the early exit for $t(k)$, a stated-preference survey for $V$, and historical score margins for the state probabilities.
+
+The number of leavers in a pure equilibrium depends only on where $T - V$ falls among the $t(k)$, so it would survive any calibration that keeps the same order and avoids ties.
+
+</Faq>
+
+<Faq q="Why is t(3) larger than T?">
+
+The paper treats the early exit as a bottleneck. One third of the crowd fits through without a queue, and each further third adds a long queue. It sets $t(3) = 7$ slightly above $T = 6$ because fewer lanes and less traffic control are in place before the final out.
+
+So if everyone leaves, the early road is worse than the post-game jam. Since $V > 0$, we also have $T - V < T < t(3)$, which is why no state in the base model lands in the three-leaver regime.
+
+</Faq>
+
+<Faq q="What changes with more players?">
+
+The paper only sketches this. A model with more players, and the early-traffic cost scaled to the same range, keeps the same shares of leavers. But each leaver then also slows other leavers, so too many fans leave early in ordinary games as well as in blowouts, not only in blowouts.
+
+The paper does not solve a larger model.
+
+</Faq>
+
+<Faq q="What does the repeated game add?">
+
+The most beneficial equilibrium of an ordinary game is unfair in a single game: one fan leaves and gets $-1$ while the other two get $-3$. If the same groups meet again, with probability $w$ of another round, they can take turns. Each fan then averages $-\tfrac73$, better than the $-3$ of the symmetric equilibrium.
+
+In a blowout, taking turns at the two-leaver equilibrium averages $-\tfrac{13}{3}$ for any $w$. Taking turns at the one-leaver profile averages $-\tfrac{11}{3}$ but needs a threat of punishment. With the punishment described in the paper, it holds when $w^3 + 4w^2 - 1 \ge 0$, that is $w \ge 0.473$. Here $w$ is the chance that the same groups meet again in another blowout, so the chance of another blowout together must be at least about $47\%$.
+
+</Faq>

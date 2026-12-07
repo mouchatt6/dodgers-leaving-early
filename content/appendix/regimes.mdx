@@ -1,0 +1,34 @@
+The base values are illustrative. The number of leavers in a pure equilibrium does not depend on them, only on where the cost of staying, $T - V$, falls among the early-traffic costs.
+
+### The PNE condition
+
+A profile with $k$ leavers is a PNE when
+
+- no leaver prefers to stay: $t(k) \le T - V$, and
+- no stayer prefers to leave: $T - V \le t(k+1)$.
+
+With $t(1) < t(2) < t(3)$ this gives four regimes (see the regime table in the 4th inning): $T - V < t(1)$ gives $0$ leavers, $t(1) < T - V < t(2)$ gives $1$, $t(2) < T - V < t(3)$ gives $2$, and $T - V > t(3)$ gives $3$. At the base values the close game ($T - V = 0$), the ordinary game ($T - V = 3$) and the blowout ($T - V = 5$) fall in the first three rows. No state falls in the last.
+
+### Ties
+
+If $T - V$ is exactly equal to some $t(k)$, a fan is indifferent at a pure profile and the game has a continuum of equilibria. The final values should avoid such ties.
+
+### General $t$ in the mixed case
+
+For a fan who mixes, the indifference condition is
+
+$$
+\mathbb{E}\bigl[t(1 + m)\bigr] = T - V,
+$$
+
+where $m$ is the number of the other two fans who leave. When all three mix, the cross term $q_2 q_3$ has coefficient $t(1) - 2t(2) + t(3)$. It is zero for evenly spaced $t$, as in the base values, which makes the condition linear and gives $q = (T - V - 1)/6$. For other values the condition is quadratic, and the program in the code panel solves it that way.
+
+### One leaver or two?
+
+The group sum with $k$ leavers is $k(-t(k)) + (3 - k)(V - T)$. One leaver is better for the group than two exactly when
+
+$$
+T - V < 2t(2) - t(1).
+$$
+
+With our evenly spaced $t$ this covers the whole two-leaver regime. The welfare comparisons therefore depend on the values, not only on the order.

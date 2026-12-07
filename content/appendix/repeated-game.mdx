@@ -1,0 +1,43 @@
+The most beneficial equilibrium is unfair in a single game. Suppose the game is repeated, with probability $w$ of another round after each round, so that round $n$ carries weight $w^n$, as in the analysis of the repeated Prisoner’s Dilemma <Cite k="axelrod" />. Season-ticket holders are in this position.
+
+### Ordinary game
+
+Suppose the fans take turns being the one who leaves. Each fan gets $-1, -3, -3$ over three games, an average of $-\tfrac73$. That is better than the $-3$ of the symmetric equilibrium, and the same for everyone.
+
+<Note>
+
+This is exactly so on average. With $w < 1$, the fan who leaves first does slightly better.
+
+</Note>
+
+Every round is itself a PNE, so no fan gains by deviating in any round and the arrangement holds for every $w$.
+
+### Blowout
+
+Taking turns at the PNE with two leavers gives each fan an average of $-\tfrac{13}{3}$ for every $w$.
+
+Taking turns at the profile with one leaver gives $-\tfrac{11}{3}$, but a fan who is supposed to stay can get $-4$ instead of $-5$ by leaving. So suppose the fans retaliate: after a deviation they switch for good to the pure equilibrium in which the deviator is the one who stays, which gives the deviator $-5$ per round. This punishment is itself a pure equilibrium, so it is stable in the sense of the stability panel.
+
+The fan with the most to gain is the one who has just had a turn and faces $-5, -5, -1$. That fan’s payoff from following the arrangement is
+
+$$
+F = \frac{-5 - 5w - w^2}{1 - w^3},
+$$
+
+and the payoff from deviating is
+
+$$
+C = -4 - \frac{5w}{1 - w}.
+$$
+
+The condition $F \ge C$ simplifies to
+
+$$
+w^3 + 4w^2 - 1 \ge 0,
+$$
+
+which holds for $w \ge 0.473$. Here $w$ is the chance that the same groups meet again in another blowout.
+
+### Takeaway
+
+Fans who expect to meet again can share the benefit of leaving early fairly, and in a blowout they can also avoid the loss found in the welfare comparison, as long as the chance of another blowout together is at least about $47\%$.

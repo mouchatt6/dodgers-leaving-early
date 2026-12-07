@@ -1,0 +1,71 @@
+All equilibria below were found by hand and cross-checked by a short Python program that takes $(V, T, t(1), t(2), t(3))$ as inputs. For $V = 3$ the program’s output agrees with the hand solution.
+
+### Pure equilibria
+
+A profile is a pure Nash equilibrium (PNE) when every fan’s strategy is a best response to the other two.
+
+- **Close game.** Staying pays $V - T = 0$, which beats even leaving alone ($-1$). $S$ is a strictly dominant strategy, so the only equilibrium is that everyone stays, with payoffs $(0, 0, 0)$. There is no mixed equilibrium to look for.
+- **Ordinary game.** Staying pays $-3$. Leaving beats that only for a fan who leaves alone, so the PNE are the three profiles with exactly one leaver: $(1,0,0)$, $(0,1,0)$, $(0,0,1)$. The leaver gets $-1$ and the two stayers get $-3$. This is a three-player Game of Chicken: each fan wants to do the opposite of the others.
+- **Blowout.** Staying pays $-5$, so leaving is worth it even with one other leaver ($-4$). The PNE are the three profiles with exactly two leavers: $(1,1,0)$, $(1,0,1)$, $(0,1,1)$. The leavers get $-4$ and the stayer gets $-5$.
+
+### Mixed equilibria
+
+By the equilibrium principle, a fan who mixes must be indifferent between $L$ and $S$. Staying always pays $V - T$, so for a mixing fan the expected payoff from leaving must equal $V - T$.
+
+- **One fan pure, two mix.** If P3 stays, P2 is indifferent when $-1 - 3q_1 = V - T$. In the ordinary game this gives $q_1 = q_2 = \tfrac23$, a Nash equilibrium with payoffs $(-3,-3,-3)$. In the blowout it would need $q_1 = \tfrac43 > 1$, so there is none. If P3 leaves, the condition is $-4 - 3q_1 = V - T$: in the ordinary game $q_1 = -\tfrac13 < 0$, so there is none, and in the blowout $q_1 = \tfrac13$, giving $(\tfrac13, \tfrac13, 1)$ with payoffs $(-5,-5,-3)$.
+- **Two fans pure, one mixes.** The mixer faces a fixed number of leavers, so $-t(1+m)$ would have to equal $V - T$. With the base values these are never equal, so there is no equilibrium of this kind.
+- **All three mix.** For P1 the indifference condition expands to a constant $1$, a coefficient $3$ on $q_2$ and on $q_3$, and a coefficient on $q_2 q_3$ of $t(1) - 2t(2) + t(3) = 1 - 8 + 7 = 0$.
+
+For all three mixing, the system becomes
+
+$$
+q_2 + q_3 = q_1 + q_3 = q_1 + q_2 = \frac{T - V - 1}{3},
+$$
+
+so $q_1 = q_2 = q_3$ and
+
+$$
+q = \frac{T - V - 1}{6}.
+$$
+
+That gives $q = \tfrac13$ in the ordinary game, with payoffs $(-3,-3,-3)$, and $q = \tfrac23$ in the blowout, with payoffs $(-5,-5,-5)$.
+
+<Note>
+
+The formula for $q$ is linear only because our $t(k)$ are evenly spaced, which makes the $q_2 q_3$ coefficient $t(1) - 2t(2) + t(3)$ zero. For other values the condition is quadratic, and the paper’s program solves it that way.
+
+</Note>
+
+<Figure id="figure-5" title="Every Nash equilibrium" caption="All Nash equilibria for T = 6 and t = (1, 4, 7). Equilibria that differ only by renaming the fans are listed once, with the number of copies (paper Table 7).">
+
+<EquilibriaTable />
+
+</Figure>
+
+### Safety value and why mixing gains nothing
+
+The safety value of a fan is the largest payoff the fan can guarantee against any behaviour of the other two. If a fan leaves with probability $p$, the worst case is two other leavers, so the guaranteed payoff is $f(p) = -7p + (1 - p)(V - T)$. In all three states $V - T > -7$, so $f$ is largest at $p = 0$. The safety strategy is to stay, and the safety value is $V - T$: $0$ in the close game, $-3$ in the ordinary game and $-5$ in the blowout.
+
+By the indifference condition, every fan who mixes gets exactly $V - T$, the same as a fan who ignores the others and always stays. In a mixed equilibrium the fans who leave early use up the whole advantage of leaving early.
+
+Only a fan who plays a pure strategy can get more than the safety value: the single leaver in the ordinary game ($-1$ against $-3$), the two leavers in the blowout ($-4$ against $-5$), and the fan who leaves for sure in the blowout’s partly mixed equilibria ($-3$ against $-5$).
+
+### Symmetry
+
+The three fans have the same strategies and payoff rules, so renaming the fans is a symmetry of the game. Equilibria therefore come in families: in the ordinary game the seven equilibria form three families, three pure, three partly mixed and one fully mixed. Nash <Cite k="nash" /> proved that every finite game has an equilibrium its symmetries leave unchanged. Here that is one where all three fans do the same thing: $(0,0,0)$ in the close game, $(\tfrac13,\tfrac13,\tfrac13)$ in the ordinary game and $(\tfrac23,\tfrac23,\tfrac23)$ in the blowout.
+
+The pure equilibria are not symmetric. The game does not say which fan gets which role, and that is the source of the coordination problem in the next inning.
+
+### Where the boundaries are
+
+The base values are illustrative, but the number of leavers in a pure equilibrium does not depend on them. It depends only on where the cost of staying, $T - V$, falls among the early-traffic costs. A profile with $k$ leavers is a PNE when no leaver prefers to stay, $t(k) \le T - V$, and no stayer prefers to leave, $T - V \le t(k+1)$. With $t(1) < t(2) < t(3)$ this gives four regimes.
+
+<Figure id="figure-6" title="Regimes" caption="Number of leavers in a pure equilibrium as a function of T - V (paper Table 9).">
+
+<RegimeTable />
+
+</Figure>
+
+Whatever values a future survey or traffic measurement gives, each game state falls into one row. If $T - V$ is exactly equal to some $t(k)$, a fan is indifferent at a pure profile and the game has a continuum of equilibria, so the final values should avoid such ties.
+
+For more on regimes, the stability experiment and repeated play, open the appendix panels at the bottom of the page.

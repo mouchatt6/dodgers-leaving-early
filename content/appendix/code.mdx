@@ -1,0 +1,5 @@
+The equilibria were found by a short Python program that follows the hand method and uses exact fractions, except for the square root in the quadratic case. It takes $(V, T, t(1), t(2), t(3))$ as inputs, so any other set of numbers can be run the same way.
+
+The program splits into cases: each fan either plays $S$, plays $L$, or mixes, which gives $3^3 = 27$ cases. As a numerical cross-check it evaluates every fan’s gain from deviating on a grid of $61^3$ profiles covering the cube $0 \le q_1, q_2, q_3 \le 1$. At every grid point more than $0.05$ away from the listed equilibria, the largest gain is about $0.03$ or more. This is a cross-check on a completed list that follows from the case analysis, not a proof.
+
+The listings define the game, test whether a profile is a Nash equilibrium, find all equilibria, and apply the map $\mathcal{B}$. In the code, `T` is a triple: the post-game cost for one, two or three stayers. In the base model the three entries are equal.

@@ -1,0 +1,58 @@
+The stadium cannot choose the fans’ strategies, but it can change the payoffs. The regimes show what matters: the number of early leavers depends on where $T - V$ falls among $t(1) < t(2) < t(3)$. A policy changes behaviour only by moving $T - V$ or the $t(k)$ across one another.
+
+The paper compares the base values with three changes of the same size, $1.5$ utils. The size is chosen so that no state lands on a tie.
+
+<Figure id="figure-8" title="Effect of each policy" caption="Leavers in a pure equilibrium and best group sum per state, and the expected sum using probabilities 0.3, 0.5 and 0.2 (paper Table 10).">
+
+<PolicyTable />
+
+</Figure>
+
+### Raising $V$ or lowering $T$
+
+Fireworks, concerts or player appearances after the final out give fans a reason to stay that does not depend on the score. In the model this raises $V$ in every state. With $V$ higher by $1.5$, the cost of staying in a blowout falls from $5$ to $3.5$, below $t(2) = 4$, and the pure equilibria change from two leavers to one. Every fan who stays also gains $1.5$ directly. The expected sum rises from $-6.10$ to $-2.25$, the largest improvement in the table.
+
+More exit lanes, better traffic control or more fans on the bus lower $T$. Since staying pays $V - T$, lowering $T$ by $1.5$ has exactly the same effect in this model. They differ only in cost: a post-game event has to be paid for every night, while a faster exit is paid for once.
+
+### Closing exits until the final out
+
+If this slows every early leaver by $1.5$, then $t = (2.5, 5.5, 8.5)$. A blowout again changes from two leavers to one, because a second leaver would now get $-5.5$, worse than the $-5$ from staying. But the fans who do leave pay more. The best sum improves slightly in a blowout, from $-13$ to $-12.5$, and gets worse in an ordinary game, from $-7$ to $-8.5$. Since ordinary games are the most likely, the expected sum falls from $-6.10$ to $-6.75$.
+
+<Note>
+
+At the base probabilities a blunt closure leaves the fans worse off. This ranking uses the illustrative probabilities: a blanket closure would beat the base values only if blowouts were more than three times as likely as ordinary games. Changes of equal size in utils are also not changes of equal cost.
+
+</Note>
+
+### Capping the early exit
+
+The loss in a blowout comes from the second leaver, so a better policy slows the early exit only when it is crowded. Suppose a limited number of exit lanes are open before the final out, enough for one third of the crowd to leave freely but not for two thirds. Then $t(1)$ is unchanged and $t(2)$ rises, say to $5.5$.
+
+In a blowout the pure equilibria now have one leaver and the sum is $-11$, the best the fans can reach as a coalition. The other two states do not change. No fan actually pays the higher cost in a pure equilibrium, because the prospect of the crowded exit is what keeps the second third in their seats.
+
+<Note>
+
+This needs the cap to raise $t(2)$ by more than $1$ util. A smaller increase leaves two leavers in a blowout and makes both worse off. The total rises, but not every fan gains: the fan who would have been the second leaver goes from $-4$ to $-5$.
+
+</Note>
+
+### A rotating signal
+
+The stadium can supply the missing coordination without changing any payoff, for example by giving a different group of parking lots an early-exit lane each night. In an ordinary game, following such a signal is an equilibrium, since no fan gains by leaving out of turn. Such a signal is a correlated equilibrium. In an ordinary game it only selects among equilibria that already exist, which makes it the cheapest of the policies.
+
+In a blowout it can do more. A signal that privately tells one group or two groups to leave, each with probability $\tfrac12$, is also a correlated equilibrium, and it raises the expected sum from $-13$ to $-12$. Coordination can do better than any Nash equilibrium.
+
+### Try it
+
+<Figure id="figure-9" title="Policy what-if" caption="Interactive: toggle one policy at a time against the base model. State probabilities default to 0.3 / 0.5 / 0.2 (illustrative). Numbers follow paper Table 10 and Sections 6.1 to 6.4.">
+
+<PolicyWhatIf />
+
+</Figure>
+
+### Recommendation
+
+- Raising $V$ or lowering $T$ helps in every state and has the largest effect.
+- Closing exits across the board does not pay at the base probabilities.
+- Limiting the capacity of the early exit, if the limit is strict enough, removes the excess leaving in blowouts and raises the fans’ total payoff.
+- A rotating early-exit signal makes the best equilibrium fair.
