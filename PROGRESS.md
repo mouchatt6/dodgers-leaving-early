@@ -18,8 +18,8 @@
 - Verified: build OK, no console errors, no external requests.
 - mdx-components.tsx currently has local STUBS for CrowdSim/PolicyWhatIf (uncommitted); the real version is the committed one minus stubs — restore `import { CrowdSim, PolicyWhatIf } from '@/components/interactives'` once interactives lands.
 - interactives: DONE. CrowdSim (figure-4), PolicyWhatIf (figure-9) wired; e2e smoke 2/2 pass on '/'; no horizontal overflow at 1440/390.
-## Phase 2.5 — ai-design-check (new agent, user request): IN PROGRESS — runs after assembly, before QA
-## Phase 3 — QA: pending
+## Phase 2.5 — ai-design-check: DONE (report qa/DESIGN-CHECK.md). Also fixed: Reveal never firing on tall innings at 390px; KaTeX CSS/renderer version mismatch. — runs after assembly, before QA
+## Phase 3 — QA: IN PROGRESS (qa-reviewer)
 ## Phase 4 — Fix loop: pending
 ## Phase 5 — Deploy: pending
 
