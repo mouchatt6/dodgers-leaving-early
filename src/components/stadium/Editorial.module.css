@@ -1,5 +1,5 @@
 .inning {
-  margin: var(--sp-8) 0 var(--sp-5);
+  margin: var(--sp-7) 0 var(--sp-4);
 }
 
 .linescore {
@@ -41,11 +41,10 @@
 }
 .ord {
   color: var(--c-segment-on);
-  text-transform: uppercase;
-  font-size: 0.62em;
-  letter-spacing: 0.14em;
+  font-size: 0.5em;
+  font-weight: 600;
   display: block;
-  margin-bottom: 0.15em;
+  margin-bottom: 0.1em;
 }
 .dash { display: none; }
 .titleText { display: block; }
@@ -65,8 +64,8 @@
 .figure {
   margin: var(--sp-7) 0;
   border: 1px solid var(--border);
-  border-radius: var(--r-3);
-  background: linear-gradient(180deg, var(--c-night-700), #0d1738);
+  border-radius: var(--r-2);
+  background: var(--c-night-700);
   overflow: hidden;
 }
 .figure[data-wide] {
@@ -86,10 +85,9 @@
 }
 .figNum {
   color: var(--c-segment-on);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
   font-weight: 700;
-  font-size: var(--fs-1);
+  font-size: var(--fs-3);
+  line-height: 1.2;
   white-space: nowrap;
 }
 .figTitle {
@@ -102,6 +100,7 @@
 .caption {
   padding: var(--sp-3) var(--sp-5) var(--sp-4);
   color: var(--text-muted);
+  font-family: var(--font-ui);
   font-size: var(--fs-1);
   line-height: 1.5;
   border-top: 1px dashed var(--border);
@@ -120,10 +119,8 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--fs-3);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--c-segment-on);
-  text-shadow: 0 0 10px rgb(255 209 92 / 0.55);
   margin-bottom: var(--sp-3);
 }
 .tldrList {
@@ -154,25 +151,26 @@
 }
 
 .callout {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--sp-4);
   margin: var(--sp-5) 0;
   padding: var(--sp-4) var(--sp-5);
-  border-left: 4px solid var(--c-royal-400);
-  background: rgb(31 95 209 / 0.12);
-  border-radius: 0 var(--r-2) var(--r-2) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+  background: var(--c-night-900);
   font-size: var(--fs-1);
   line-height: 1.6;
 }
-.callout[data-tone='caveat'] {
-  border-left-color: var(--c-light-400);
-  background: rgb(255 209 92 / 0.08);
-}
+.callout > div > :first-child { margin-top: 0; }
+.callout > div > :last-child { margin-bottom: 0; }
+/* Run-in label in the margin column, set like a scorer's annotation. */
 .calloutTitle {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: 600;
+  font-size: var(--fs-2);
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--c-royal-300);
-  margin-bottom: var(--sp-1);
 }
 .callout[data-tone='caveat'] .calloutTitle { color: var(--c-light-400); }
 
@@ -180,4 +178,5 @@
   .figHead { flex-wrap: wrap; row-gap: 2px; padding: var(--sp-3); }
   .figBody { padding: var(--sp-3); }
   .h2 { font-size: var(--fs-4); }
+  .callout { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); padding: var(--sp-3) var(--sp-4); }
 }

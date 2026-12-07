@@ -60,10 +60,12 @@
   column-gap: clamp(6px, 2cqw, 14px);
 }
 
+/* Round indicator lamp in the row's color, like the bulbs on a ballpark board. */
 .swatch {
-  width: clamp(8px, 2.2cqw, 16px);
-  height: clamp(22px, 7.4cqw, 64px);
-  border-radius: 2px;
+  width: clamp(9px, 2.6cqw, 18px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #050b1f, 0 0 0 3px var(--c-night-600);
 }
 
 .label {
@@ -78,7 +80,7 @@
 }
 
 .note {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.62em;
   font-weight: 400;
   letter-spacing: 0;

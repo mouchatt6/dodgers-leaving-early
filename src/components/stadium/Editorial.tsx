@@ -88,9 +88,10 @@ export interface CalloutProps {
 
 /** Note-style aside; use tone "caveat" for the hedges the paper insists on. */
 export function Callout({ title, tone = 'note', children }: CalloutProps) {
+  const label = title ?? (tone === 'caveat' ? 'Caveat' : 'Note');
   return (
     <aside className={styles.callout} data-tone={tone}>
-      {title && <div className={styles.calloutTitle}>{title}</div>}
+      <div className={styles.calloutTitle}>{label}</div>
       <div>{children}</div>
     </aside>
   );

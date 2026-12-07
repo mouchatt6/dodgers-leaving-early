@@ -29,3 +29,4 @@
 - Policy outcomes use the most beneficial PURE equilibrium per state (bestOver: 'pure'). Reason: §6 argues from pure equilibria ("a smaller increase leaves two leavers in a blowout and makes both worse off"), and this matches Table 10 at Δ = 1.5. Under 'all', a cap raise below 1 has a partly mixed (1,q,q) equilibrium with sum ≈ −11.37 that would contradict the paper's wording.
 - Added a 6th subagent `ai-design-check` (at the user's request, 2026-12-07): it audits generic AI-design tells and fixes them in the presentation layer. It runs after Phase 2 assembly and before qa-reviewer, and again after visual fixes in Phase 4.
 - Removed app/dev demo pages (stadium, interactives) so they are not published.
+- KaTeX CSS pinned to 0.16.47 to match the version rehype-katex renders with. The 0.19 CSS broke inline math, splitting a subscript from its base across a line.

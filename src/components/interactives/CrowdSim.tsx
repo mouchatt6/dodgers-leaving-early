@@ -307,27 +307,32 @@ export function CrowdSim() {
 
         <fieldset className={styles.group}>
           <legend className={styles.legend}>Each section: stay or leave in the 7th</legend>
-          {SECTIONS.map((i) => (
-            <div key={i} className={styles.sectionRow} style={{ borderLeftColor: SECTION_VARS[i] }}>
-              <span className={styles.sectionName} id={`cs-sec-${i}`}>
-                {sectionName(i)}
-                <small>{SECTION_LABELS[i]}</small>
-              </span>
-              <div className={styles.toggle} role="group" aria-labelledby={`cs-sec-${i}`}>
-                {(['S', 'L'] as const).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    aria-pressed={profile[i] === s}
-                    aria-label={`${sectionFull(i)}: ${verb(s)}`}
-                    onClick={() => toggle(i, s)}
-                  >
-                    {verb(s)}
-                  </button>
-                ))}
+          <div className={styles.sections}>
+            {SECTIONS.map((i) => (
+              <div key={i} className={styles.sectionRow}>
+                <span className={styles.secNum} style={{ background: SECTION_VARS[i] }} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className={styles.sectionName} id={`cs-sec-${i}`}>
+                  {sectionName(i)}
+                  <small>{SECTION_LABELS[i]}</small>
+                </span>
+                <div className={styles.toggle} role="group" aria-labelledby={`cs-sec-${i}`}>
+                  {(['S', 'L'] as const).map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={profile[i] === s}
+                      aria-label={`${sectionFull(i)}: ${verb(s)}`}
+                      onClick={() => toggle(i, s)}
+                    >
+                      {verb(s)}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </fieldset>
 
         <div className={styles.actions}>

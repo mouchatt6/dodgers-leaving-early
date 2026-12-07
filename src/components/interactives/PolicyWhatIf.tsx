@@ -135,36 +135,40 @@ export function PolicyWhatIf() {
           </p>
         </fieldset>
 
-        <div className={styles.cards}>
+        <div className={styles.ledger}>
           {SCORE_STATES.map((s) => {
             const o = res.states[s];
             const b = base.states[s];
             const d = o.bestSum - b.bestSum;
             return (
-              <div key={s} className={styles.card} data-testid={`policy-state-${s}`}>
-                <div className={styles.cardHead}>
+              <div key={s} className={styles.ledgerRow} data-testid={`policy-state-${s}`}>
+                <div className={styles.ledgerState}>
                   {STATE_LABELS[s]}
                   <small>p = {fixed(probs[s])}</small>
                 </div>
-                <div>
-                  Leavers in a pure equilibrium: <b>{o.leaversInPure ?? 'tie'}</b>
-                  {id !== 'base' && b.leaversInPure !== o.leaversInPure && (
-                    <span className={styles.muted}> (base: {b.leaversInPure ?? 'tie'})</span>
+                <div className={styles.ledgerDetail}>
+                  <span>
+                    Leavers in a pure equilibrium: <b>{o.leaversInPure ?? 'tie'}</b>
+                    {id !== 'base' && b.leaversInPure !== o.leaversInPure && (
+                      <span className={styles.muted}> (base: {b.leaversInPure ?? 'tie'})</span>
+                    )}
+                  </span>
+                  <span>
+                    Per fan: <b>{tuple(o.perFan)}</b>
+                  </span>
+                  {o.note && <span className={styles.muted}>{o.note}</span>}
+                </div>
+                <div className={styles.ledgerSum}>
+                  <span className={styles.muted}>Best sum{id !== 'base' ? ', base → policy' : ''}</span>
+                  <span className={styles.big}>
+                    {id === 'base' ? fmt(o.bestSum) : `${fmt(b.bestSum)} → ${fmt(o.bestSum)}`}
+                  </span>
+                  {id !== 'base' && (
+                    <span className={styles.delta} data-sign={d > EPS ? 'pos' : d < -EPS ? 'neg' : undefined}>
+                      {Math.abs(d) < EPS ? 'no change' : `${signed(d)} for the crowd`}
+                    </span>
                   )}
                 </div>
-                <div className={styles.muted}>Best sum{id !== 'base' ? ', base → policy' : ''}</div>
-                <div className={styles.big}>
-                  {id === 'base' ? fmt(o.bestSum) : `${fmt(b.bestSum)} → ${fmt(o.bestSum)}`}
-                </div>
-                {id !== 'base' && (
-                  <div className={styles.delta} data-sign={d > EPS ? 'pos' : d < -EPS ? 'neg' : undefined}>
-                    {Math.abs(d) < EPS ? 'no change' : `${signed(d)} for the crowd`}
-                  </div>
-                )}
-                <div>
-                  Per fan: <b>{tuple(o.perFan)}</b>
-                </div>
-                {o.note && <div className={styles.muted}>{o.note}</div>}
               </div>
             );
           })}

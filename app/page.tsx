@@ -61,7 +61,6 @@ export default function Home() {
       <InningNav />
       <main id="top">
         <HeroScene cycle>
-          <p className="hero__kicker">{TITLE}</p>
           <h1 className="hero__title">Bottom of the 7th.</h1>
           <div className="hero__lede">
             <Hero />
@@ -76,7 +75,7 @@ export default function Home() {
             <a className="btn btn-primary" href="#figure-4">
               Play it out
             </a>
-            <a className="btn" href="paper.pdf">
+            <a className="hero__link" href="paper.pdf">
               Read the paper (PDF)
             </a>
           </p>

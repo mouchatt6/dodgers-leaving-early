@@ -13,19 +13,21 @@
   border: 0;
 }
 
-/* Appendix panels: <details class="appendix-panel"><summary>...</summary>...</details> */
+/* Appendix panels: <details class="appendix-panel"><summary>...</summary>...</details>
+   Stacked into one ruled list, like a box score, rather than a column of separate cards. */
 .appendix-panel {
-  margin: var(--sp-5) 0;
+  margin: 0;
   border: 1px solid var(--border);
-  border-radius: var(--r-2);
   background: var(--c-night-700);
-  overflow: hidden;
 }
+.appendix-panel + .appendix-panel { border-top: 0; }
+.appendix-panel:first-of-type { margin-top: var(--sp-5); border-radius: var(--r-2) var(--r-2) 0 0; }
+.appendix-panel:last-of-type { border-radius: 0 0 var(--r-2) var(--r-2); }
 .appendix-panel > summary {
   list-style: none;
   cursor: pointer;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-5);
   font-family: var(--font-display);
@@ -38,24 +40,15 @@
 .appendix-panel > summary::before {
   content: '';
   flex: none;
-  width: 0.6em;
-  height: 0.6em;
+  align-self: center;
+  width: 0.5em;
+  height: 0.5em;
   border-right: 3px solid var(--c-segment-on);
   border-bottom: 3px solid var(--c-segment-on);
   transform: rotate(-45deg);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .appendix-panel[open] > summary::before { transform: rotate(45deg); }
-.appendix-panel > summary::after {
-  content: 'APPENDIX';
-  margin-left: auto;
-  font-size: 0.5em;
-  letter-spacing: 0.18em;
-  color: var(--c-mist);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.15em 0.7em;
-}
 .appendix-panel > summary:hover { background: #0b1534; }
 .appendix-panel > :not(summary) { padding-inline: var(--sp-5); }
 .appendix-panel[open] > summary { border-bottom: 1px solid var(--border); }
@@ -68,9 +61,7 @@
   gap: var(--sp-2);
   min-height: 36px;
   padding: 0.35em 0.9em;
-  font: 600 var(--fs-0) var(--font-display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 600 var(--fs-0) var(--font-ui);
   color: var(--c-chalk);
   background: var(--c-night-900);
   border: 1px solid var(--c-royal-500);
@@ -96,6 +87,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-3);
   font-weight: 600;
+  line-height: 1.25;
   display: flex;
   gap: var(--sp-3);
   align-items: baseline;
@@ -115,9 +107,7 @@
 .btn {
   min-height: 40px;
   padding: 0.45em 1.1em;
-  font: 600 var(--fs-1) var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 600 var(--fs-1) / 1.2 var(--font-ui);
   color: var(--c-chalk);
   background: var(--c-night-900);
   border: 2px solid var(--c-royal-500);
@@ -126,7 +116,8 @@
   transition: background var(--dur-fast), color var(--dur-fast);
 }
 .btn:hover:not(:disabled) { background: var(--c-royal-500); }
-.btn[aria-pressed='true'] { background: var(--c-segment-on); color: var(--c-night-900); border-color: var(--c-segment-on); }
+.btn[aria-pressed='true'],
+.btn[aria-pressed='true']:hover:not(:disabled) { background: var(--c-segment-on); color: var(--c-night-900); border-color: var(--c-segment-on); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-primary { background: var(--c-royal-500); color: var(--c-white); }
 
