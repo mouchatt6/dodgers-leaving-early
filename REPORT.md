@@ -1,7 +1,8 @@
 # Report: "Leaving the Dodgers Game Early" interactive paper site
 
 **Deployed URL:** https://dodgers-leaving-early.vercel.app (public; PDF at /paper.pdf)
-Vercel project: `mc-personal2/dodgers-leaving-early` (account `mouchatt6`), production deploy from commit `7e2c5dd`.
+**Source:** https://github.com/mouchatt6/dodgers-leaving-early (private)
+Vercel project: `mc-personal2/dodgers-leaving-early` (account `mouchatt6`), deployed with the Vercel CLI from the local repo (not connected to GitHub).
 
 ## Run locally
 ```bash
