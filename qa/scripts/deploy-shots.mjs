@@ -1,0 +1,22 @@
+import { chromium } from '@playwright/test';
+const base = 'https://dodgers-leaving-early.vercel.app/';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+const ext = [];
+p.on('request', r => { if (!r.url().startsWith(base.slice(0, -1))) ext.push(r.url()); });
+await p.goto(base, { waitUntil: 'networkidle' });
+await p.waitForTimeout(800);
+await p.screenshot({ path: 'qa/deploy/hero-1920.png' });
+for (let y = 0; y < 50000; y += 600) { await p.evaluate(y => window.scrollTo(0, y), y); await p.waitForTimeout(25); }
+await p.evaluate(() => document.getElementById('figure-4').scrollIntoView({ behavior: 'instant' }));
+await p.getByRole('button', { name: /let the crowd adjust/i }).click();
+await p.waitForTimeout(2500);
+await p.getByRole('button', { name: /play the 8th/i }).click();
+await p.waitForTimeout(9000);
+await p.screenshot({ path: 'qa/deploy/crowdsim-1920.png' });
+await p.evaluate(() => document.getElementById('figure-9').scrollIntoView({ behavior: 'instant' }));
+await p.getByRole('button', { name: /rotating/i }).click();
+await p.waitForTimeout(600);
+await p.screenshot({ path: 'qa/deploy/policy-1920.png' });
+console.log('external requests:', JSON.stringify(ext));
+await b.close();

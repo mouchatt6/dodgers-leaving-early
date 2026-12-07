@@ -24,7 +24,8 @@
 - Orchestrator: H1, M2, Fig 7 legend, Fig 10 label halo, link contrast, caption minus signs (done, uncommitted).
 - interactives-fix: H2, M1, M3, M5, M6, tie labels. stadium-artist-fix: M4 hero status/pause, stars behind text.
 - Verified #figure-6 deep link on fresh load lands correctly (top=48 at 1440 and 390); audit-log value was a script artifact.
-## Phase 5 — Deploy: IN PROGRESS
+## Phase 5 — Deploy: DONE — https://dodgers-leaving-early.vercel.app (public, smoke 2/2 against production, no external requests)
+## Final — REPORT.md: DONE
 
 ### Phase 1 status (in progress)
 - Agents launched in parallel: game-engine (src/lib, tests/unit), paper-analyst (content/, src/data), stadium-artist (src/components/stadium, src/styles, app/dev/stadium).
