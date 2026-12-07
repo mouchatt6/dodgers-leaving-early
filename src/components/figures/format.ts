@@ -1,0 +1,23 @@
+const MINUS = '−';
+
+/** Formats a number as the paper prints it: integers, small-denominator fractions, else decimals. */
+export function fmt(x: number, decimals = 2): string {
+  if (!Number.isFinite(x)) return '—';
+  const sign = x < 0 ? MINUS : '';
+  const a = Math.abs(x);
+  if (Math.abs(a - Math.round(a)) < 1e-9) return sign + String(Math.round(a));
+  for (let den = 2; den <= 12; den++) {
+    const num = a * den;
+    if (Math.abs(num - Math.round(num)) < 1e-9) return `${sign}${Math.round(num)}/${den}`;
+  }
+  return sign + a.toFixed(decimals).replace(/0+$/, '').replace(/\.$/, '');
+}
+
+/** Fixed decimals with a typographic minus (for expected sums like −6.10). */
+export function fixed(x: number, decimals = 2): string {
+  return (x < 0 ? MINUS : '') + Math.abs(x).toFixed(decimals);
+}
+
+export function tuple(xs: readonly number[]): string {
+  return `(${xs.map((x) => fmt(x)).join(', ')})`;
+}

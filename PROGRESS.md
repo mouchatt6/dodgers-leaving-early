@@ -26,3 +26,4 @@
 - paper-analyst: DONE, committed 1f849fe.
 - stadium-artist: running.
 - New agent .claude/agents/ai-design-check.md defined (user request).
+- Orchestrator: src/components/figures/{Tables.tsx (Tables 2,3,4,7,8,9,10 from lib), NashField.tsx (§5.5 SVG), format.ts}, src/components/shell/MdxParts.tsx (Cite, Faq, ReferenceList). Not yet wired.
