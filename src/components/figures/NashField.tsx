@@ -83,7 +83,7 @@ export function NashField() {
         {dots.map((d, i) => {
           const x = sx(d.q[0]);
           const y = sy(d.q[2]);
-          const right = d.q[0] < 0.7;
+          const right = d.q[0] < 0.5;
           return (
             <g key={i}>
               <circle cx={x} cy={y} r={8} fill="var(--c-light-400)" stroke="var(--c-night-900)" strokeWidth={2} />

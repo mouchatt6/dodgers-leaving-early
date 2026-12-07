@@ -66,7 +66,7 @@ export function KeyboardShortcuts() {
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
           history.replaceState(null, '', `#inning-${e.key}`);
-          el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+          el.focus({ preventScroll: true });
         }
       } else if (e.key === 'a' || e.key === 'A') {
         e.preventDefault();

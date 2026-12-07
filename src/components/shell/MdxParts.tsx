@@ -26,10 +26,12 @@ export function Cite({ k }: { k: string }) {
 /** A collapsible FAQ item. */
 export function Faq({ q, children }: { q: string; children: React.ReactNode }) {
   return (
-    <details className="faq">
-      <summary>{q}</summary>
-      <div className="faq__body">{children}</div>
-    </details>
+    <div className="faq">
+      <details>
+        <summary>{q}</summary>
+        <div className="faq__body">{children}</div>
+      </details>
+    </div>
   );
 }
 
