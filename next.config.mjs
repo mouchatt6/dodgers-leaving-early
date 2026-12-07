@@ -11,7 +11,7 @@ const nextConfig = {
 const withMDX = createMDX({
   options: {
     // String plugin names keep the config serializable for Turbopack.
-    remarkPlugins: [['remark-math']],
+    remarkPlugins: [['remark-gfm'], ['remark-math']],
     rehypePlugins: [['rehype-katex', { strict: false }]],
   },
 });

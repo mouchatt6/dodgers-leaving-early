@@ -73,7 +73,7 @@ kbd {
 section[tabindex='-1']:focus { outline: none; }
 .inning { padding-top: var(--sp-7); }
 
-.prose { max-width: var(--measure); }
+.prose { max-width: none; } /* the .article column already sets the measure; wide figures center on it */
 .prose > p, .prose li { color: var(--text); }
 .prose h3 { font-family: var(--font-display); font-size: var(--fs-3); letter-spacing: 0.02em; margin: var(--sp-6) 0 var(--sp-3); }
 .prose h4 { font-size: var(--fs-2); margin: var(--sp-5) 0 var(--sp-2); }
@@ -87,14 +87,6 @@ section[tabindex='-1']:focus { outline: none; }
 .prose figure { max-width: none; }
 .prose a { text-underline-offset: 3px; }
 .cite a { text-decoration: none; }
-
-/* Wide figures break out of the text column */
-.article figure[data-wide] {
-  width: min(var(--wide-width), 100vw - 2 * var(--sp-4));
-  max-width: none;
-  margin-left: 50%;
-  transform: translateX(-50%);
-}
 
 /* Paper tables */
 .table-wrap { overflow-x: auto; }
