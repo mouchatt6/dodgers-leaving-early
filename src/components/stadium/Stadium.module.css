@@ -25,6 +25,7 @@
   letter-spacing: 0.1em;
   fill: var(--c-mist);
 }
+.tagCompact { font-size: 15px; letter-spacing: 0.12em; }
 
 .pill {
   font: 700 15px var(--font-display);

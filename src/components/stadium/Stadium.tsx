@@ -36,6 +36,8 @@ export interface StadiumProps {
   /** Sections whose lots show a rotating "LEAVE NOW" beacon. */
   signal?: readonly PlayerIndex[];
   showNotToScale?: boolean;
+  /** 'compact' for large renderings (the hero), where the default badge would dominate. */
+  notToScaleSize?: 'default' | 'compact';
   /** Drop the ground rectangle so the scene sits on a page-level sky. */
   bare?: boolean;
   className?: string;
@@ -60,6 +62,7 @@ export function Stadium({
   gates,
   signal = [],
   showNotToScale = true,
+  notToScaleSize = 'default',
   bare = false,
   className,
   title = 'Illustrated night stadium with three seating sections, parking lots, and two exit roads',
@@ -302,10 +305,17 @@ export function Stadium({
       <g data-layer="overlay">{children}</g>
 
       {showNotToScale && (
-        <g>
-          <rect x={18} y={18} width={290} height={52} rx={26} fill="#050b1f" stroke="#2c3f86" strokeWidth={1.5} opacity={0.92} />
-          <text x={163} y={53} textAnchor="middle" className={styles.tag}>NOT TO SCALE</text>
-        </g>
+        notToScaleSize === 'compact' ? (
+          <g>
+            <rect x={18} y={18} width={150} height={30} rx={15} fill="#050b1f" stroke="#2c3f86" strokeWidth={1.2} opacity={0.92} />
+            <text x={93} y={38.5} textAnchor="middle" className={`${styles.tag} ${styles.tagCompact}`}>NOT TO SCALE</text>
+          </g>
+        ) : (
+          <g>
+            <rect x={18} y={18} width={290} height={52} rx={26} fill="#050b1f" stroke="#2c3f86" strokeWidth={1.5} opacity={0.92} />
+            <text x={163} y={53} textAnchor="middle" className={styles.tag}>NOT TO SCALE</text>
+          </g>
+        )
       )}
     </svg>
   );

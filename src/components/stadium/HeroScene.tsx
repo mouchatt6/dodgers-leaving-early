@@ -102,6 +102,7 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
         <Stadium
           bare
           showNotToScale
+          notToScaleSize="compact"
           sections={sections}
           title="Illustrated night stadium during the bottom of the 7th inning; the scoreboard shows a game score that changes between close, ordinary and blowout states"
           scoreboard={
