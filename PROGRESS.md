@@ -13,7 +13,11 @@
 ## Phase 1 — Foundations: NEXT
 - paper-analyst, game-engine, stadium-artist in parallel.
 
-## Phase 2 — Interactives + assembly: pending
+## Phase 2 — Interactives + assembly: IN PROGRESS
+- Page assembled (b40881e): hero, TL;DR, 9 innings from MDX, appendix panels (deep-linkable, A toggles), code (shiki) + BibTeX copy, sticky nav, keys 1–9/A/P, presenter mode, figures 1–10.
+- Verified: build OK, no console errors, no external requests.
+- mdx-components.tsx currently has local STUBS for CrowdSim/PolicyWhatIf (uncommitted); the real version is the committed one minus stubs — restore `import { CrowdSim, PolicyWhatIf } from '@/components/interactives'` once interactives lands.
+- interactives agent: running.
 ## Phase 2.5 — ai-design-check (new agent, user request): pending — runs after assembly, before QA
 ## Phase 3 — QA: pending
 ## Phase 4 — Fix loop: pending
