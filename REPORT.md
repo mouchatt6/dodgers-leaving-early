@@ -41,7 +41,6 @@ Checks: `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` ·
 - QA: `qa/screenshots/` (round 1, `r2-*`, `fix1-*`, `fix2-*`); design pass before/after: `qa/design/`
 
 ## Open issues (all Low)
-- In the stadium art, the LOT 1 and LOT 3 labels sit close to the light-tower lamps.
 - Cars are small at 390px (phones); fine on laptops and projectors.
 - A deep link to a figure lands about 8px under the sticky nav (the reveal animation shifts content after the jump).
 - The Node version is pinned to 22.x for Vercel; the local machine runs Node 25 (Current), which also works.

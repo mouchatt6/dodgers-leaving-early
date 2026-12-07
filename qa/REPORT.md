@@ -77,5 +77,5 @@ Reviewer: qa-reviewer. Scripts: `qa/scripts/r2-interactives.mjs` (log `qa/r2-int
 - N3 fixed: presenter mode at 1440×900 shows the controls and scoreboard together, with larger digits.
 - M4 fixed: the hero scoreboard has no live region (`Scoreboard live={false}`); the pause button remains.
 - Lows fixed: Fig 9 invalid-t ledger shows "—"; empty field marked invalid (last valid value kept); 390px verdict order; rounding consistency; larger NOT TO SCALE and LOT labels; Fig 10 labels on solid backing.
-- Open (Low): the LOT 1 and LOT 3 labels sit close to the light-tower lamps in the stadium art.
+- Fixed: LOT 1 and LOT 3 labels moved above their lots, clear of the light towers (`qa/screenshots/lots-*.png`).
 Checks after the fix pass: lint ✅ tsc ✅ unit 91/91 ✅ build ✅ Playwright 2/2 ✅.

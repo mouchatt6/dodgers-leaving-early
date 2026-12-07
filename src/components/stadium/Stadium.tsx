@@ -169,7 +169,14 @@ export function Stadium({
               fill={`url(#${id('lotcars')})`}
               style={{ opacity: LOT_CARS_OPACITY[st], transition: 'opacity var(--dur-slow) var(--ease-out)' }}
             />
-            <text x={i === 1 ? lot.x - 12 : lot.x + lot.width / 2} y={i === 1 ? lot.y + lot.height / 2 + 5 : lot.y + lot.height + 22} textAnchor={i === 1 ? 'end' : 'middle'} className={styles.lotLabel} fill={SECTION_VARS[i]}>
+            {/* Lots 1 and 3 are labeled above, flush with their outer edge, clear of the lower light towers. */}
+            <text
+              x={i === 0 ? lot.x : i === 1 ? lot.x - 12 : lot.x + lot.width}
+              y={i === 1 ? lot.y + lot.height / 2 + 12 : lot.y - 14}
+              textAnchor={i === 0 ? 'start' : 'end'}
+              className={styles.lotLabel}
+              fill={SECTION_VARS[i]}
+            >
               {`LOT ${i + 1}`}
             </text>
           </g>
