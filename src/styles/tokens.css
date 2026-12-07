@@ -1,0 +1,102 @@
+/* Design tokens: night game at an illustrated, original 2D stadium.
+   Owned by stadium-artist after Phase 0; the orchestrator seeded the contract.
+   Component code must use these variables, not raw hex values. */
+
+:root {
+  /* Palette */
+  --c-night-900: #050b1f; /* deepest sky */
+  --c-night-800: #0a1330; /* page background */
+  --c-night-700: #111d45; /* raised surfaces */
+  --c-night-600: #1a2a5e; /* borders on dark */
+  --c-royal-500: #1f5fd1; /* royal blue, primary accent */
+  --c-royal-400: #4a82ec;
+  --c-royal-300: #8fb2f5;
+  --c-white: #ffffff;
+  --c-chalk: #eef2fb; /* primary text on dark */
+  --c-mist: #a9b4d0; /* secondary text */
+  --c-field-600: #1f7a3a; /* field green */
+  --c-field-500: #2e9a4c;
+  --c-dirt: #b9784a;
+  --c-light-400: #ffd15c; /* light-tower yellow */
+  --c-light-300: #ffe39a;
+  --c-brake-500: #ff3b3b; /* brake-light red, traffic */
+  --c-brake-400: #ff6b6b;
+  --c-segment-on: #ffd15c; /* scoreboard lit segments */
+  --c-segment-off: #2a2410;
+
+  /* Section colors (one per player) */
+  --c-section-1: #4a82ec; /* Field level */
+  --c-section-2: #ffd15c; /* Loge */
+  --c-section-3: #e8eefc; /* Top deck */
+
+  /* Semantic */
+  --bg: var(--c-night-800);
+  --surface: var(--c-night-700);
+  --border: var(--c-night-600);
+  --text: var(--c-chalk);
+  --text-muted: var(--c-mist);
+  --accent: var(--c-royal-400);
+  --focus-ring: var(--c-light-400);
+  --good: #5fd38a;
+  --bad: var(--c-brake-400);
+
+  /* Type */
+  --font-body: var(--font-inter, system-ui, sans-serif);
+  --font-display: var(--font-oswald, 'Arial Narrow', sans-serif);
+  --font-mono: var(--font-jetbrains, ui-monospace, monospace);
+  --fs-0: 0.875rem;
+  --fs-1: 1rem;
+  --fs-2: 1.1875rem; /* body text */
+  --fs-3: 1.5rem;
+  --fs-4: 2rem;
+  --fs-5: 2.75rem;
+  --fs-6: clamp(2.5rem, 6vw, 5rem); /* hero */
+  --lh-body: 1.65;
+  --measure: 70ch;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 5rem;
+
+  /* Radii & shadows */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 14px;
+  --shadow-1: 0 2px 10px rgb(0 0 0 / 0.35);
+  --glow-light: 0 0 24px rgb(255 209 92 / 0.45);
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-med: 400ms;
+  --dur-slow: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout */
+  --content-width: 760px;
+  --wide-width: 1200px;
+  --nav-height: 56px;
+}
+
+/* Presenter mode: larger type, less chrome (toggled with `P`). */
+:root[data-presenter='true'] {
+  --fs-2: 1.5rem;
+  --fs-3: 1.875rem;
+  --fs-4: 2.5rem;
+  --fs-5: 3.25rem;
+  --content-width: 1000px;
+  --measure: 60ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-slow: 0ms;
+  }
+}

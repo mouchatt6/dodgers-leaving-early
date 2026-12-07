@@ -1,0 +1,1079 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage[utf8]{inputenc}
+
+\title{Leaving the Dodgers Game Early\\[4pt]
+\large A Game-Theoretic Model of Beating the Traffic}
+\author{Moulik Chatterjee \and Andrew Chen \and Devansh Mishra}
+\date{December 4, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Fans at Dodger Stadium often leave in the 7th inning to beat the traffic out
+of the parking lot. Leaving early only pays if few others do the same, so each
+fan would like to do the opposite of the crowd. We model this as a three-player
+general-sum game in which each player stands for a third of the crowd and
+chooses to leave early or to stay, after a chance move fixes how much the rest
+of the game is worth watching. We find all Nash equilibria, pure and mixed, in
+each state of the game. In a close game everyone stays. In an ordinary game
+exactly one third of the crowd leaves in every pure equilibrium, and in a
+blowout two thirds leave, which is one third more than is best for the fans as
+a group. Every mixed equilibrium gives a fan who mixes exactly the safety
+value, so a fan who randomizes gains nothing from the option of leaving early,
+and when the three groups act as separate blocs, only the pure equilibria
+survive small disturbances. We then compare three levers available to the
+stadium. Raising the value of staying or lowering post-game traffic helps in
+every state. Slowing all early leavers makes fans worse off on average, while
+slowing only a crowded early exit removes the excess leaving and raises the
+fans' total payoff. Finally, a rotating early-exit signal changes no payoff
+but lets the fans share the best equilibrium fairly.
+\end{abstract}
+
+\section{Introduction}
+
+Anyone who has watched a game at Dodger Stadium has seen the stands start to
+empty in the 7th inning. The reason is the parking lot. A fan who stays for
+the final out joins tens of thousands of others trying to leave at once, and
+a fan who walks out two innings early drives away on an almost empty road.
+
+The catch is that the early road is only empty if few people use it. If
+everyone leaves in the 7th inning, the 7th inning becomes the traffic jam, and
+the fans have given up the end of the game for nothing. The value of leaving
+early depends on what everyone else does, which makes the decision a game and
+not a simple choice.
+
+This paper builds a game-theoretic model of that decision and answers three
+questions.
+
+\begin{itemize}
+\item \textbf{What will fans do?} We find all the Nash equilibria of the
+model, pure and mixed, for a close game, an ordinary game and a blowout.
+\item \textbf{Which outcome is best for the fans?} We compare the equilibria
+by the payoffs they give, find the safety value of a fan, and test which
+equilibria survive small disturbances.
+\item \textbf{What can the stadium do?} We study how the answer changes when
+the stadium makes staying more attractive, makes the post-game exit faster,
+or makes the early exit slower.
+\end{itemize}
+
+Section~\ref{sec:background} gives the background. Section~\ref{sec:model}
+defines the model and Section~\ref{sec:solution} solves it by hand.
+Section~\ref{sec:results} reports and compares the equilibria,
+Section~\ref{sec:policy} studies the policy levers,
+Section~\ref{sec:limitations} discusses the limits of the model, and
+Section~\ref{sec:conclusion} concludes. The main
+parts of the code are in Appendix~\ref{app:code}.
+
+\section{Background}\label{sec:background}
+
+\subsection{The stadium}
+
+Dodger Stadium opened in 1962 and has a listed capacity of
+56,000~\cite{mlbhistory}, the largest of any current ballpark in Major League
+Baseball~\cite{guinness}. It sits on a hill in Chavez Ravine, surrounded by
+parking for about 16,000 cars~\cite{mlbhistory}. Most fans arrive by car, and
+all of those cars leave through a small number of gates onto the same few
+roads. A bus service from Union Station exists~\cite{dodgerexpress}, but the
+stadium has no rail connection.
+
+Some fans have long left early to beat the traffic home~\cite{cbs}. The
+evidence for this is anecdotal. We found
+no measurements of how many fans leave early or how long the lots take to
+clear, which is why the numbers in our model are illustrative.
+
+\subsection{Related games}
+
+The situation combines features of three well-known games.
+
+\begin{itemize}
+\item \textbf{The Game of Chicken.} Two drivers approach an intersection, and
+each wants to drive through only if the other swerves. Its pure equilibria are
+the two outcomes in which the players do opposite things, and it also has a
+mixed equilibrium. Our game has the same structure with three players: a fan
+wants to leave only if the others stay.
+\item \textbf{The El Farol bar problem.} Arthur~\cite{arthur} describes a bar
+that is pleasant only when it is less than 60\% full, so that each person
+wants to go exactly when most others do not. The early exit from the stadium
+is such a resource. It is worth using only while it is not crowded.
+\item \textbf{The Tragedy of the Commons.} Hardin~\cite{hardin} describes a
+shared resource that is overused because each user gets the whole benefit of
+using it and bears only a part of the cost. An early leaver slows down every
+other early leaver and does not take that into account.
+\end{itemize}
+
+Our game is a simple congestion game~\cite{rosenthal} and a discrete,
+one-shot cousin of the departure-time bottleneck model~\cite{arnott}. Our aim
+is a fully solvable version that fits the tools of the course, not a new
+congestion result.
+
+The tools we use are standard~\cite{karlin, ferguson}: best responses and pure
+Nash equilibria (PNE), the equilibrium principle for mixed equilibria, safety
+values, and repeated play.
+
+\section{The Model}\label{sec:model}
+
+We model the decision as a general-sum game in the strategic form with three players.
+
+\subsection{Players and strategies}
+
+\begin{itemize}
+\item \textbf{Players.} Fan 1, Fan 2 and Fan 3, written P1, P2, P3 or
+$i = 1, 2, 3$. Each player stands for a third of the crowd, so ``one player
+leaves'' means ``a third of the crowd leaves.''
+\item \textbf{Pure strategies.} Each fan has two: $L$, leave in the 7th
+inning, and $S$, stay to the end. The fans choose simultaneously and
+independently.
+\item \textbf{Mixed strategies.} Fan $i$ plays $q_i L + (1 - q_i) S$ with
+$0 \le q_i \le 1$. This can be read in two ways: over
+many games $q_i$ is the frequency with which the fan leaves early, and in a
+single game it is the chance that the fan leaves. We treat each third as a bloc
+whose members move together, so $q_i$ is the chance that the bloc leaves.
+Reading $q_i$ as the share of individual fans who leave needs a population
+model, which we discuss in Section~\ref{sec:stability}.
+\end{itemize}
+
+A profile of strategies is written $(q_1, q_2, q_3)$, so $(1, 0, 0)$ means
+that Fan 1 leaves and the other two stay. Payoffs are in utils and are
+written as triples $(U_1, U_2, U_3)$.
+
+\subsection{Parameters and payoffs}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cll}
+\toprule
+Symbol & Meaning & Base value \\
+\midrule
+$V$ & value of watching the rest of the game & $6$, $3$ or $1$ \\
+$T$ & post-game traffic cost paid by everyone who stays & $6$ \\
+$t(k)$ & early-traffic cost paid by each leaver when $k$ fans leave &
+$t(1) = 1$, $t(2) = 4$, $t(3) = 7$ \\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the model.}
+\label{tab:params}
+\end{table}
+
+Let $k$ be the number of fans who play $L$, counting the fan in question.
+\begin{itemize}
+\item If Fan $i$ stays, $U_i = V - T$, whatever the others do.
+\item If Fan $i$ leaves, $U_i = -t(k)$.
+\end{itemize}
+
+Utils are not observable. The numbers are chosen to
+match the order of a fan's preferences: an empty road is better than the
+post-game jam, and the early road gets worse with every additional third of
+the crowd that uses it.
+
+Table~\ref{tab:own} gives one fan's payoff as a function of what the other
+two do, and Table~\ref{tab:general} is the full payoff table, with one $2 \times 2$ table for each strategy of P3.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & 0 others leave & 1 other leaves & 2 others leave \\
+\midrule
+Stay  & $V - T$ & $V - T$ & $V - T$ \\
+Leave & $-t(1)$ & $-t(2)$ & $-t(3)$ \\
+\bottomrule
+\end{tabular}
+\caption{Payoff of one fan.}
+\label{tab:own}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|c|c|}
+\multicolumn{3}{l}{P3: $S$} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{P2: $S$} & \multicolumn{1}{c}{P2: $L$} \\
+\cline{2-3}
+P1: $S$ & $V{-}T,\ V{-}T,\ V{-}T$ & $V{-}T,\ -t(1),\ V{-}T$ \\
+\cline{2-3}
+P1: $L$ & $-t(1),\ V{-}T,\ V{-}T$ & $-t(2),\ -t(2),\ V{-}T$ \\
+\cline{2-3}
+\end{tabular}
+
+\vspace{10pt}
+
+\begin{tabular}{l|c|c|}
+\multicolumn{3}{l}{P3: $L$} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{P2: $S$} & \multicolumn{1}{c}{P2: $L$} \\
+\cline{2-3}
+P1: $S$ & $V{-}T,\ V{-}T,\ -t(1)$ & $V{-}T,\ -t(2),\ -t(2)$ \\
+\cline{2-3}
+P1: $L$ & $-t(2),\ V{-}T,\ -t(2)$ & $-t(3),\ -t(3),\ -t(3)$ \\
+\cline{2-3}
+\end{tabular}
+\caption{Payoffs $(U_1, U_2, U_3)$ for every profile of pure strategies.}
+\label{tab:general}
+\end{table}
+
+\subsection{Assumptions}
+
+\begin{itemize}
+\item \textbf{The game is symmetric.} All three fans have the same strategies
+and the same payoff rules, so renaming the fans does not change the game.
+\item \textbf{Leaving alone beats the post-game jam.} That is, $t(1) < T$.
+\item \textbf{Early traffic gets worse with crowding.} That is,
+$t(1) < t(2) < t(3)$.
+\item \textbf{Simplification.} Fans who leave early do not reduce the
+post-game traffic for those who stay, so $T$ is a constant. We return to this
+in Section~\ref{sec:limitations}.
+\item \textbf{The early exit is a bottleneck.} One third of the crowd fits
+through it without a queue, and each further third adds a long queue. We set
+$t(3)$ slightly above $T$ because fewer lanes and less traffic control are in
+place before the final out.
+\end{itemize}
+
+\subsection{The score as a chance move}
+
+How much a fan values the rest of the game depends on the score. We model this with a chance move: Fortuna, the goddess of luck, moves first and picks the state
+of the game in the 7th inning. All fans see the state and then play the game
+above with the corresponding value of $V$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+State & $V$ & Probability \\
+\midrule
+Close game & $6$ & $0.3$ \\
+Ordinary game & $3$ & $0.5$ \\
+Blowout & $1$ & $0.2$ \\
+\bottomrule
+\end{tabular}
+\caption{The chance move. The probabilities are illustrative.}
+\label{tab:fortuna}
+\end{table}
+
+Since the fans know the state before they choose, each state is a separate
+game, and we solve the three games one at a time. With $T = 6$, staying pays
+$V - T = 0$ in a close game, $-3$ in an ordinary game and $-5$ in a blowout.
+
+\section{Solution}\label{sec:solution}
+
+We find all Nash equilibria in three steps: first the pure ones,
+then the ones in which some of the fans mix, then the fully mixed ones. The
+ordinary game, $V = 3$, is worked out in full, and the other two states are
+handled in the same way.
+
+\subsection{Pure Nash equilibria}
+
+\textbf{Ordinary game.} Table~\ref{tab:star3} is Table~\ref{tab:general} with
+the base values and $V - T = -3$. A payoff is
+marked with an asterisk when that fan's strategy is a best response to the
+strategies of the other two.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|c|c|}
+\multicolumn{3}{l}{P3: $S$} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{P2: $S$} & \multicolumn{1}{c}{P2: $L$} \\
+\cline{2-3}
+P1: $S$ & $-3,\ -3,\ -3$ & $-3^*,\ -1^*,\ -3^*$ \\
+\cline{2-3}
+P1: $L$ & $-1^*,\ -3^*,\ -3^*$ & $-4,\ -4,\ -3^*$ \\
+\cline{2-3}
+\end{tabular}
+
+\vspace{10pt}
+
+\begin{tabular}{l|c|c|}
+\multicolumn{3}{l}{P3: $L$} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{P2: $S$} & \multicolumn{1}{c}{P2: $L$} \\
+\cline{2-3}
+P1: $S$ & $-3^*,\ -3^*,\ -1^*$ & $-3^*,\ -4,\ -4$ \\
+\cline{2-3}
+P1: $L$ & $-4,\ -3^*,\ -4$ & $-7,\ -7,\ -7$ \\
+\cline{2-3}
+\end{tabular}
+\caption{Ordinary game, $V = 3$, with best responses marked.}
+\label{tab:star3}
+\end{table}
+
+For example, in the cell where only P2 leaves, P1 gets $-3$ and would get
+$-4$ by leaving as well, so $-3$ is marked. P2 gets $-1$ and would get $-3$
+by staying, so $-1$ is marked. P3 gets $-3$ and would get $-4$ by leaving, so
+$-3$ is marked. A cell with all three payoffs marked is a PNE. There are three
+of them, the profiles in which exactly one fan leaves:
+\[
+(1, 0, 0),\quad (0, 1, 0),\quad (0, 0, 1),
+\]
+with payoff $-1$ for the fan who leaves and $-3$ for the two who stay.
+
+\textbf{Blowout.} With $V - T = -5$ the same marking gives
+Table~\ref{tab:star1}. A fan who stays next to a single leaver now does better
+by leaving as well ($-4$ against $-5$), and the PNE are the three profiles in
+which exactly two fans leave:
+\[
+(1, 1, 0),\quad (1, 0, 1),\quad (0, 1, 1),
+\]
+with payoff $-4$ for the two who leave and $-5$ for the one who stays.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{l|c|c|}
+\multicolumn{3}{l}{P3: $S$} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{P2: $S$} & \multicolumn{1}{c}{P2: $L$} \\
+\cline{2-3}
+P1: $S$ & $-5,\ -5,\ -5$ & $-5,\ -1^*,\ -5$ \\
+\cline{2-3}
+P1: $L$ & $-1^*,\ -5,\ -5$ & $-4^*,\ -4^*,\ -5^*$ \\
+\cline{2-3}
+\end{tabular}
+
+\vspace{10pt}
+
+\begin{tabular}{l|c|c|}
+\multicolumn{3}{l}{P3: $L$} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{P2: $S$} & \multicolumn{1}{c}{P2: $L$} \\
+\cline{2-3}
+P1: $S$ & $-5,\ -5,\ -1^*$ & $-5^*,\ -4^*,\ -4^*$ \\
+\cline{2-3}
+P1: $L$ & $-4^*,\ -5^*,\ -4^*$ & $-7,\ -7,\ -7$ \\
+\cline{2-3}
+\end{tabular}
+\caption{Blowout, $V = 1$, with best responses marked.}
+\label{tab:star1}
+\end{table}
+
+\textbf{Close game.} With $V - T = 0$, staying pays $0$ and leaving pays
+$-1$, $-4$ or $-7$. Staying is better whatever the other two do, so $S$ is a
+strictly dominant strategy, and it also gives the best outcome for the group.
+The only Nash equilibrium is $(0, 0, 0)$ with payoffs $(0, 0, 0)$, and there is
+no mixed equilibrium to look for.
+
+\subsection{Mixed Nash equilibria}
+
+We use the equilibrium principle: every pure strategy that is active in a mixed Nash
+equilibrium gives the same expected payoff. A fan who mixes must therefore be
+indifferent between $L$ and $S$. Staying always pays $V - T$, so for a fan
+who mixes the expected payoff from leaving must equal $V - T$.
+
+\subsubsection*{One fan plays a pure strategy and two mix}
+
+\textbf{P3 plays $S$.} P1 and P2 mix with $q_1$ and $q_2$. If P2 leaves, P2
+is the only leaver with probability $1 - q_1$ and one of two leavers with
+probability $q_1$. P2 is indifferent when
+\[
+-1\,(1 - q_1) - 4\,q_1 = V - T, \qquad\text{that is,}\qquad -1 - 3q_1 = V - T .
+\]
+In the ordinary game this reads $-1 - 3q_1 = -3$, so $q_1 = \tfrac23$, and in
+the same way $q_2 = \tfrac23$. It remains to check P3. The
+number of leavers among P1 and P2 is $0$, $1$ or $2$ with probabilities
+$\tfrac19$, $\tfrac49$ and $\tfrac49$. If P3 stays, the payoff is $-3$. If P3
+leaves, the expected payoff is
+\[
+\tfrac19(-1) + \tfrac49(-4) + \tfrac49(-7) = -\tfrac{45}{9} = -5 .
+\]
+Since $-3 > -5$, staying is P3's best response, and
+$(\tfrac23, \tfrac23, 0)$ is a Nash equilibrium with payoffs $(-3, -3, -3)$.
+By symmetry so are $(\tfrac23, 0, \tfrac23)$ and $(0, \tfrac23, \tfrac23)$.
+
+In the blowout the equation reads $-1 - 3q_1 = -5$, which gives
+$q_1 = \tfrac43 > 1$. There is no equilibrium of this kind.
+
+\textbf{P3 plays $L$.} If P2 leaves, there are two leavers with probability
+$1 - q_1$ and three with probability $q_1$. P2 is indifferent when
+\[
+-4\,(1 - q_1) - 7\,q_1 = V - T, \qquad\text{that is,}\qquad -4 - 3q_1 = V - T .
+\]
+In the ordinary game this gives $q_1 = -\tfrac13 < 0$, so there is no
+equilibrium of this kind. In the blowout it gives $q_1 = \tfrac13$, and
+likewise $q_2 = \tfrac13$. To check P3: the number of leavers among P1 and P2
+is $0$, $1$ or $2$ with probabilities $\tfrac49$, $\tfrac49$ and $\tfrac19$,
+so leaving gives P3
+\[
+\tfrac49(-1) + \tfrac49(-4) + \tfrac19(-7) = -\tfrac{27}{9} = -3 ,
+\]
+which is better than the $-5$ from staying. Hence
+$(\tfrac13, \tfrac13, 1)$ is a Nash equilibrium with payoffs $(-5, -5, -3)$,
+and by symmetry so are $(\tfrac13, 1, \tfrac13)$ and
+$(1, \tfrac13, \tfrac13)$.
+
+\subsubsection*{Two fans play pure strategies and one mixes}
+
+The fan who mixes then faces a fixed number $m$ of other leavers and must be
+indifferent between $-t(1 + m)$ and $V - T$. With the base values $V - T$ is
+$-3$ or $-5$ while $-t(1+m)$ is $-1$, $-4$ or $-7$, so the two are never
+equal and there is no equilibrium of this kind.
+
+\subsubsection*{Fully mixed equilibria}
+
+Suppose all three fans mix. If P1 leaves, the number of leavers is $1$, $2$
+or $3$, and P1 is indifferent when
+\[
+1\,(1 - q_2)(1 - q_3) + 4\,\bigl[q_2(1 - q_3) + q_3(1 - q_2)\bigr]
++ 7\,q_2 q_3 = T - V .
+\]
+Expanding the left-hand side, the constant term is $1$, the coefficient of
+$q_2$ and of $q_3$ is $-1 + 4 = 3$, and the coefficient of $q_2 q_3$ is
+$1 - 8 + 7 = 0$. In general this coefficient is $t(1) - 2t(2) + t(3)$, which
+is zero because our $t(k)$ are evenly spaced. For other values the condition
+is quadratic, and the program in Appendix~\ref{app:code} solves it that way.
+With our values the condition is therefore linear:
+\[
+1 + 3(q_2 + q_3) = T - V .
+\]
+The conditions for P2 and P3 are obtained in the same way, which gives the
+system
+\[
+q_2 + q_3 = q_1 + q_3 = q_1 + q_2 = \frac{T - V - 1}{3} .
+\]
+Subtracting the equations in pairs gives $q_1 = q_2 = q_3$, and then
+\[
+q_1 = q_2 = q_3 = \frac{T - V - 1}{6} .
+\]
+\begin{itemize}
+\item \textbf{Ordinary game:} $q = \tfrac{3 - 1}{6} = \tfrac13$. The profile
+$(\tfrac13, \tfrac13, \tfrac13)$ is a Nash equilibrium with payoffs
+$(-3, -3, -3)$.
+\item \textbf{Blowout:} $q = \tfrac{5 - 1}{6} = \tfrac23$. The profile
+$(\tfrac23, \tfrac23, \tfrac23)$ is a Nash equilibrium with payoffs
+$(-5, -5, -5)$.
+\end{itemize}
+In both cases every fan mixes and is indifferent, so no fan can gain by a
+unilateral change, and nothing further needs to be checked.
+
+\subsection{The symmetry argument}
+
+The three fans have the same strategies and the same payoff rules, so any
+renaming of the fans is a symmetry of the game. For a two-player zero-sum game, a permutation of the pure strategies that
+leaves the payoff matrix unchanged is called a symmetry of the game. Here we
+apply the same idea to the three players of a general-sum game and verify its
+consequences directly.
+
+\begin{itemize}
+\item \textbf{Equilibria come in families.} If $(q_1, q_2, q_3)$ is a Nash
+equilibrium, so is the profile obtained by renaming the fans. This is why it
+was enough above to solve one case of each kind and obtain the others ``by
+symmetry.'' In the ordinary game the seven equilibria form three families: three
+pure, three partly mixed and one fully mixed.
+\item \textbf{There is always a symmetric equilibrium.} Nash~\cite[Theorem~2]{nash}
+proved that every finite game has an equilibrium that its symmetries leave
+unchanged. Here that is an equilibrium in which all three fans play the same
+strategy. Our solution contains one in every
+state: $(0, 0, 0)$ in the close game, $(\tfrac13, \tfrac13, \tfrac13)$ in the
+ordinary game and $(\tfrac23, \tfrac23, \tfrac23)$ in the blowout.
+\item \textbf{The pure equilibria are not symmetric.} When exactly one or
+exactly two fans leave, the fans are treated differently although the game
+treats them alike. The game does not say which fan gets which role, and this
+is the source of the coordination problem discussed in
+Section~\ref{sec:results}.
+\end{itemize}
+
+All equilibria are collected in Table~\ref{tab:equilibria} of
+Section~\ref{sec:results}, which also compares them.
+
+\section{Results}\label{sec:results}
+
+This section reports what the model predicts for the base values
+$T = 6$ and $t(1), t(2), t(3) = 1, 4, 7$. All equilibria were found by a short
+Python program that follows the hand method of Section~\ref{sec:solution} and
+takes
+$(V, T, t(1), t(2), t(3))$ as inputs, so any other set of numbers can be run
+the same way. For $V = 3$ the program's output agrees with the hand solution
+in Section~\ref{sec:solution}.
+
+\subsection{How the equilibria were computed and checked}
+
+The program uses the same tools as the hand solution. Its main parts are
+listed in Appendix~\ref{app:code}.
+
+\begin{itemize}
+\item \textbf{Case split.} Each fan either plays $S$, plays $L$,
+or mixes, which gives $3^3 = 27$ cases, grouped as pure, partly mixed and
+fully mixed.
+\item \textbf{Pure cases.} A pure profile is a PNE when
+every fan's strategy is a best response to the other two, the same test as
+marking best responses with asterisks in the payoff tables.
+\item \textbf{Mixed cases.} By the equilibrium principle,
+both strategies active in a mixed strategy give the same expected payoff. A
+fan who mixes must therefore have
+\begin{equation}\label{eq:indiff}
+\mathbb{E}\bigl[t(1 + m)\bigr] = T - V ,
+\end{equation}
+where $m$ is the number of the other two fans who leave. The program solves
+\eqref{eq:indiff} for the $q_j$ of the other fans and then checks that the
+fans who do not mix are playing best responses.
+\item \textbf{Check.} For any profile $(q_1, q_2, q_3)$ we define, for fan $i$, the
+gains
+\[
+c_{i,L} = \max\{E_i(L) - E_i,\, 0\}, \qquad
+c_{i,S} = \max\{E_i(S) - E_i,\, 0\},
+\]
+where $E_i$ is the fan's expected payoff and $E_i(L)$, $E_i(S)$ are the
+expected payoffs from switching to a pure strategy. The profile is a Nash
+equilibrium exactly when all six numbers are zero. The program evaluates them
+on a grid of $61^3$ profiles covering the whole cube
+$0 \le q_1, q_2, q_3 \le 1$. At every grid point more than $0.05$ away from
+the equilibria listed below, the largest $c$ is about $0.03$ or more. This is a numerical cross-check, but it is derived from a completed list that follows from the case analysis of
+Section~\ref{sec:solution}, which covers every combination of strategies.
+\end{itemize}
+
+The equations that come out of \eqref{eq:indiff} for the base values are
+derived in Section~\ref{sec:solution}.
+
+\subsection{Equilibria in each game state}
+
+Table~\ref{tab:equilibria} lists every Nash equilibrium. Equilibria that
+differ only by renaming the fans are listed once, with the number of copies.
+Payoffs are written $(U_1, U_2, U_3)$ and the last column is their sum.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llclcr}
+\toprule
+State & Type & Copies & $(q_1, q_2, q_3)$ & $(U_1, U_2, U_3)$ & Sum \\
+\midrule
+Close, $V = 6$    & pure         & 1 & $(0, 0, 0)$ & $(0, 0, 0)$ & $0$ \\
+\midrule
+Ordinary, $V = 3$ & pure         & 3 & $(1, 0, 0)$ & $(-1, -3, -3)$ & $-7$ \\
+                  & partly mixed & 3 & $(\tfrac23, \tfrac23, 0)$ & $(-3, -3, -3)$ & $-9$ \\
+                  & fully mixed  & 1 & $(\tfrac13, \tfrac13, \tfrac13)$ & $(-3, -3, -3)$ & $-9$ \\
+\midrule
+Blowout, $V = 1$  & pure         & 3 & $(1, 1, 0)$ & $(-4, -4, -5)$ & $-13$ \\
+                  & partly mixed & 3 & $(1, \tfrac13, \tfrac13)$ & $(-3, -5, -5)$ & $-13$ \\
+                  & fully mixed  & 1 & $(\tfrac23, \tfrac23, \tfrac23)$ & $(-5, -5, -5)$ & $-15$ \\
+\bottomrule
+\end{tabular}
+\caption{All Nash equilibria for $T = 6$ and $t = (1, 4, 7)$.}
+\label{tab:equilibria}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Close game.} Staying pays $V - T = 0$, which beats even leaving
+alone ($-1$). $S$ is a strictly dominant strategy and the only equilibrium is that
+everyone stays.
+\item \textbf{Ordinary game.} Staying pays $-3$. Leaving beats that only for a
+fan who leaves alone, so the PNE are the three profiles with exactly one
+leaver. This is a three-player version of the Game of Chicken:
+each fan wants to do the opposite of the others.
+\item \textbf{Blowout.} Staying pays $-5$, so leaving is worth it even with
+one other leaver ($-4$) and the PNE have exactly two leavers. The mixing
+probabilities rise as well, from $\tfrac13$ to $\tfrac23$ in the fully mixed
+equilibrium.
+\end{itemize}
+
+The score is a chance move made before the fans choose.
+Weighting the states by their probabilities $0.3$, $0.5$ and $0.2$, the best
+equilibrium in each state gives an expected sum of
+$0.3(0) + 0.5(-7) + 0.2(-13) = -6.1$, and the fully symmetric equilibrium in
+each state gives each fan $0.3(0) + 0.5(-3) + 0.2(-5) = -2.5$, yielding a sum of -7.5 across the three fans.
+
+\subsection{Which equilibrium is best}
+
+To compare equilibria we treat the three fans as a coalition and look at the
+sum $U_1 + U_2 + U_3$. Table~\ref{tab:coalition} gives this sum for every
+number of leavers $k$, computed as $k\,(-t(k)) + (3 - k)(V - T)$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+State & $k = 0$ & $k = 1$ & $k = 2$ & $k = 3$ \\
+\midrule
+Close, $V = 6$    & $\mathbf{0}$ & $-1$ & $-8$ & $-21$ \\
+Ordinary, $V = 3$ & $-9$ & $\mathbf{-7}$ & $-11$ & $-21$ \\
+Blowout, $V = 1$  & $-15$ & $\mathbf{-11}$ & $-13$ & $-21$ \\
+\bottomrule
+\end{tabular}
+\caption{Sum of the three payoffs when $k$ fans leave. The largest value in
+each row is in bold.}
+\label{tab:coalition}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Close and ordinary games.} The best sum is reached by a PNE
+(nobody leaves, and exactly one fan leaves). In the ordinary game the PNE
+with one leaver is the most beneficial equilibrium: the sum is $-7$ against
+$-9$ for every mixed equilibrium, and no fan is worse off than in a mixed
+equilibrium.
+\item \textbf{Blowout.} The best sum is $-11$ with one leaver, but that
+profile is not an equilibrium, because a fan who stays gets $-5$ and can get
+$-4$ by leaving. The equilibria with the largest sum give $-13$, and in the
+pure ones two fans leave. The fan who becomes the second leaver gains $1$ and lowers the
+first leaver's payoff from $-1$ to $-4$. This is a Tragedy of the
+Commons~\cite{hardin}: each fan uses the early exit because the cost falls on someone
+else, and the group ends up $2$ utils worse off.
+\end{itemize}
+
+The most beneficial equilibrium of the ordinary game is not symmetric. One
+fan gets $-1$ and the other two get $-3$, and all three would like to be the
+one who leaves. A fan cannot move the group to the better
+asymmetric equilibrium by a unilateral switch. The only equilibrium that
+treats the fans alike is the fully mixed one, and it has the lowest sum.
+
+\subsection{Safety value}
+
+The safety value of a fan is the largest payoff the fan
+can guarantee against any behaviour of the other two. Suppose the fan leaves
+with probability $p$. If $m$ of the others leave, the fan's expected payoff is
+$-p\,t(1+m) + (1 - p)(V - T)$, which is smallest when $m = 2$. The guaranteed
+payoff is therefore
+\[
+f(p) = -7p + (1 - p)(V - T).
+\]
+In all three states $V - T > -7$, so $f$ is decreasing and is largest at
+$p = 0$. The safety strategy is to stay and the safety value is $V - T$: $0$
+in the close game, $-3$ in the ordinary game and $-5$ in the blowout.
+
+A Nash equilibrium always gives each player at least their
+safety value. Here the bound is tight. Because of \eqref{eq:indiff}, every fan
+who mixes gets exactly $V - T$, the same payoff as a fan who ignores the
+others and always stays. In a mixed equilibrium the fans who leave early use
+up the whole advantage of leaving early. Only a fan who plays a pure strategy can get more than the safety
+value: the single leaver in the ordinary game ($-1$ against $-3$), the two
+leavers in the blowout ($-4$ against $-5$), and the fan who leaves for sure in
+the blowout's partly mixed equilibria ($-3$ against $-5$).
+
+\subsection{Which equilibria are stable}\label{sec:stability}
+
+The proof that every finite game has a Nash equilibrium~\cite{nash} uses a
+map $\mathcal{B}$ that moves each player's weight toward a pure strategy that
+would improve their payoff. In our notation it sends $q_i$ to
+\[
+q_i' = \frac{q_i + c_{i,L}}{1 + c_{i,L} + c_{i,S}},
+\]
+and its fixed points are exactly the Nash equilibria.
+Figure~\ref{fig:field} shows the displacement field
+$D = \mathcal{B}(q) - q$, with all non-zero vectors drawn at the same length to show
+the structure of the field. Since the cube of profiles is three-dimensional, the figure
+shows the square of profiles in which Fans 1 and 2 use the same $q$. Two fans
+with the same $q$ face the same situation and are moved in the same way, so
+$\mathcal{B}$ maps this square to itself.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/nash_field_ordinary.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/nash_field_blowout.png}
+\caption{Displacement field of $\mathcal{B}$ on the square $q_1 = q_2$ for
+the ordinary game (left) and the blowout (right). Dots mark the Nash
+equilibria that lie in the square.}
+\label{fig:field}
+\end{figure}
+
+In the ordinary game the vectors on the left of the square point to the PNE
+$(0, 0, 1)$, and the vectors near the fully mixed equilibrium point away from
+it along one direction. The partly mixed equilibrium looks attracting in the
+figure, but only because the square keeps Fans 1 and 2 equal.
+
+To test all directions we moved each equilibrium by a random amount of at
+most $0.03$ in each coordinate, applied $\mathcal{B}$ $20{,}000$ times, and
+recorded whether the profile came back to within $0.01$ of the equilibrium.
+We did this $20$ times for each of the fourteen equilibria of the ordinary
+game and the blowout.
+
+\begin{itemize}
+\item Every pure equilibrium came back in all $20$ trials.
+\item No mixed equilibrium, partly or fully mixed, came back in any trial.
+\end{itemize}
+
+The reason can be seen at $(\tfrac23, \tfrac23, 0)$ in the ordinary game.
+With Fan 3 staying, Fan 2's expected payoff from leaving is $-1 - 3q_1$,
+which equals the payoff $-3$ from staying only at $q_1 = \tfrac23$. If Fan 1
+leaves slightly more often, Fan 2 does better by staying and lowers $q_2$.
+This raises Fan 1's payoff from leaving, $-1 - 3q_2$, so Fan 1 raises $q_1$
+further. The two keep moving apart until the profile reaches the PNE
+$(1, 0, 0)$. At a PNE the preferences are strict, so a small change in the
+other fans' $q$ does not change any best response.
+
+This stability result treats the three players as three distinct groups
+that each act as a bloc, for example three sets of parking lots. If the fans
+are instead interchangeable members of one crowd and $q$ is the share who
+leave, the relevant dynamic is single-population. Then the expected gain from
+leaving is $2 - 6q$ in the ordinary game and $4 - 6q$ in the blowout. The
+symmetric equilibrium $q = \tfrac13$ (respectively $\tfrac23$) is the unique
+evolutionarily stable state, and the crowd moves to it from any starting
+point. In both readings the same share of the crowd leaves early: one third in
+an ordinary game and two thirds in a blowout. What differs is whether the same
+fans leave every time, and only the bloc reading can say that.
+
+\subsection{Taking turns over a season}
+
+The most beneficial equilibrium is unfair in a single game. Now suppose the game is repeated, with probability $w$ of another round after
+each round, so that round $n$ carries weight $w^n$, as in the analysis of the
+repeated Prisoner's Dilemma~\cite{axelrod}. Season-ticket holders are in
+this position.
+
+\begin{itemize}
+\item \textbf{Ordinary game.} Suppose the fans take turns being the one who
+leaves. Each fan gets $-1, -3, -3$ over three games, an average of
+$-\tfrac73$, which is better than the $-3$ of the symmetric equilibrium and
+the same for everyone (exactly so on average; with $w < 1$, the fan who leaves first does slightly better). Every round is itself a PNE, so no fan gains by
+deviating in any round and the arrangement holds for every $w$.
+\item \textbf{Blowout.} Taking turns at the PNE with two leavers gives each
+fan an average of $-\tfrac{13}{3}$ for every $w$. Taking turns at the profile
+with one leaver gives $-\tfrac{11}{3}$, but a fan who is supposed to stay can
+get $-4$ instead of $-5$ by leaving. Suppose the fans retaliate: after a deviation they switch for good to
+the pure equilibrium in which the deviator is the one who stays, which gives
+the deviator $-5$ per round. This punishment is itself a pure equilibrium, so
+it is stable in the sense of Section~\ref{sec:stability}. The fan with the
+most to gain is the one who has just had a turn and faces $-5, -5, -1$. That
+fan's payoff from following the arrangement is
+\[
+F = \frac{-5 - 5w - w^2}{1 - w^3},
+\]
+and the payoff from deviating is
+\[
+C = -4 - \frac{5w}{1 - w}.
+\]
+The condition $F \ge C$ simplifies to $w^3 + 4w^2 - 1 \ge 0$, which holds for
+$w \ge 0.473$. Here $w$ is the chance that the same groups meet again in
+another blowout.
+\end{itemize}
+
+Fans who expect to meet again can therefore share the benefit of leaving
+early fairly, and in a blowout they can also avoid the loss found above, as
+long as the chance of another blowout together is at least about $47\%$.
+
+\subsection{Choosing realistic payoffs}\label{sec:regimes}
+
+The base values are illustrative. The number of leavers in a pure
+equilibrium does not depend on them, only on where the cost of staying,
+$T - V$, falls among the early-traffic costs. A profile with $k$ leavers is a PNE when no leaver
+prefers to stay, $t(k) \le T - V$, and no stayer prefers to leave,
+$T - V \le t(k+1)$. With $t(1) < t(2) < t(3)$ this gives four regimes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Cost of staying & Leavers in a PNE & Base-value example \\
+\midrule
+$T - V < t(1)$          & $0$ & close game, $T - V = 0$ \\
+$t(1) < T - V < t(2)$   & $1$ & ordinary game, $T - V = 3$ \\
+$t(2) < T - V < t(3)$   & $2$ & blowout, $T - V = 5$ \\
+$T - V > t(3)$          & $3$ & none \\
+\bottomrule
+\end{tabular}
+\caption{Number of leavers in a pure equilibrium as a function of $T - V$.}
+\label{tab:regimes}
+\end{table}
+
+Whatever values a future survey or traffic measurement gives, each game state
+falls into one row of Table~\ref{tab:regimes}, and the equilibrium counts
+above apply to it. If $T - V$ is exactly equal to some $t(k)$, a fan is
+indifferent at a pure profile and the game has a continuum of equilibria, so
+the final values should avoid such ties.
+
+The welfare comparisons also depend on the values: one leaver is better for
+the group than two exactly when $T - V < 2t(2) - t(1)$. With our evenly spaced
+$t$ this covers the whole two-leaver regime.
+
+\section{Policy}\label{sec:policy}
+
+The stadium cannot choose the fans' strategies, but it can change the
+payoffs. The regimes of Table~\ref{tab:regimes} show what matters: the
+number of early leavers depends on where the cost of staying, $T - V$, falls
+among the early-traffic costs $t(1) < t(2) < t(3)$. A policy changes behaviour
+only by moving $T - V$ or the $t(k)$ across one another.
+
+We compare the base values with three changes of the same size, $1.5$ utils.
+The size is chosen so that no state lands on a tie. Table~\ref{tab:policy}
+gives, for each state, the number of leavers in a pure equilibrium and the sum
+of payoffs in the most beneficial equilibrium, and the expected sum over the
+three states.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{3}{c}{Leavers in a PNE} & & \multicolumn{3}{c}{Best sum} &
+Expected \\
+\cmidrule{2-4}\cmidrule{6-8}
+Policy & Close & Ord. & Blow. & & Close & Ord. & Blow. & sum \\
+\midrule
+Base values                         & 0 & 1 & 2 & & $0$   & $-7$   & $-13$   & $-6.10$ \\
+$V + 1.5$, or $T - 1.5$             & 0 & 1 & 1 & & $4.5$ & $-4$   & $-8$    & $-2.25$ \\
+All $t(k) + 1.5$                    & 0 & 1 & 1 & & $0$   & $-8.5$ & $-12.5$ & $-6.75$ \\
+Only $t(2) + 1.5$                   & 0 & 1 & 1 & & $0$   & $-7$   & $-11$   & $-5.70$ \\
+\bottomrule
+\end{tabular}
+\caption{Effect of each policy. The expected sum uses the probabilities
+$0.3$, $0.5$ and $0.2$ of the three states.}
+\label{tab:policy}
+\end{table}
+
+\subsection{Raising $V$: post-game events}
+
+Fireworks, concerts or player appearances after the final out give fans a
+reason to stay that does not depend on the score. In the model this raises
+$V$ in every state. With $V$ higher by $1.5$ the cost of staying in a blowout
+falls from $5$ to $3.5$, below $t(2) = 4$, and the pure equilibria change from
+two leavers to one. Every fan who stays also gains $1.5$ directly. The
+expected sum rises from $-6.10$ to $-2.25$, the largest improvement in the
+table.
+
+The fully mixed probability falls as well. From $q = (T - V - 1)/6$ it goes
+from $\tfrac13$ to $\tfrac1{12}$ in an ordinary game and from $\tfrac23$ to
+$\tfrac5{12}$ in a blowout.
+
+\subsection{Lowering $T$: better exits and transit}
+
+More exit lanes after the game, better traffic control on the surrounding
+streets, or more fans on the bus all lower the post-game cost $T$. The payoff
+from staying is $V - T$, so in this model lowering $T$ by $1.5$ has exactly the
+same effect as raising $V$ by $1.5$, and the second row of
+Table~\ref{tab:policy} covers both. The two differ only in cost and in what
+is practical. A post-game event has to be paid for every night, while a
+faster exit is paid for once.
+
+\subsection{Raising $t(k)$: closing exits until the final out}
+
+The stadium could also make leaving early less attractive by keeping some
+exits closed until the game ends. If this slows every early leaver by $1.5$,
+then $t = (2.5, 5.5, 8.5)$. A blowout again changes from two leavers to one,
+because a second leaver would now get $-5.5$, which is worse than the $-5$
+from staying. But the fans who do leave pay more. The best sum improves
+slightly in a blowout, from $-13$ to $-12.5$, and gets worse in an ordinary
+game, from $-7$ to $-8.5$. Since ordinary games are the most likely, the
+expected sum falls from $-6.10$ to $-6.75$. At the base probabilities a blunt
+closure leaves the fans worse off. This ranking uses the illustrative
+probabilities: a blanket closure would beat the base values only if blowouts
+were more than three times as likely as ordinary games. Changes of equal size
+in utils are also not changes of equal cost.
+
+The loss in a blowout comes from the second leaver, so a better policy slows
+the early exit only when it is crowded. Suppose a limited number of exit lanes
+are open before the final out, enough for one third of the crowd to leave
+freely but not for two thirds. Then $t(1)$ is unchanged and $t(2)$ rises, say
+to $5.5$. In a blowout the pure equilibria now have one leaver and the sum is
+$-11$, which is the best that the fans can reach as a coalition
+(Table~\ref{tab:coalition}). The pure equilibria of the other two states do not
+change. No fan actually pays the higher cost in a pure equilibrium, because
+the prospect of the crowded exit is what keeps the second third in their
+seats. This needs the cap to raise $t(2)$ by more than $1$ util. A smaller
+increase leaves two leavers in a blowout and makes both worse off. The total
+rises, but not every fan gains: the fan who would have been the second leaver
+goes from $-4$ to $-5$.
+
+\subsection{Helping fans coordinate}
+
+Section~\ref{sec:results} showed that the most beneficial equilibrium has one
+third of the crowd leaving, that the game does not say which third, and that
+taking turns solves this fairly. The stadium can supply the missing
+coordination without changing any payoff, for example by giving a different
+group of parking lots an early-exit lane each night. In an ordinary game, following such
+a signal is an equilibrium, since no fan gains by leaving out of turn.
+Such a signal is a correlated equilibrium. In an ordinary game it only
+selects among equilibria that already exist, which makes it the cheapest of
+the policies. In a blowout it can do more. A signal that privately tells one
+group or two groups to leave, each with probability $\tfrac12$, is also a
+correlated equilibrium, and it raises the expected sum from $-13$ to $-12$, so
+coordination can do better than any Nash equilibrium.
+
+\subsection{Recommendation}
+
+\begin{itemize}
+\item Raising $V$ or lowering $T$ helps in every state and has the largest
+effect.
+\item Closing exits across the board does not pay at the base probabilities.
+\item Limiting the capacity of the early exit, if the limit is strict enough,
+removes the excess leaving in blowouts and raises the fans' total payoff.
+\item A rotating early-exit signal makes the best equilibrium fair.
+\end{itemize}
+
+\section{Limitations}\label{sec:limitations}
+
+\begin{itemize}
+\item \textbf{The payoff numbers are illustrative.} They were chosen to match
+the order of a fan's preferences and have not been measured.
+Table~\ref{tab:regimes} shows that the number of leavers depends only on the
+order of $T - V$ and the $t(k)$. The welfare and policy comparisons also
+depend on their values (Section~\ref{sec:regimes}).
+\item \textbf{Three players stand for tens of thousands.} With three players
+the share of the crowd that leaves can only be $0$, $\tfrac13$, $\tfrac23$ or
+$1$ in a pure equilibrium. A model with more players, and the early-traffic
+cost scaled to the same range, keeps the same shares of leavers. But each
+leaver then also slows other leavers, so too many fans leave early in ordinary
+games as well as in blowouts.
+\item \textbf{All fans are alike.} In reality some fans care more about the
+game than others, and fans who live far away face a different drive. With
+different values of $V$ the fans who value the game least would be the ones
+who leave, which would also settle who takes which role.
+\item \textbf{One decision at one moment.} Real fans can leave in any inning
+and can watch what others do before they decide.
+\item \textbf{Early leavers do not help those who stay.} In the model $T$ is
+a constant. In reality every car that leaves early is one car fewer in the
+post-game jam.
+\end{itemize}
+
+We checked how much the last simplification matters by letting the post-game
+cost depend on the number of fans who stay: $6$ if all three stay, $4$ if two
+stay and $2$ if one stays. These numbers are again illustrative. Three things
+change.
+
+\begin{itemize}
+\item \textbf{Mixing pays more.} In an ordinary game, the fully mixed
+equilibrium moves to $q = \tfrac15$ and gives each fan $-\tfrac{11}{5}$, which
+is better than the $-3$ of the base model, because the early leavers now make
+the post-game exit faster for the others. But $-\tfrac{11}{5}$ is also the
+safety value of this version of the game, so, as in the base model, a fan who
+mixes gains nothing over what they can guarantee for themselves.
+\item \textbf{The excess leaving in a blowout disappears.} The pure
+equilibria have one leaver, which is also the best outcome for the coalition.
+\item \textbf{A close game has too few leavers.} Everyone stays and the sum
+is $0$, but with one leaver the sum would be $-1 + 2 + 2 = 3$. No fan
+volunteers, because the leaver bears the cost and the others get the benefit.
+This is a volunteer's dilemma~\cite{diekmann}.
+\end{itemize}
+
+The pure equilibria of the ordinary game still have exactly one leaver, so
+the main prediction of the base model is not affected. The excess leaving we
+found in blowouts, however, depends on holding $T$ fixed.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Leaving a Dodgers game early to beat the traffic is a game in which each fan
+wants to do the opposite of the crowd. In our model the answer depends on the
+score. In a close game nobody leaves. In an ordinary game a third of the
+crowd leaves, which in our three-player model is also the best outcome for
+the group. In a
+blowout two thirds leave, one third more than is best, because a fan who
+joins the early exit does not count the delay imposed on the fans already
+using it.
+
+The equilibria in which every fan randomizes are fair, but they give each fan
+only what staying to the end would give, and they are unstable when the three
+groups act as separate blocs. In that case the stable outcomes are the ones in
+which a fixed part of the crowd leaves early. In a single anonymous crowd the
+same share leaves, but no fan does better than by staying. They are unfair in a single game, but fans who meet again
+can take turns, and the stadium can help them do so.
+
+For the stadium, the model favours making it better to stay over making it
+worse to leave. A post-game event or a faster exit helps in every state. If
+the early exit is to be restricted at all, the restriction should bind only
+when the early exit is crowded.
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\appendix
+
+\section{Code}\label{app:code}
+
+The program is written in Python and uses exact fractions, except for the
+square root in the quadratic case. The listings below
+are the parts that define the game, test whether a profile is a Nash
+equilibrium, find all equilibria, and apply the map $\mathcal{B}$ of
+Section~\ref{sec:results}. In the code \texttt{T} is a triple, the post-game
+cost for one, two or three stayers. In the base model the three entries are
+equal.
+
+\subsection*{The game and the best-response test}
+
+{\footnotesize
+\begin{verbatim}
+class Game:
+    def __init__(self, V, T, t):
+        self.V, self.t = V, tuple(t)
+        self.T = tuple(T) if isinstance(T, (tuple, list)) else (T, T, T)
+        # What I get when m of the OTHER two fans leave:
+        self.leave = [-self.t[m] for m in range(N)]             # m+1 leavers
+        self.stay = [V - self.T[N - 1 - m] for m in range(N)]   # 3-m stayers
+        self.gain = [self.leave[m] - self.stay[m] for m in range(N)]
+        assert self.gain[0] > self.gain[1] > self.gain[2], \
+            "model assumes leaving gets less attractive as more fans leave"
+
+    def options(self, i, q):
+        """Fan i's expected payoff from (leaving, staying) against the others' q."""
+        a, b = [q[j] for j in range(N) if j != i]
+        p = ((1 - a) * (1 - b), a * (1 - b) + b * (1 - a), a * b)
+        return (sum(p[m] * self.leave[m] for m in range(N)),
+                sum(p[m] * self.stay[m] for m in range(N)))
+
+    def payoffs(self, q):
+        out = []
+        for i in range(N):
+            L, S = self.options(i, q)
+            out.append(q[i] * L + (1 - q[i]) * S)
+        return out
+
+    def regret(self, q):
+        """Largest gain any fan can get by deviating alone. Zero <=> Nash
+        equilibrium. (The gains c of the best-response test.)"""
+        worst = 0
+        for i in range(N):
+            L, S = self.options(i, q)
+            worst = max(worst, max(L, S) - (q[i] * L + (1 - q[i]) * S))
+        return worst
+\end{verbatim}
+}
+
+\subsection*{Finding all equilibria}
+
+{\footnotesize
+\begin{verbatim}
+    def equilibria(self):
+        """All Nash equilibria, by trying every support: each fan is S, L, or
+        mixing. A mixing fan must be indifferent between L and S (equilibrium
+        principle): the expected gain from leaving, over what the others do, is 0.
+        """
+        g = self.gain
+        found, notes = [], []
+        for support in product("SLM", repeat=N):
+            mixers = [i for i in range(N) if support[i] == "M"]
+            m = support.count("L")  # fans who leave for sure
+            candidates = []
+            if len(mixers) == 0:
+                candidates = [None]
+            elif len(mixers) == 1:
+                # Indifferent only if the pure others happen to make L tie with
+                # S; then a whole segment of q works. Not generic.
+                if g[m] == 0:
+                    notes.append(f"degenerate tie: support {''.join(support)} "
+                                 f"is an equilibrium for a range of q")
+                continue
+            elif len(mixers) == 2:
+                # Each mixer faces the other mixer (leaves w.p. q) and the pure
+                # fan:  g(m)(1-q) + g(m+1) q = 0
+                candidates = [F(g[m]) / F(g[m] - g[m + 1])]
+            else:
+                # All three mix. Subtracting two fans' equations gives
+                # (q_j - q_k) * (negative number) = 0, so the solution is
+                # symmetric:  g0 (1-q)^2 + 2 g1 q(1-q) + g2 q^2 = 0.
+                a, b, c = g[0] - 2 * g[1] + g[2], 2 * (g[1] - g[0]), g[0]
+                if a == 0:
+                    candidates = [F(-c) / F(b)]
+                elif b * b - 4 * a * c >= 0:
+                    r = sqrt(b * b - 4 * a * c)
+                    candidates = [(-b + s * r) / (2 * a) for s in (1, -1)]
+            for x in candidates:
+                if x is not None and not (0 < x < 1):
+                    continue
+                q = [x if support[i] == "M" else (1 if support[i] == "L" else 0)
+                     for i in range(N)]
+                if self.regret(q) <= TOL and q not in found:
+                    found.append(q)
+        return found, notes
+\end{verbatim}
+}
+
+\subsection*{The map $\mathcal{B}$}
+
+{\footnotesize
+\begin{verbatim}
+def nash_step(game, q):
+    """One step of the map B: each fan shifts weight toward the
+    option that would have paid more. Fixed points of B = Nash equilibria."""
+    new = []
+    for i in range(3):
+        L, S = game.options(i, q)
+        now = q[i] * L + (1 - q[i]) * S
+        cL, cS = max(L - now, 0), max(S - now, 0)
+        new.append((q[i] + cL) / (1 + cL + cS))
+    return new
+\end{verbatim}
+}
+
+\end{document}

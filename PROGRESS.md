@@ -1,0 +1,19 @@
+# Progress
+
+## Phase 0 — Setup: DONE (2026-12-07)
+- git init; hand-scaffolded Next.js 16 (App Router, TS, Turbopack) with `output: 'export'`, `trailingSlash`, unoptimized images.
+- MDX via @next/mdx with remark-math + rehype-katex (string plugin names for Turbopack); KaTeX CSS bundled; verified math renders at build.
+- Fonts: Inter / Oswald / JetBrains Mono via next/font (self-hosted; no runtime font requests in out/).
+- motion, vitest (+jsdom, testing-library), Playwright (chromium installed), serve.
+- Scripts: dev, build, test, test:e2e, lint, typecheck. All pass.
+- Contracts: `src/lib/types.ts`, `src/styles/tokens.css`. Aliases: `@/*` → src, `@content/*` → content.
+- `public/paper.pdf` copied from `paper/math_167_final_project_v2.0.pdf`.
+- `app/page.tsx` is a placeholder; `content/_smoke.mdx` is a pipeline smoke file (delete at assembly).
+
+## Phase 1 — Foundations: NEXT
+- paper-analyst, game-engine, stadium-artist in parallel.
+
+## Phase 2 — Interactives + assembly: pending
+## Phase 3 — QA: pending
+## Phase 4 — Fix loop: pending
+## Phase 5 — Deploy: pending
