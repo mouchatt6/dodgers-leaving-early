@@ -83,12 +83,12 @@ section[tabindex='-1']:focus { outline: none; }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: var(--sp-2) 0; }
 .prose .katex { font-size: 1.08em; }
 .prose figure { max-width: none; }
-.prose a { text-underline-offset: 3px; }
+.prose a { color: var(--c-royal-300); text-underline-offset: 3px; }
 .cite a { text-decoration: none; }
 
 /* Paper tables */
 .table-wrap { overflow-x: auto; }
-.table-pair { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.table-pair { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
 .paper-table { border-collapse: collapse; width: 100%; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: var(--fs-1); }
 .paper-table caption { text-align: left; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2); color: var(--c-light-400); padding-bottom: var(--sp-2); }
 .paper-table th, .paper-table td { padding: var(--sp-2) var(--sp-3); text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -102,7 +102,7 @@ section[tabindex='-1']:focus { outline: none; }
 /* Nash field */
 .nash-field__svg { width: 100%; max-width: 560px; display: block; margin: var(--sp-3) auto 0; }
 .nash-field__tick text, .nash-field__axis { fill: var(--text-muted); font-size: 14px; font-family: var(--font-ui); }
-.nash-field__label { fill: var(--text); font-size: 14px; font-family: var(--font-ui); paint-order: stroke; stroke: var(--c-night-900); stroke-width: 4px; }
+.nash-field__label { fill: var(--text); font-size: 14px; font-family: var(--font-ui); paint-order: stroke; stroke: var(--c-night-900); stroke-width: 7px; stroke-linejoin: round; }
 .nash-field__legend { font-size: var(--fs-0); color: var(--text-muted); }
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
 .segmented button { font: inherit; font-size: var(--fs-0); padding: var(--sp-2) var(--sp-4); background: none; color: var(--text-muted); border: 0; cursor: pointer; }
@@ -132,3 +132,5 @@ section[tabindex='-1']:focus { outline: none; }
 .site-footer p { margin: var(--sp-2) auto; max-width: 60ch; }
 :root[data-presenter='true'] .site-footer__keys,
 :root[data-presenter='true'] .tldr__caveat { display: none; }
+
+.table-legend { font: var(--fs-0)/1.5 var(--font-ui); color: var(--text-muted); margin: var(--sp-2) 0 0; }

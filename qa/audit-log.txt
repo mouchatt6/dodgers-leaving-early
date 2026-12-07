@@ -1,0 +1,42 @@
+[1920] docScrollWidth=1920 vw=1920 overflowing=0 
+[1920] anchors: 48 hash links, missing=[] dupIds=[]
+[1920] figures=figure-1,figure-10,figure-2,figure-3,figure-4,figure-5,figure-6,figure-7,figure-8,figure-9 innings=inning-1,inning-2,inning-3,inning-4,inning-5,inning-6,inning-7,inning-8,inning-9 appendix=appendix-cite,appendix-code,appendix-correlated,appendix-extensions,appendix-heading,appendix-references,appendix-regimes,appendix-repeated-game,appendix-stability
+[1920] key jumps (inning top px after key): 1:72 2:72 3:72 4:72 5:72 6:72 7:72 8:72 9:72
+[1920] after A: 8/8 appendix panels open
+[1920] after 2nd A: 0 open
+[1920] presenter=true
+[1920] deep link #appendix-repeated-game -> open=true top=358
+[1920] deep link #figure-6 top=-10547
+[1920] external requests: none
+[1920] console errors/warnings: none
+[1440] docScrollWidth=1440 vw=1440 overflowing=0 
+[1440] anchors: 48 hash links, missing=[] dupIds=[]
+[1440] figures=figure-1,figure-10,figure-2,figure-3,figure-4,figure-5,figure-6,figure-7,figure-8,figure-9 innings=inning-1,inning-2,inning-3,inning-4,inning-5,inning-6,inning-7,inning-8,inning-9 appendix=appendix-cite,appendix-code,appendix-correlated,appendix-extensions,appendix-heading,appendix-references,appendix-regimes,appendix-repeated-game,appendix-stability
+[1440] key jumps (inning top px after key): 1:72 2:72 3:72 4:72 5:72 6:72 7:72 8:72 9:72
+[1440] after A: 8/8 appendix panels open
+[1440] after 2nd A: 0 open
+[1440] presenter=true
+[1440] deep link #appendix-repeated-game -> open=true top=356
+[1440] deep link #figure-6 top=-10546
+[1440] external requests: none
+[1440] console errors/warnings: none
+[390] docScrollWidth=390 vw=390 overflowing=15 g. right=400 | g. right=400 | path. right=400 | path. right=400 | path. right=400 | path. right=400 | path. right=400 | g. right=195 | path. right=195 | path. right=195 | path. right=195 | math. right=431 | semantics. right=431 | mrow. right=431 | msub. right=413
+[390] anchors: 48 hash links, missing=[] dupIds=[]
+[390] figures=figure-1,figure-10,figure-2,figure-3,figure-4,figure-5,figure-6,figure-7,figure-8,figure-9 innings=inning-1,inning-2,inning-3,inning-4,inning-5,inning-6,inning-7,inning-8,inning-9 appendix=appendix-cite,appendix-code,appendix-correlated,appendix-extensions,appendix-heading,appendix-references,appendix-regimes,appendix-repeated-game,appendix-stability
+[390] key jumps (inning top px after key): 1:72 2:72 3:72 4:72 5:104 6:72 7:101 8:72 9:72
+[390] after A: 8/8 appendix panels open
+[390] after 2nd A: 0 open
+[390] presenter=true
+[390] deep link #appendix-repeated-game -> open=true top=343
+[390] deep link #figure-6 top=-15862
+[390] external requests: none
+[390] console errors/warnings: none
+[1920-rm] docScrollWidth=1920 vw=1920 overflowing=0 
+[1920-rm] external requests: none
+[1920-rm] console errors/warnings: none
+[1440-rm] docScrollWidth=1440 vw=1440 overflowing=0 
+[1440-rm] external requests: none
+[1440-rm] console errors/warnings: none
+[390-rm] docScrollWidth=390 vw=390 overflowing=15 g. right=400 | g. right=400 | path. right=400 | path. right=400 | path. right=400 | path. right=400 | path. right=400 | g. right=195 | path. right=195 | path. right=195 | path. right=195 | math. right=431 | semantics. right=431 | mrow. right=431 | msub. right=413
+[390-rm] external requests: none
+[390-rm] console errors/warnings: none

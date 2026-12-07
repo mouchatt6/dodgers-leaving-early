@@ -7,10 +7,9 @@
 }
 @media (min-width: 1100px) {
   .root {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: start;
   }
-  .stage { position: sticky; top: calc(var(--nav-height) + var(--sp-4)); }
 }
 .stage, .panel {
   display: flex;
@@ -111,3 +110,33 @@
   .barRow { grid-template-columns: 5.5rem minmax(0, 1fr) 4rem; }
   .ledgerRow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'state sum' 'detail detail'; }
 }
+.warning {
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--c-light-400);
+  border-radius: var(--r-2);
+  background: rgb(255 209 92 / 0.08);
+  color: var(--c-light-300);
+  font-size: var(--fs-1);
+  line-height: 1.5;
+}
+.warning ul { margin: var(--sp-1) 0 0; padding-left: 1.2em; }
+
+/* Presenter mode (P): more room for the stadium, larger readouts. */
+:global(:root[data-presenter='true']) .root {
+  --fs-0: 1.25rem;
+  --fs-1: 1.375rem;
+}
+@media (min-width: 1100px) {
+  :global(:root[data-presenter='true']) .root { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+:global(:root[data-presenter='true']) .legend,
+:global(:root[data-presenter='true']) .ledgerState,
+:global(:root[data-presenter='true']) .text h3 { font-size: 1.625rem; }
+:global(:root[data-presenter='true']) .big { font-size: 2.25rem; }
+:global(:root[data-presenter='true']) .ledgerRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'state sum' 'detail detail';
+}
+:global(:root[data-presenter='true']) .barRow { grid-template-columns: 11rem minmax(0, 1fr) 5rem; }
+:global(:root[data-presenter='true']) .slotTop { font-size: 18px; }
+:global(:root[data-presenter='true']) .slotMain { font-size: 28px; }

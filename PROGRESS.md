@@ -19,8 +19,11 @@
 - mdx-components.tsx currently has local STUBS for CrowdSim/PolicyWhatIf (uncommitted); the real version is the committed one minus stubs — restore `import { CrowdSim, PolicyWhatIf } from '@/components/interactives'` once interactives lands.
 - interactives: DONE. CrowdSim (figure-4), PolicyWhatIf (figure-9) wired; e2e smoke 2/2 pass on '/'; no horizontal overflow at 1440/390.
 ## Phase 2.5 — ai-design-check: DONE (report qa/DESIGN-CHECK.md). Also fixed: Reveal never firing on tall innings at 390px; KaTeX CSS/renderer version mismatch. — runs after assembly, before QA
-## Phase 3 — QA: IN PROGRESS (qa-reviewer)
-## Phase 4 — Fix loop: pending
+## Phase 3 — QA round 1: DONE — qa/REPORT.md: 0 Critical, 2 High (H1 Table 3 clipped, H2 animation legibility), 6 Medium, 13 Low; content accurate.
+## Phase 4 — Fix loop round 1: IN PROGRESS
+- Orchestrator: H1, M2, Fig 7 legend, Fig 10 label halo, link contrast, caption minus signs (done, uncommitted).
+- interactives-fix: H2, M1, M3, M5, M6, tie labels. stadium-artist-fix: M4 hero status/pause, stars behind text.
+- TODO: verify #figure-6 deep link on fresh load (audit log showed top=-10546).
 ## Phase 5 — Deploy: pending
 
 ### Phase 1 status (in progress)

@@ -8,7 +8,7 @@ export interface Point {
   y: number;
 }
 
-export const STADIUM_VIEWBOX = { width: 1200, height: 820 } as const;
+export const STADIUM_VIEWBOX = { width: 1200, height: 980 } as const;
 export const STADIUM_VIEWBOX_STRING = `0 0 ${STADIUM_VIEWBOX.width} ${STADIUM_VIEWBOX.height}`;
 
 export const SECTION_LABELS = ['Field level', 'Loge', 'Top deck'] as const;
@@ -86,10 +86,10 @@ export const LOT_ANCHORS: readonly [Point, Point, Point] = [
 /** Junction where the three feeders meet and the two exit roads fork. */
 export const JUNCTION: Point = { x: 600, y: 730 };
 
-/** Road lane paths, from the lots outward. Both run off the edge of the viewBox. */
+/** Road lane paths, from the lots outward. Both run horizontally to the sides of the viewBox, with the gates well inside it. */
 export const ROADS = {
-  early: 'M 600 730 C 600 775 500 785 380 790 L -30 795',
-  main: 'M 600 730 C 600 775 700 785 820 790 L 1230 795',
+  early: 'M 600 730 C 600 830 520 880 400 880 L -30 880',
+  main: 'M 600 730 C 600 830 680 880 800 880 L 1230 880',
 } as const;
 
 /** Connector roads from each lot to the junction (cars start at LOT_ANCHORS[i]). */
@@ -111,11 +111,11 @@ export const ROAD_PATHS: Readonly<Record<RoadKey, string>> = {
 
 /** Road widths in viewBox units. */
 export const ROAD_WIDTH: Readonly<Record<RoadKey, number>> = {
-  early: 20,
-  main: 38,
-  'feeder-1': 12,
-  'feeder-2': 12,
-  'feeder-3': 12,
+  early: 40,
+  main: 92,
+  'feeder-1': 26,
+  'feeder-2': 26,
+  'feeder-3': 26,
 };
 
 /** Number of lanes cars are spread across on each road. */
@@ -129,8 +129,8 @@ export const ROAD_LANES: Readonly<Record<RoadKey, number>> = {
 
 /** Gate (road-mouth barrier) positions. */
 export const GATE_POINTS = {
-  early: { x: 330, y: 791 },
-  main: { x: 870, y: 791 },
+  early: { x: 300, y: 880 },
+  main: { x: 900, y: 880 },
 } as const;
 
 /** Slot for the center-field scoreboard (viewBox units). */

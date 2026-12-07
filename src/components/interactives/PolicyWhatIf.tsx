@@ -4,14 +4,15 @@ import { useState } from 'react';
 import { Stadium } from '@/components/stadium';
 import type { GateState } from '@/components/stadium';
 import { fmt, fixed, tuple } from '@/components/figures/format';
-import { PAPER_PROBS, STATE_LABELS } from '@/lib/game';
-import { POLICIES, evaluatePolicy } from '@/lib/policy';
+import { PAPER_MODEL, PAPER_PROBS, STATE_LABELS, paramsFor, validateParams } from '@/lib/game';
+import { POLICIES, applyPolicy, capMinimumRaise, evaluatePolicy } from '@/lib/policy';
 import type { PolicyId, ScoreState, StateProbabilities } from '@/lib/types';
 import { SCORE_STATES } from '@/lib/types';
 import styles from './PolicyWhatIf.module.css';
 
 const EPS = 1e-9;
 const DEFAULT_DELTA = POLICIES.find((p) => p.delta !== undefined)?.delta ?? 1.5;
+const typo = (x: string) => x.replace(/ - /g, ' − ');
 const round2 = (x: number) => Math.round(x * 100) / 100;
 const signed = (x: number, f: (n: number) => string = fmt) =>
   Math.abs(x) < EPS ? f(0) : `${x > 0 ? '+' : '−'}${f(Math.abs(x))}`;
@@ -41,11 +42,25 @@ export function PolicyWhatIf() {
   const base = evaluatePolicy('base', probs, undefined, delta);
   const policy = res.policy;
   const change = res.changeVsBase;
-  const tone = id === 'base' ? undefined : change > EPS ? 'good' : change < -EPS ? 'bad' : undefined;
+  // Parameters the chosen change produces; any tie or broken ordering is outside the paper's model.
+  const changed = applyPolicy(id, PAPER_MODEL, delta);
+  const issues = new Map<string, string[]>();
+  if (id !== 'base') {
+    for (const st of SCORE_STATES) {
+      for (const w of validateParams(paramsFor(st, changed))) {
+        issues.set(w, [...(issues.get(w) ?? []), STATE_LABELS[st].toLowerCase()]);
+      }
+    }
+  }
+  const outside = issues.size > 0;
+  const capRaise = capMinimumRaise();
+  const tone = id === 'base' || outside ? undefined : change > EPS ? 'good' : change < -EPS ? 'bad' : undefined;
   const verdict =
     id === 'base'
       ? 'The base model is the benchmark.'
-      : change > EPS
+      : outside
+        ? 'No verdict at this change size: it leaves the paper’s model (see the warning).'
+        : change > EPS
         ? `At these probabilities: beats the base case by ${signed(change, (n) => fixed(n))}`
         : change < -EPS
           ? `At these probabilities: does not beat the base case (${signed(change, (n) => fixed(n))})`
@@ -83,9 +98,42 @@ export function PolicyWhatIf() {
           }
         />
         <p className={styles.small}>
-          Totals use the most beneficial pure equilibrium in each state, and the correlated equilibrium for the signal,
-          as in Table 10.
+          Totals use the most beneficial pure equilibrium in each state
+          {id === 'rotating-signal'
+            ? '; the signal’s expected total is computed by this site from the paper’s per-state values (' +
+              SCORE_STATES.map((st) => fmt(res.states[st].bestSum)).join(', ') +
+              '); not in Table 10.'
+            : ', as in Table 10.'}
         </p>
+        {outside && (
+          <div className={styles.warning} role="alert" data-testid="policy-warning">
+            <b>Outside the paper’s model</b>
+            <ul>
+              {[...issues].map(([w, where]) => (
+                <li key={w}>
+                  At Δ = {fixed(delta, 1)} ({where.join(', ')}): {typo(w)}
+                </li>
+              ))}
+              {id === 'cap-early-exit' && (
+                <li>
+                  The paper requires t(2) to rise by more than {fmt(capRaise)} for the cap to remove the second leaver in a
+                  blowout; a raise of exactly {fmt(capRaise)} only ties.
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
+        <div className={styles.verdict} data-tone={tone} aria-live="polite" data-testid="policy-verdict">
+          {verdict}
+        </div>
+
+        <div className={styles.text}>
+          <h3>Who wins, who loses</h3>
+          <p data-testid="policy-winners">{res.winnersLosers}</p>
+          <h3>When does this beat the base case?</h3>
+          <p data-testid="policy-condition">{res.condition}</p>
+        </div>
+
       </div>
 
       <div className={styles.panel}>
@@ -192,17 +240,11 @@ export function PolicyWhatIf() {
               </span>
             </div>
           ))}
-        </div>
-
-        <div className={styles.verdict} data-tone={tone} aria-live="polite" data-testid="policy-verdict">
-          {verdict}
-        </div>
-
-        <div className={styles.text}>
-          <h3>Who wins, who loses</h3>
-          <p data-testid="policy-winners">{res.winnersLosers}</p>
-          <h3>When does this beat the base case?</h3>
-          <p data-testid="policy-condition">{res.condition}</p>
+          {id === 'rotating-signal' && (
+            <p className={styles.small}>
+              Signal total: computed from the paper’s per-state values; not in Table 10.
+            </p>
+          )}
         </div>
 
         <details className={styles.advanced}>

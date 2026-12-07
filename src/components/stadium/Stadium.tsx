@@ -119,37 +119,37 @@ export function Stadium({
         </filter>
       </defs>
 
-      {bare && <ellipse cx={600} cy={430} rx={600} ry={400} fill="#050b1f" opacity={0.55} />}
+      {bare && <ellipse cx={600} cy={490} rx={620} ry={490} fill="#050b1f" opacity={0.55} />}
       {!bare && <rect width={STADIUM_VIEWBOX.width} height={STADIUM_VIEWBOX.height} fill={`url(#${id('ground')})`} />}
 
       {/* Roads */}
       <g fill="none" strokeLinecap="butt">
         {FEEDERS.map((d, i) => (
           <g key={i}>
-            <path d={d} stroke="#3b4f9a" strokeWidth={ROAD_WIDTH['feeder-1'] + 3} />
+            <path d={d} stroke="#3b4f9a" strokeWidth={ROAD_WIDTH['feeder-1'] + 4} />
             <path d={d} stroke="#2a3b7a" strokeWidth={ROAD_WIDTH['feeder-1']} />
           </g>
         ))}
         {(['main', 'early'] as const).map((k) => (
           <g key={k}>
-            <path d={ROADS[k]} stroke="#3b4f9a" strokeWidth={ROAD_WIDTH[k] + 5} />
+            <path d={ROADS[k]} stroke="#3b4f9a" strokeWidth={ROAD_WIDTH[k] + 6} />
             <path d={ROADS[k]} stroke="#2a3b7a" strokeWidth={ROAD_WIDTH[k]} />
             {k === 'main' && (
-              <path d={ROADS.main} stroke="#5d6b99" strokeWidth={1.4} strokeDasharray="12 12" opacity={0.55} transform="translate(0 -6.3)" />
+              <path d={ROADS.main} stroke="#5d6b99" strokeWidth={2} strokeDasharray="16 14" opacity={0.55} transform="translate(0 -14)" />
             )}
             {k === 'main' && (
-              <path d={ROADS.main} stroke="#5d6b99" strokeWidth={1.4} strokeDasharray="12 12" opacity={0.55} transform="translate(0 6.3)" />
+              <path d={ROADS.main} stroke="#5d6b99" strokeWidth={2} strokeDasharray="16 14" opacity={0.55} transform="translate(0 14)" />
             )}
-            <path d={ROADS[k]} stroke="var(--c-light-400)" strokeWidth={1.6} strokeDasharray="14 12" opacity={k === 'early' ? 0.7 : 0.0} />
+            <path d={ROADS[k]} stroke="var(--c-light-400)" strokeWidth={2.4} strokeDasharray="16 14" opacity={k === 'early' ? 0.7 : 0.0} />
           </g>
         ))}
-        <circle cx={600} cy={730} r={22} fill="#2a3b7a" stroke="#0c1431" strokeWidth={3} />
+        <circle cx={600} cy={730} r={36} fill="#2a3b7a" stroke="#0c1431" strokeWidth={3} />
       </g>
 
       {/* Road labels */}
       <g className={styles.roadLabel}>
-        <text x={160} y={778} textAnchor="middle">EARLY EXIT</text>
-        <text x={1030} y={778} textAnchor="middle">MAIN EXIT</text>
+        <text x={150} y={950} textAnchor="middle">EARLY EXIT</text>
+        <text x={1050} y={950} textAnchor="middle">MAIN EXIT</text>
       </g>
 
       {/* Parking lots */}
@@ -313,18 +313,18 @@ function Gate({ at, width, state }: { at: { x: number; y: number }; width: numbe
   return (
     <g data-gate-state={state}>
       <g style={{ transform: `rotate(${rotate}deg)`, transformOrigin: `${post.x}px ${post.y}px`, transition: 'transform var(--dur-med) var(--ease-out)' }}>
-        <line x1={post.x} y1={post.y} x2={post.x} y2={post.y - arm} stroke="#ffffff" strokeWidth={5} strokeLinecap="round" />
-        <line x1={post.x} y1={post.y} x2={post.x} y2={post.y - arm} stroke="var(--c-brake-500)" strokeWidth={5} strokeDasharray="6 6" />
+        <line x1={post.x} y1={post.y} x2={post.x} y2={post.y - arm} stroke="#ffffff" strokeWidth={9} strokeLinecap="round" />
+        <line x1={post.x} y1={post.y} x2={post.x} y2={post.y - arm} stroke="var(--c-brake-500)" strokeWidth={9} strokeDasharray="10 10" />
       </g>
-      <rect x={post.x - 6} y={post.y - 3} width={12} height={14} rx={3} fill="#0c1431" stroke="#2c3f86" strokeWidth={1.5} />
-      <circle cx={post.x} cy={post.y + 4} r={3.4} fill={lamp} />
+      <rect x={post.x - 9} y={post.y - 4} width={18} height={20} rx={3} fill="#0c1431" stroke="#2c3f86" strokeWidth={1.5} />
+      <circle cx={post.x} cy={post.y + 4} r={5} fill={lamp} />
       {state === 'closed' && (
         <>
-          <path d={`M ${at.x - 16} ${at.y - width / 2 - 10} l 6 -12 l 6 12 Z`} fill="var(--c-brake-400)" />
-          <path d={`M ${at.x - 16} ${at.y + width / 2 + 24} l 6 -12 l 6 12 Z`} fill="var(--c-brake-400)" />
+          <path d={`M ${at.x - 24} ${at.y - width / 2 - 14} l 9 -18 l 9 18 Z`} fill="var(--c-brake-400)" />
+          <path d={`M ${at.x - 24} ${at.y + width / 2 + 34} l 9 -18 l 9 18 Z`} fill="var(--c-brake-400)" />
         </>
       )}
-      {state === 'capped' && <path d={`M ${at.x - 16} ${at.y + width / 2 + 24} l 6 -12 l 6 12 Z`} fill="var(--c-light-400)" />}
+      {state === 'capped' && <path d={`M ${at.x - 24} ${at.y + width / 2 + 34} l 9 -18 l 9 18 Z`} fill="var(--c-light-400)" />}
     </g>
   );
 }

@@ -29,6 +29,12 @@ const EPS = 1e-9;
 /** Fraction of the timeline spent on the 7th/8th before the final out. */
 const FINAL_OUT = 0.5;
 const POST_START = 0.56;
+/** Cars drawn per leaver on the early road and per stayer in the jam; illustrative, not to scale. */
+const EARLY_CARS_PER_LEAVER = 4;
+const JAM_CARS_PER_STAYER = 14;
+/** Early-road spacing at one leaver; the stream tightens as 1/k until cars nearly touch. */
+const EARLY_SPACING = 120;
+const FEEDER_SCALE = 1.4;
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const sectionName = (i: number) => `Section ${i + 1}`;
@@ -97,9 +103,10 @@ export function CrowdSim() {
   const pay = payoff(profile, params);
   const gains = SECTIONS.map((i) => gainFromSwitching(i, profile, params));
   const equilibrium = isPureNash(profile, params);
-  const hasTie = gains.some((g) => Math.abs(g.gain) < EPS);
+  const tied = SECTIONS.filter((i) => Math.abs(gains[i].gain) < EPS);
   const warnings = validateParams(params);
   const regime = classifyRegime(params);
+  const orderBroken = !(params.t[0] < params.t[1] && params.t[1] < params.t[2]);
   const total = pay[0] + pay[1] + pay[2];
 
   const changeState = (s: ScoreState) => {
@@ -224,7 +231,7 @@ export function CrowdSim() {
       label: sectionName(i),
       color: SECTION_VARS[i],
       value: pay[i],
-      note: `${profile[i] === 'L' ? 'Leaves' : 'Stays'}${tie ? ' · tie: indifferent' : ''}`,
+      note: `${profile[i] === 'L' ? 'Leaves' : 'Stays'}${tie ? ' · tie (gain 0)' : ''}`,
       arrow: dir,
       arrowLabel: dir
         ? `${g.gain > 0 ? '+' : '−'}${fmt(Math.abs(g.gain))} by ${g.to === 'L' ? 'leaving' : 'staying'}`
@@ -236,6 +243,13 @@ export function CrowdSim() {
   const summaryText =
     `Payoffs ${pay.map((x) => fmt(x)).join(', ')}. ${k} ${k === 1 ? 'leaver' : 'leavers'}. ` +
     (equilibrium ? 'Nash equilibrium.' : 'Not an equilibrium.');
+
+  const explainer = (
+      <p className={styles.explainer}>
+          A stayer gets V − T = {fmt(params.V)} − {fmt(params.T)} = <b>{fmt(params.V - params.T)}</b>; a leaver gets −t(k):{' '}
+          {params.t.map((x, i) => `k = ${i + 1}: ${fmt(-x)}`).join(', ')}.
+        </p>
+  );
 
   return (
     <div className={styles.root} data-testid="crowd-sim">
@@ -259,20 +273,28 @@ export function CrowdSim() {
           {p !== null && (
             <>
               {SECTIONS.filter((i) => profile[i] === 'L').map((i) => (
-                <CarStream key={`f${i}`} path={`feeder-${i + 1}` as 'feeder-1'} count={2} progress={clamp(a / 0.45)} seed={i} />
+                <CarStream key={`f${i}`} path={`feeder-${i + 1}` as 'feeder-1'} count={3} progress={clamp(a / 0.45)} seed={i} scale={FEEDER_SCALE} baseSpacing={60} />
               ))}
               {k > 0 && (
-                <CarStream path="early" count={3 * k} progress={earlyProgress} density={k} braking={k >= 2} seed={1} />
+                <CarStream
+                  path="early"
+                  count={EARLY_CARS_PER_LEAVER * k}
+                  progress={earlyProgress}
+                  density={k}
+                  baseSpacing={EARLY_SPACING}
+                  braking={k >= 2}
+                  seed={1}
+                />
               )}
               {SECTIONS.filter((i) => profile[i] === 'S').map((i) => (
-                <CarStream key={`s${i}`} path={`feeder-${i + 1}` as 'feeder-1'} count={2} progress={clamp(b / 0.4)} seed={i + 2} />
+                <CarStream key={`s${i}`} path={`feeder-${i + 1}` as 'feeder-1'} count={3} progress={clamp(b / 0.4)} seed={i + 2} scale={FEEDER_SCALE} baseSpacing={60} />
               ))}
               {stayers > 0 && b > 0 && (
                 <CarStream
                   path="main"
-                  count={4 * stayers}
-                  progress={clamp((b - 0.25) / 0.75) * 0.6}
-                  density={2.2}
+                  count={JAM_CARS_PER_STAYER * stayers}
+                  progress={clamp((b - 0.25) / 0.75) * 0.7}
+                  density={3}
                   braking
                   mode="queue"
                   seed={2}
@@ -285,6 +307,50 @@ export function CrowdSim() {
           <span className={styles.phase} data-testid="crowdsim-phase">{caption(p, k)}</span>
           <span>Illustrative animation — not to scale</span>
         </div>
+        {explainer}
+        <details className={styles.advanced}>
+          <summary>Advanced: edit the parameters</summary>
+          <div className={styles.fields}>
+            {(
+              [
+                [`V${state}` as DraftKey, `V (${STATE_LABELS[state].toLowerCase()})`],
+                ['T', 'T'],
+                ['t1', 't(1)'],
+                ['t2', 't(2)'],
+                ['t3', 't(3)'],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className={styles.field}>
+                {label}
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  step="0.5"
+                  value={drafts[key]}
+                  onChange={(e) => setDraft(key, e.target.value)}
+                />
+              </label>
+            ))}
+          </div>
+          <p className={styles.regime}>
+            Regime: <b>{regime.tie ? `${typo(regime.label)} (tie: a section is indifferent)` : typo(regime.label)}</b>
+            {regime.leavers !== null && ` → ${regime.leavers} ${regime.leavers === 1 ? 'leaver' : 'leavers'} in every pure equilibrium`}
+            {edited ? ' (edited values)' : ' (paper values)'}
+          </p>
+          {warnings.length > 0 && (
+            <ul className={styles.warn}>
+              {warnings.map((w) => (
+                <li key={w}>{typo(w)}</li>
+              ))}
+            </ul>
+          )}
+          <p>
+            <button type="button" className="btn" onClick={resetPaper} disabled={!edited}>
+              Reset to paper values
+            </button>
+          </p>
+        </details>
+
       </div>
 
       <div className={styles.panel}>
@@ -344,7 +410,7 @@ export function CrowdSim() {
           </button>
         </div>
 
-        <Scoreboard title="Payoffs" inning={STATE_LABELS[state].toUpperCase()} rows={rows} status={status} digits={2}>
+        <div className={styles.score}><Scoreboard title="Payoffs" inning={STATE_LABELS[state].toUpperCase()} rows={rows} status={status} digits={2}>
           <div className={styles.summary}>
             <span>
               Leavers <b data-testid="crowdsim-leavers">{k}</b>
@@ -353,56 +419,22 @@ export function CrowdSim() {
               Group total <b data-testid="crowdsim-total">{fmt(total)}</b>
             </span>
           </div>
-        </Scoreboard>
+        </Scoreboard></div>
 
-        <p className={styles.explainer}>
-          A stayer gets V − T = {fmt(params.V)} − {fmt(params.T)} = <b>{fmt(params.V - params.T)}</b>; a leaver gets −t(k):{' '}
-          {params.t.map((x, i) => `k = ${i + 1}: ${fmt(-x)}`).join(', ')}.
-        </p>
-
-        <details className={styles.advanced}>
-          <summary>Advanced: edit the parameters</summary>
-          <div className={styles.fields}>
-            {(
-              [
-                [`V${state}` as DraftKey, `V (${STATE_LABELS[state].toLowerCase()})`],
-                ['T', 'T'],
-                ['t1', 't(1)'],
-                ['t2', 't(2)'],
-                ['t3', 't(3)'],
-              ] as const
-            ).map(([key, label]) => (
-              <label key={key} className={styles.field}>
-                {label}
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  step="0.5"
-                  value={drafts[key]}
-                  onChange={(e) => setDraft(key, e.target.value)}
-                />
-              </label>
+        {(tied.length > 0 || orderBroken) && (
+          <ul className={styles.warn} data-testid="crowdsim-warnings">
+            {tied.map((i) => (
+              <li key={i}>
+                Tie: {sectionName(i)} is indifferent (gain 0); the paper avoids ties, so the equilibrium is not unique.
+              </li>
             ))}
-          </div>
-          <p className={styles.regime}>
-            Regime: <b>{regime.tie ? `${typo(regime.label)} (tie: indifferent)` : typo(regime.label)}</b>
-            {regime.leavers !== null && ` → ${regime.leavers} ${regime.leavers === 1 ? 'leaver' : 'leavers'} in every pure equilibrium`}
-            {edited ? ' (edited values)' : ' (paper values)'}
-          </p>
-          {warnings.length > 0 && (
-            <ul className={styles.warn}>
-              {warnings.map((w) => (
-                <li key={w}>{typo(w)}</li>
-              ))}
-            </ul>
-          )}
-          <p>
-            <button type="button" className="btn" onClick={resetPaper} disabled={!edited}>
-              Reset to paper values
-            </button>
-          </p>
-        </details>
-        {hasTie && <p className={styles.warn}>A tie means a section is indifferent; the paper avoids ties.</p>}
+            {orderBroken && (
+              <li>
+                Parameters break t(1) &lt; t(2) &lt; t(3): results shown but outside the paper’s model.
+              </li>
+            )}
+          </ul>
+        )}
       </div>
 
       <div className="sr-only" aria-live="polite" aria-atomic="true" data-testid="crowdsim-live">

@@ -50,7 +50,8 @@ const STARS = (() => {
 export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, className, children }: HeroSceneProps) {
   const reduced = useReducedMotion();
   const [cycled, setCycled] = useState<ScoreState>(state);
-  const cycling = cycle && !reduced;
+  const [paused, setPaused] = useState(false);
+  const cycling = cycle && !reduced && !paused;
 
   useEffect(() => {
     if (!cycling) return;
@@ -60,7 +61,7 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
     return () => clearInterval(t);
   }, [cycling, cycleMs]);
 
-  const current = cycling ? cycled : state;
+  const current = cycle && !reduced ? cycled : state;
   const score = SCORES[current];
 
   const sections = useMemo(
@@ -90,8 +91,9 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
         ))}
       </svg>
       <div className={styles.horizon} aria-hidden="true" />
+      <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.content}>{children}</div>
-      <p className={styles.chip}>
+      <p className={styles.chip} aria-hidden="true">
         <span>Bottom 7</span>
         <span aria-hidden="true">·</span>
         <span>{score.label.toLowerCase()}</span>
@@ -101,7 +103,7 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
           bare
           showNotToScale
           sections={sections}
-          title="Illustrated night stadium during the bottom of the 7th inning"
+          title="Illustrated night stadium during the bottom of the 7th inning; the scoreboard shows a game score that changes between close, ordinary and blowout states"
           scoreboard={
             <Scoreboard
               inning="BOT 7"
@@ -115,6 +117,19 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
           }
         />
       </div>
+      {cycle && !reduced && (
+        <button
+          type="button"
+          className={styles.pause}
+          aria-pressed={paused}
+          aria-label={paused ? 'Play scoreboard animation' : 'Pause scoreboard animation'}
+          onClick={() => setPaused((p) => !p)}
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="currentColor">
+            {paused ? <path d="M3 1.5v11l9-5.5z" /> : <path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z" />}
+          </svg>
+        </button>
+      )}
     </section>
   );
 }

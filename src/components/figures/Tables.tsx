@@ -212,6 +212,9 @@ export function CoalitionTable() {
           })}
         </tbody>
       </table>
+      <p className="table-legend">
+        Bold: the best group total in each row. ●: the number of leavers in the state&rsquo;s pure equilibria.
+      </p>
     </div>
   );
 }

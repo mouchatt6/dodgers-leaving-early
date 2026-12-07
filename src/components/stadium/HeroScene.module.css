@@ -38,6 +38,38 @@
   text-align: center;
 }
 
+.scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(62svh, 560px);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 65% at 50% 40%, rgb(6 13 38 / 0.97) 0%, rgb(6 13 38 / 0.95) 65%, transparent 100%);
+}
+
+.pause {
+  position: absolute;
+  right: var(--sp-4);
+  top: var(--sp-4);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-1);
+  font: 700 0.8rem var(--font-display);
+  letter-spacing: -0.1em;
+  color: var(--c-segment-on);
+  border: 1px solid var(--c-segment-on);
+  background: #050b1f;
+  cursor: pointer;
+}
+
+.pause:hover { background: #0c1a45; }
+.pause:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
 .chip {
   display: none;
   align-self: center;

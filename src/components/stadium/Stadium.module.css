@@ -15,7 +15,7 @@
 }
 
 .roadLabel text {
-  font: 600 13px var(--font-display);
+  font: 700 20px var(--font-display);
   letter-spacing: 0.2em;
   fill: var(--c-mist);
 }
