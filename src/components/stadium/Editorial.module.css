@@ -1,0 +1,183 @@
+.inning {
+  margin: var(--sp-8) 0 var(--sp-5);
+}
+
+.linescore {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--r-1);
+  background: var(--c-night-900);
+  border: 1px solid var(--c-night-600);
+  margin-bottom: var(--sp-3);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  font: 600 0.8rem var(--font-display);
+  color: var(--c-mist);
+  background: var(--c-night-700);
+  border-radius: 2px;
+}
+.cell[data-state='past'] { color: var(--c-segment-on); background: #2a2410; }
+.cell[data-state='now'] {
+  color: var(--c-night-900);
+  background: var(--c-segment-on);
+  box-shadow: 0 0 12px rgb(255 209 92 / 0.6);
+}
+
+.h2 {
+  margin: 0;
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-5);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--c-white);
+}
+.ord {
+  color: var(--c-segment-on);
+  text-transform: uppercase;
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  display: block;
+  margin-bottom: 0.15em;
+}
+.dash { display: none; }
+.titleText { display: block; }
+
+.anchor {
+  margin-left: 0.4em;
+  font-size: 0.6em;
+  color: var(--c-royal-300);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.h2:hover .anchor, .anchor:focus-visible,
+.figHead:hover .anchor { opacity: 1; }
+@media (hover: none) { .anchor { opacity: 0.5; } }
+
+.figure {
+  margin: var(--sp-7) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+  background: linear-gradient(180deg, var(--c-night-700), #0d1738);
+  overflow: hidden;
+}
+.figure[data-wide] {
+  width: min(var(--wide-width), calc(100vw - 2 * var(--sp-4)));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.figHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--c-night-900);
+  font-family: var(--font-display);
+}
+.figNum {
+  color: var(--c-segment-on);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: var(--fs-1);
+  white-space: nowrap;
+}
+.figTitle {
+  font-size: var(--fs-3);
+  font-weight: 600;
+  color: var(--c-white);
+  line-height: 1.2;
+}
+.figBody { padding: var(--sp-5); }
+.caption {
+  padding: var(--sp-3) var(--sp-5) var(--sp-4);
+  color: var(--text-muted);
+  font-size: var(--fs-1);
+  line-height: 1.5;
+  border-top: 1px dashed var(--border);
+}
+
+.tldr {
+  position: relative;
+  border: 4px solid var(--c-royal-500);
+  border-radius: var(--r-2);
+  background: linear-gradient(180deg, #0a1330, #050b1f);
+  box-shadow: inset 0 0 0 2px #050b1f, inset 0 0 0 3px var(--c-night-600), var(--shadow-1);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  margin: var(--sp-6) 0;
+}
+.tldrHead {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-3);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-segment-on);
+  text-shadow: 0 0 10px rgb(255 209 92 / 0.55);
+  margin-bottom: var(--sp-3);
+}
+.tldrList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.tldrList li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-3);
+  align-items: start;
+  font-size: var(--fs-2);
+  line-height: 1.5;
+}
+.lamp {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  font: 700 0.9rem var(--font-display);
+  color: var(--c-night-900);
+  background: var(--c-segment-on);
+  box-shadow: 0 0 10px rgb(255 209 92 / 0.5);
+}
+
+.callout {
+  margin: var(--sp-5) 0;
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 4px solid var(--c-royal-400);
+  background: rgb(31 95 209 / 0.12);
+  border-radius: 0 var(--r-2) var(--r-2) 0;
+  font-size: var(--fs-1);
+  line-height: 1.6;
+}
+.callout[data-tone='caveat'] {
+  border-left-color: var(--c-light-400);
+  background: rgb(255 209 92 / 0.08);
+}
+.calloutTitle {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--c-royal-300);
+  margin-bottom: var(--sp-1);
+}
+.callout[data-tone='caveat'] .calloutTitle { color: var(--c-light-400); }
+
+@media (max-width: 520px) {
+  .figHead { flex-wrap: wrap; row-gap: 2px; padding: var(--sp-3); }
+  .figBody { padding: var(--sp-3); }
+  .h2 { font-size: var(--fs-4); }
+}

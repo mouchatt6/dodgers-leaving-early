@@ -1,0 +1,73 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.badge {
+  font: 700 26px var(--font-display);
+  fill: var(--c-white);
+}
+
+.lotLabel {
+  font: 600 15px var(--font-display);
+  letter-spacing: 0.14em;
+}
+
+.roadLabel text {
+  font: 600 13px var(--font-display);
+  letter-spacing: 0.2em;
+  fill: var(--c-mist);
+}
+
+.tag {
+  font: 600 12px var(--font-display);
+  letter-spacing: 0.12em;
+  fill: var(--c-mist);
+}
+
+.pill {
+  font: 700 15px var(--font-display);
+  letter-spacing: 0.1em;
+  fill: var(--c-light-400);
+}
+
+.slot {
+  width: 100%;
+  height: 100%;
+}
+
+.tower {
+  animation: flicker 6s ease-in-out infinite;
+}
+
+.towerGlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 5s ease-in-out infinite;
+}
+
+.rays {
+  animation: spin 6s linear infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  46% { opacity: 1; }
+  48% { opacity: 0.86; }
+  50% { opacity: 1; }
+  78% { opacity: 0.93; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.06); opacity: 0.8; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tower, .towerGlow, .rays { animation: none; }
+}

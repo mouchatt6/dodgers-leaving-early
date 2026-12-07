@@ -1,0 +1,74 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--c-night-900) 0%, #0a1743 55%, #14286a 100%);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, rgb(255 209 92 / 0.16), transparent 70%);
+}
+
+.twinkle {
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.content {
+  position: relative;
+  width: min(100% - 2 * var(--sp-5), var(--wide-width));
+  margin: 0 auto;
+  padding-top: clamp(var(--sp-6), 7svh, var(--sp-8));
+  text-align: center;
+}
+
+.chip {
+  display: none;
+  align-self: center;
+  gap: 0.5em;
+  margin: var(--sp-3) 0 0;
+  padding: 0.25em 0.9em;
+  border-radius: 999px;
+  font: 600 var(--fs-0) var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-segment-on);
+  border: 1px solid var(--c-segment-on);
+  background: #050b1f;
+}
+
+.stage {
+  margin: auto auto 0;
+  width: min(100%, calc(74svh * 1200 / 820));
+  padding-top: var(--sp-5);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .chip { display: inline-flex; }
+  .stage { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle { animation: none; }
+}
