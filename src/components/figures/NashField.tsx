@@ -84,16 +84,26 @@ export function NashField() {
           const x = sx(d.q[0]);
           const y = sy(d.q[2]);
           const right = d.q[0] < 0.5;
+          const label = `${tuple(d.q)} · ${d.kind.replace('-', ' ')}`;
           return (
             <g key={i}>
               <circle cx={x} cy={y} r={8} fill="var(--c-light-400)" stroke="var(--c-night-900)" strokeWidth={2} />
+              <rect
+                x={right ? x + 8 : x - 14 - label.length * 7.4 - 6}
+                y={y + (d.q[2] > 0.9 ? 22 : -12) - 15}
+                width={label.length * 7.4 + 12}
+                height={21}
+                rx={4}
+                fill="var(--c-night-900)"
+                opacity={0.9}
+              />
               <text
                 className="nash-field__label"
                 x={x + (right ? 14 : -14)}
-                y={y + (d.q[2] > 0.9 ? 22 : d.q[2] < 0.1 ? -12 : -12)}
+                y={y + (d.q[2] > 0.9 ? 22 : -12)}
                 textAnchor={right ? 'start' : 'end'}
               >
-                {tuple(d.q)} · {d.kind.replace('-', ' ')}
+                {label}
               </text>
             </g>
           );

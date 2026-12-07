@@ -3,6 +3,7 @@
  */
 import {
   PAPER_MODEL,
+  classifyRegime,
   PAPER_PROBS,
   expectedOverStates,
   groupTotal,
@@ -186,69 +187,131 @@ function fmt(x: number): string {
   return s.startsWith('-') ? `−${s.slice(1)}` : s;
 }
 
+const LABELS: Record<ScoreState, string> = { close: 'Close', ordinary: 'Ordinary', blowout: 'Blowout' };
+
+function word(change: number): 'rises' | 'falls' | 'unchanged' {
+  return change > EPS ? 'rises' : change < -EPS ? 'falls' : 'unchanged';
+}
+
+function plural(n: number | null): string {
+  return n === 1 ? '1 leaver' : `${n} leavers`;
+}
+
+/** "Close: 0 to 0 (unchanged); Ordinary: ..." built from the computed per-state sums. */
+function ledger(
+  states: Record<ScoreState, PolicyStateOutcome>,
+  base: Record<ScoreState, PolicyStateOutcome>,
+): string {
+  return SCORE_STATES.map(
+    (s) =>
+      `${LABELS[s]}: ${fmt(base[s].bestSum)} to ${fmt(states[s].bestSum)} (${word(states[s].bestSum - base[s].bestSum)})`,
+  ).join('; ');
+}
+
+/** Sentences are built from the computed results, so they stay true at every delta. */
 function describe(
   id: PolicyId,
   states: Record<ScoreState, PolicyStateOutcome>,
   base: Record<ScoreState, PolicyStateOutcome>,
-  beats: boolean,
   delta: number,
+  changeVsBase: number,
 ): { winnersLosers: string; condition: string } {
   const d = fmt(delta);
-  const arrow = (s: ScoreState) => `${fmt(base[s].bestSum)} to ${fmt(states[s].bestSum)}`;
+  if (id === 'base') {
+    return {
+      winnersLosers: 'Reference case: nobody gains or loses.',
+      condition: 'Not applicable; this is the benchmark.',
+    };
+  }
+  const bad = SCORE_STATES.filter((s) => {
+    const r = classifyRegime(states[s].params);
+    return r.tie || (r.leavers === null && r.label.startsWith('invalid'));
+  });
+  if (bad.length > 0) {
+    const names = bad.map((s) => LABELS[s].toLowerCase()).join(', ');
+    const msg = `Tie or broken ordering of payoffs in: ${names}. The number of leavers is not pinned down there, so no verdict is given; try a slightly different size.`;
+    return { winnersLosers: msg, condition: msg };
+  }
+  const led = ledger(states, base);
+  const bl = (s: ScoreState) => `${plural(base[s].leaversInPure)} to ${plural(states[s].leaversInPure)}`;
+  const blowoutMoved = base.blowout.leaversInPure !== states.blowout.leaversInPure;
+  const leaverSentence = blowoutMoved
+    ? `In a blowout the pure equilibria go from ${bl('blowout')}.`
+    : `In a blowout the pure equilibria stay at ${plural(states.blowout.leaversInPure)}.`;
+  const verdict =
+    Math.abs(changeVsBase) <= EPS
+      ? 'At these probabilities the expected total is unchanged.'
+      : changeVsBase > 0
+        ? 'At these probabilities the expected total rises.'
+        : 'At these probabilities the expected total falls.';
+  const dBy = (s: ScoreState) => states[s].bestSum - base[s].bestSum;
+  const diffs = SCORE_STATES.map(dBy);
+  const allUp = diffs.every((x) => x > EPS);
+  const allNotDown = diffs.every((x) => x > -EPS);
+
   switch (id) {
-    case 'base':
-      return {
-        winnersLosers: 'Reference case: nobody gains or loses.',
-        condition: 'Not applicable; this is the benchmark.',
-      };
     case 'raise-V':
+    case 'lower-T': {
+      const lead =
+        id === 'raise-V'
+          ? `Every fan who stays gains ${d} directly.`
+          : `Identical to raising V by ${d}: payoffs depend on V \u2212 T only. A faster exit is paid for once, a post-game event every night.`;
       return {
-        winnersLosers:
-          `Helps in every state. Every fan who stays gains ${d} directly, and in a blowout the ` +
-          `pure equilibria drop from two leavers to one (best sum ${arrow('blowout')}). ` +
-          'The largest improvement of the policies compared. It has to be paid for every night.',
-        condition: `Raising V by ${d} helps in every state, so it beats the base model at any state probabilities.`,
+        winnersLosers: `${lead} Best sums: ${led}. ${leaverSentence} ${verdict}${
+          delta === DEFAULT_DELTA ? ' At the paper\u2019s size of 1.5 this is the largest improvement of the policies compared.' : ''
+        }`,
+        condition: allUp
+          ? `Helps in every state here (every best sum rises), so it beats the base model at any state probabilities.`
+          : allNotDown
+            ? 'No state gets worse here, so it never falls below the base model.'
+            : 'Some state gets worse here, so whether it beats the base model depends on the state probabilities.',
       };
-    case 'lower-T':
+    }
+    case 'slow-all-exits': {
+      const dC = dBy('close');
+      const dO = dBy('ordinary');
+      const dB = dBy('blowout');
+      let condition: string;
+      if (Math.abs(dC) <= EPS && dO < -EPS && dB > EPS) {
+        const r = fmt(-dO / dB);
+        condition = `A blanket closure beats the base values only if blowouts are more than ${r} times as likely as ordinary games${delta === DEFAULT_DELTA ? ' (the paper\u2019s three times at 1.5 utils)' : ''}.`;
+      } else if (allNotDown && diffs.some((x) => x > EPS)) {
+        condition = 'No state gets worse here, so it beats the base model at any state probabilities.';
+      } else if (diffs.every((x) => x < EPS)) {
+        condition = 'No state gets better here, so it never beats the base model.';
+      } else {
+        condition = 'Depends on the state probabilities: some states improve and some get worse.';
+      }
       return {
-        winnersLosers:
-          `Identical to raising V by ${d}: payoffs depend on V - T only. Helps in every state; ` +
-          'a faster exit is paid for once, a post-game event every night.',
-        condition: `Lowering T by ${d} helps in every state, so it beats the base model at any state probabilities.`,
+        winnersLosers: `Fans who do leave pay ${d} more. Best sums: ${led}. ${leaverSentence} ${verdict}`,
+        condition,
       };
-    case 'slow-all-exits':
+    }
+    case 'cap-early-exit': {
+      const minRaise = base.blowout.params.T - base.blowout.params.V - base.blowout.params.t[1];
+      const enough = delta > minRaise + EPS;
+      const second = `the fan who would have been the second leaver goes from ${fmt(-base.blowout.params.t[1])} to ${fmt(states.blowout.params.V - states.blowout.params.T)}`;
+      const tail =
+        base.blowout.leaversInPure === 2 && states.blowout.leaversInPure === 1
+          ? ` Not a Pareto improvement: ${second}. No fan pays the higher t(2) in equilibrium; the prospect of the crowded exit keeps the second third seated.`
+          : '';
       return {
-        winnersLosers:
-          `Fans who do leave pay ${d} more. Best sum in ordinary games ${arrow('ordinary')} (worse), ` +
-          `in blowouts ${arrow('blowout')} (slightly better). ${
-            beats
-              ? 'At these probabilities the blowout gain outweighs the ordinary-game loss.'
-              : 'At these probabilities the fans are worse off.'
-          }`,
+        winnersLosers: `Only t(2) rises, by ${d}. Best sums: ${led}. ${leaverSentence}${tail} ${verdict}`,
+        condition: `Needs the cap to raise t(2) by more than ${fmt(minRaise)} ${minRaise === 1 ? 'util' : 'utils'} (T \u2212 V \u2212 t(2) in a blowout); a smaller rise leaves two leavers in a blowout and makes both worse off. Here the rise is ${d}, which is ${enough ? 'enough' : 'not enough'}.`,
+      };
+    }
+    case 'rotating-signal': {
+      const dB = dBy('blowout');
+      const blow =
+        Math.abs(dB) <= EPS
+          ? 'In a blowout the expected sum is unchanged.'
+          : `In a blowout the expected sum ${word(dB) === 'rises' ? 'rises' : 'falls'} from ${fmt(base.blowout.bestSum)} to ${fmt(states.blowout.bestSum)}${dB > 0 ? ', better than any Nash equilibrium' : ''}.`;
+      return {
+        winnersLosers: `Changes no payoff. It makes the best equilibrium fair: each fan gets the same expected payoff. Best sums: ${led}. ${blow}`,
         condition:
-          'A blanket closure beats the base values only if blowouts are more than three times as ' +
-          'likely as ordinary games (at the paper’s size of 1.5 utils).',
+          'Requires only that obeying the signal is an equilibrium (checked for blowouts); it never lowers the total.',
       };
-    case 'cap-early-exit':
-      return {
-        winnersLosers:
-          `Raises the total in blowouts (${arrow('blowout')}), to the best the coalition can reach. ` +
-          'Not a Pareto improvement: the fan who would have been the second leaver goes from −4 to −5. ' +
-          'No fan actually pays the higher t(2) in equilibrium; the prospect of the crowded exit keeps the second third seated.',
-        condition:
-          'Needs the cap to raise t(2) by more than 1 util (T − V − t(2) in a blowout). ' +
-          'A smaller increase leaves two leavers in a blowout and makes both worse off.',
-      };
-    case 'rotating-signal':
-      return {
-        winnersLosers:
-          'Changes no payoff. It makes the best equilibrium fair: each fan gets the same expected payoff. ' +
-          `In an ordinary game it only selects among existing equilibria; in a blowout a correlated signal ` +
-          `raises the expected sum from ${fmt(base.blowout.bestSum)} to ${fmt(states.blowout.bestSum)}, better than any Nash equilibrium.`,
-        condition:
-          'No condition on the parameters beyond obedience: following the signal is an equilibrium ' +
-          'in an ordinary game and in a blowout, so it never lowers the total.',
-      };
+    }
   }
 }
 
@@ -277,7 +340,7 @@ export function evaluatePolicy(
     expectedSum: cur.expectedSum,
     changeVsBase,
     beatsBase,
-    ...describe(id, cur.states, base.states, beatsBase, delta),
+    ...describe(id, cur.states, base.states, delta, changeVsBase),
   };
 }
 

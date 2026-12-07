@@ -56,6 +56,17 @@ function draftsFromModel(): Record<DraftKey, string> {
   };
 }
 
+function numbersFromModel(): Record<DraftKey, number> {
+  const d = draftsFromModel();
+  return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, Number(v)])) as Record<DraftKey, number>;
+}
+
+function labelFor(k: DraftKey): string {
+  if (k === 'T') return 'T';
+  if (k.startsWith('t')) return `t(${k[1]})`;
+  return `V (${STATE_LABELS[k.slice(1) as ScoreState].toLowerCase()})`;
+}
+
 function caption(p: number | null, k: number): string {
   if (p === null) return 'Press play to watch the 8th and 9th.';
   if (p < 0.12) return k > 0 ? 'Bottom 7th: leavers head for their lots' : 'Bottom 7th: nobody leaves early';
@@ -76,20 +87,20 @@ export function CrowdSim() {
   const raf = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const num = (k: DraftKey, fallback: number) => {
-    const n = parseFloat(drafts[k]);
-    return Number.isFinite(n) ? n : fallback;
-  };
+  // The last valid number typed in each field; a blank or unparsable field keeps this in effect.
+  const [applied, setApplied] = useState<Record<DraftKey, number>>(() => numbersFromModel());
+  const num = (k: DraftKey) => applied[k];
+  const invalidKeys = (Object.keys(drafts) as DraftKey[]).filter((k) => !Number.isFinite(parseFloat(drafts[k])));
   const params: GameParams = {
     ...paramsFor(state),
-    V: num(`V${state}` as DraftKey, PAPER_MODEL.V[state]),
-    T: num('T', PAPER_MODEL.T),
-    t: [num('t1', PAPER_MODEL.t[0]), num('t2', PAPER_MODEL.t[1]), num('t3', PAPER_MODEL.t[2])],
+    V: num(`V${state}` as DraftKey),
+    T: num('T'),
+    t: [num('t1'), num('t2'), num('t3')],
   };
   const edited =
     params.T !== PAPER_MODEL.T ||
     params.t.some((x, i) => x !== PAPER_MODEL.t[i]) ||
-    SCORE_STATES.some((s) => num(`V${s}` as DraftKey, PAPER_MODEL.V[s]) !== PAPER_MODEL.V[s]);
+    SCORE_STATES.some((s) => num(`V${s}` as DraftKey) !== PAPER_MODEL.V[s]);
 
   const stopAll = useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -195,10 +206,13 @@ export function CrowdSim() {
   const setDraft = (key: DraftKey, value: string) => {
     stopAll();
     setDrafts((d) => ({ ...d, [key]: value }));
+    const n = parseFloat(value);
+    if (Number.isFinite(n)) setApplied((a) => ({ ...a, [key]: n }));
   };
   const resetPaper = () => {
     stopAll();
     setDrafts(draftsFromModel());
+    setApplied(numbersFromModel());
     setMessage('Parameters reset to the paper’s values.');
   };
 
@@ -313,7 +327,7 @@ export function CrowdSim() {
           <div className={styles.fields}>
             {(
               [
-                [`V${state}` as DraftKey, `V (${STATE_LABELS[state].toLowerCase()})`],
+                [`V${state}` as DraftKey, labelFor(`V${state}` as DraftKey)],
                 ['T', 'T'],
                 ['t1', 't(1)'],
                 ['t2', 't(2)'],
@@ -327,11 +341,19 @@ export function CrowdSim() {
                   inputMode="decimal"
                   step="0.5"
                   value={drafts[key]}
+                  aria-invalid={invalidKeys.includes(key) || undefined}
+                  aria-describedby={invalidKeys.includes(key) ? 'cs-invalid' : undefined}
                   onChange={(e) => setDraft(key, e.target.value)}
                 />
               </label>
             ))}
           </div>
+          {invalidKeys.length > 0 && (
+            <p id="cs-invalid" className={styles.warn} role="alert" data-testid="crowdsim-invalid">
+              Enter a number for {invalidKeys.map((k) => labelFor(k)).join(', ')}. Until then the last valid value (
+              {invalidKeys.map((k) => fmt(applied[k])).join(', ')}) stays in effect.
+            </p>
+          )}
           <p className={styles.regime}>
             Regime: <b>{regime.tie ? `${typo(regime.label)} (tie: a section is indifferent)` : typo(regime.label)}</b>
             {regime.leavers !== null && ` → ${regime.leavers} ${regime.leavers === 1 ? 'leaver' : 'leavers'} in every pure equilibrium`}

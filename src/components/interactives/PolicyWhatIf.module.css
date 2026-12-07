@@ -121,6 +121,19 @@
 }
 .warning ul { margin: var(--sp-1) 0 0; padding-left: 1.2em; }
 
+/* Below the two-column breakpoint the stage and panel interleave so the verdict follows the policy buttons. */
+@media (max-width: 1099px) {
+  .root { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .stage, .panel { display: contents; }
+  .stadium { order: 0; }
+  .oSmall { order: 1; }
+  .oPolicy { order: 2; }
+  .oVerdict { order: 3; }
+  .oWarn { order: 4; }
+  .oText { order: 5; }
+  .panel > * { order: 6; }
+  .panel > .oPolicy { order: 2; }
+}
 /* Presenter mode (P): more room for the stadium, larger readouts. */
 :global(:root[data-presenter='true']) .root {
   --fs-0: 1.25rem;

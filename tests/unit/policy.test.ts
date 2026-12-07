@@ -152,3 +152,52 @@ describe('library structure', () => {
     expect(m.t[1]).toBe(5.5);
   });
 });
+
+describe('sentences agree with the numbers at every delta', () => {
+  const parse = (t: string) =>
+    [...t.matchAll(/(Close|Ordinary|Blowout): (\S+) to (\S+) \((rises|falls|unchanged)\)/g)].map((m) => ({
+      state: m[1].toLowerCase(),
+      from: parseFloat(m[2].replace('−', '-')),
+      to: parseFloat(m[3].replace('−', '-')),
+      word: m[4],
+    }));
+  for (const delta of [0.5, 1.0, 1.5, 3.0]) {
+    for (const id of POLICIES.map((p) => p.id).filter((x) => x !== 'base')) {
+      it(`${id} at delta ${delta}`, () => {
+        const r = evaluatePolicy(id, PAPER_PROBS, PAPER_MODEL, delta);
+        const base = evaluatePolicy('base', PAPER_PROBS, PAPER_MODEL, delta);
+        const text = r.winnersLosers + ' ' + r.condition;
+        const anyTie = (['close', 'ordinary', 'blowout'] as const).some(
+          (s) => r.states[s].leaversInPure === null,
+        );
+        if (anyTie) {
+          expect(r.winnersLosers).toMatch(/Tie or broken ordering/);
+          expect(r.winnersLosers).not.toMatch(/rises|falls/);
+          return;
+        }
+        const rows = parse(r.winnersLosers);
+        expect(rows).toHaveLength(3);
+        for (const row of rows) {
+          const s = row.state as 'close' | 'ordinary' | 'blowout';
+          expect(row.from).toBeCloseTo(base.states[s].bestSum, 2);
+          expect(row.to).toBeCloseTo(r.states[s].bestSum, 2);
+          const ch = row.to - row.from;
+          expect(row.word).toBe(ch > 1e-9 ? 'rises' : ch < -1e-9 ? 'falls' : 'unchanged');
+        }
+        const total = r.changeVsBase;
+        if (total < -1e-9) expect(text).not.toMatch(/expected total rises/);
+        if (total > 1e-9) expect(text).not.toMatch(/expected total falls/);
+        expect(text).not.toMatch(/\d\/\d/);
+        const blow = r.states.blowout.leaversInPure;
+        if (id === 'cap-early-exit' && blow !== 1) expect(text).not.toMatch(/Pareto/);
+        if (id === 'cap-early-exit' && blow === 1) expect(text).toMatch(/Pareto/);
+        if (id === 'raise-V' && blow === 2) expect(text).not.toMatch(/go from 2 leavers to 1/);
+        if (id === 'raise-V' && blow === 1) expect(r.winnersLosers).toMatch(/go from 2 leavers to 1 leaver/);
+      });
+    }
+  }
+  it('cap at 0.5 does not claim a rise; slow-all at 0.5 and 3.0 does not say slightly better', () => {
+    expect(evaluatePolicy('cap-early-exit', PAPER_PROBS, PAPER_MODEL, 0.5).winnersLosers).toMatch(/Blowout: −13 to −14 \(falls\)/);
+    expect(evaluatePolicy('slow-all-exits', PAPER_PROBS, PAPER_MODEL, 1.5).condition).toMatch(/more than 3 times/);
+  });
+});

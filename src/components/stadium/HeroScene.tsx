@@ -106,6 +106,7 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
           title="Illustrated night stadium during the bottom of the 7th inning; the scoreboard shows a game score that changes between close, ordinary and blowout states"
           scoreboard={
             <Scoreboard
+              live={false}
               inning="BOT 7"
               rows={[
                 { label: 'Home', value: score.home, color: 'var(--c-royal-400)' },

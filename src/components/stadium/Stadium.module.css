@@ -10,8 +10,8 @@
 }
 
 .lotLabel {
-  font: 600 15px var(--font-display);
-  letter-spacing: 0.14em;
+  font: 700 34px var(--font-display);
+  letter-spacing: 0.1em;
 }
 
 .roadLabel text {
@@ -21,8 +21,8 @@
 }
 
 .tag {
-  font: 600 12px var(--font-display);
-  letter-spacing: 0.12em;
+  font: 700 30px var(--font-display);
+  letter-spacing: 0.1em;
   fill: var(--c-mist);
 }
 

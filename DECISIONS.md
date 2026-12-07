@@ -30,3 +30,5 @@
 - Added a 6th subagent `ai-design-check` (at the user's request, 2026-12-07): it audits generic AI-design tells and fixes them in the presentation layer. It runs after Phase 2 assembly and before qa-reviewer, and again after visual fixes in Phase 4.
 - Removed app/dev demo pages (stadium, interactives) so they are not published.
 - KaTeX CSS pinned to 0.16.47 to match the version rehype-katex renders with. The 0.19 CSS broke inline math, splitting a subscript from its base across a line.
+- QA round 2 said "ready to present". I still ran one more targeted fix pass (N1 policy text derived from computed results, N2 decimals for non-thirds, N3 presenter scoreboard, the leftover M4 hero live region, widget lows), because a live Δ-slider drag could otherwise put false sentences on screen. It was verified by the orchestrator, not by a third QA loop (the brief caps the loop at 2).
+- `fmt` prints fractions only for thirds, sixths and twelfths; everything else is a decimal (the paper's 11/5 appears only in prose, not via fmt).

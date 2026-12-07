@@ -8,8 +8,9 @@ export function fmt(x: number, decimals = 2): string {
   if (Math.abs(a - Math.round(a)) < 1e-9) return sign + String(Math.round(a));
   // The paper prints halves as decimals (4.5, −8.5) and other fractions as a/b (1/3, 11/5).
   if (Math.abs(a * 2 - Math.round(a * 2)) < 1e-9) return sign + a.toFixed(1);
-  // Fractions only in the forms the paper prints (1/3, 2/3, 11/5, 5/12); 4.9 stays 4.9, not 49/10.
-  for (const den of [3, 5, 6, 12]) {
+  // Fractions only for thirds, sixths and twelfths (1/3, 2/3, 5/12), as the paper prints them;
+  // anything else (4.9, 1.8, 14.8) stays a decimal.
+  for (const den of [3, 6, 12]) {
     const num = a * den;
     if (Math.abs(num - Math.round(num)) < 1e-9 && Math.round(num) <= 12) return `${sign}${Math.round(num)}/${den}`;
   }

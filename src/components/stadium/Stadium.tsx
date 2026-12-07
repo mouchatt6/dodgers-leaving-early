@@ -296,8 +296,8 @@ export function Stadium({
 
       {showNotToScale && (
         <g>
-          <rect x={18} y={18} width={196} height={28} rx={14} fill="#050b1f" stroke="#2c3f86" strokeWidth={1.5} opacity={0.92} />
-          <text x={116} y={37} textAnchor="middle" className={styles.tag}>ILLUSTRATIVE · NOT TO SCALE</text>
+          <rect x={18} y={18} width={290} height={52} rx={26} fill="#050b1f" stroke="#2c3f86" strokeWidth={1.5} opacity={0.92} />
+          <text x={163} y={53} textAnchor="middle" className={styles.tag}>NOT TO SCALE</text>
         </g>
       )}
     </svg>

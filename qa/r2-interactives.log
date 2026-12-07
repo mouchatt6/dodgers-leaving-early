@@ -1,0 +1,131 @@
+HERO role=status exposed to AT: 1
+HERO aria snapshot:
+- region "Bottom of the 7th at a night game":
+  - heading "Bottom of the 7th." [level=1]
+  - paragraph: Fans at Dodger Stadium often leave in the 7th inning to beat the traffic out of the parking lot. But the early road is only empty if few others use it.
+  - paragraph: "So: leave now and beat the traffic, or stay for the end? We model it as a three-player game to find out what a crowd would do."
+  - paragraph: "Leaving the Dodgers Game Early: A Game-Theoretic Model of Beating the Traffic Moulik Chatterjee, Andrew Chen, Devansh Mishra · Math 167, UCLA · December 2026"
+  - paragraph:
+    - link "Play it out":
+      - /url: "#figure-4"
+    - link "Read the paper (PDF)":
+      - /url: paper.pdf
+  - img "Illustrated night stadium during the bottom of the 7th inning; the scoreboard shows a game score that changes between close, ordinary and blowout states":
+    - text: EARLY EXIT MAIN EXIT LOT 1 LOT 2 LOT 3 1 2 3 BOT 7
+    - list:
+      - listitem: Home 6
+      - listitem: Visitors 3
+    - status: ORDINARY GAME
+    - text: ILLUSTRATIVE · NOT TO SCALE
+  - button "Pause scoreboard animation"
+pause button count 1 Pause scoreboard animation
+paused: chip stays Bottom 7·ordinary game -> Bottom 7·ordinary game | label now Play scoreboard animation
+FIG2 tables [{"tw":710,"cw":710,"sw":710,"right":1075,"fr":1100},{"tw":710,"cw":710,"sw":710,"right":1075,"fr":1100}]
+Close game SSS: NASH EQUILIBRIUM | SECTION 1 Stays 0 ▼ −1 by leaving SECTION 2 Stays 0 ▼ −1 by leaving SECTION 3 Stays 0 ▼ −1 by leaving
+   -> NASH EQUILIBRIUM leavers=0 total=0 live="Already a Nash equilibrium. Payoffs 0, 0, 0. 0 leavers. Nash equilibrium."
+Close game LLL: NOT AN EQUILIBRIUM | SECTION 1 Leaves −7 ▲ +7 by staying SECTION 2 Leaves −7 ▲ +7 by staying SECTION 3 Leaves −7 ▲ +7 by staying
+   -> NASH EQUILIBRIUM leavers=0 total=0 live="Equilibrium reached: nobody gains by switching. Payoffs 0, 0, 0. 0 leavers. Nash equilibrium."
+Close game LSS: NOT AN EQUILIBRIUM | SECTION 1 Leaves −1 ▲ +1 by staying SECTION 2 Stays 0 ▼ −4 by leaving SECTION 3 Stays 0 ▼ −4 by leaving
+   -> NASH EQUILIBRIUM leavers=0 total=0 live="Equilibrium reached: nobody gains by switching. Payoffs 0, 0, 0. 0 leavers. Nash equilibrium."
+Close game LLS: NOT AN EQUILIBRIUM | SECTION 1 Leaves −4 ▲ +4 by staying SECTION 2 Leaves −4 ▲ +4 by staying SECTION 3 Stays 0 ▼ −7 by leaving
+   -> NASH EQUILIBRIUM leavers=0 total=0 live="Equilibrium reached: nobody gains by switching. Payoffs 0, 0, 0. 0 leavers. Nash equilibrium."
+Ordinary game SSS: NOT AN EQUILIBRIUM | SECTION 1 Stays −3 ▲ +2 by leaving SECTION 2 Stays −3 ▲ +2 by leaving SECTION 3 Stays −3 ▲ +2 by leaving
+   -> NASH EQUILIBRIUM leavers=1 total=−7 live="Equilibrium reached: nobody gains by switching. Payoffs −1, −3, −3. 1 leaver. Nash equilibrium."
+Ordinary game LLL: NOT AN EQUILIBRIUM | SECTION 1 Leaves −7 ▲ +4 by staying SECTION 2 Leaves −7 ▲ +4 by staying SECTION 3 Leaves −7 ▲ +4 by staying
+   -> NASH EQUILIBRIUM leavers=1 total=−7 live="Equilibrium reached: nobody gains by switching. Payoffs −3, −3, −1. 1 leaver. Nash equilibrium."
+Ordinary game LSS: NASH EQUILIBRIUM | SECTION 1 Leaves −1 ▼ −2 by staying SECTION 2 Stays −3 ▼ −1 by leaving SECTION 3 Stays −3 ▼ −1 by leaving
+   -> NASH EQUILIBRIUM leavers=1 total=−7 live="Already a Nash equilibrium. Payoffs −1, −3, −3. 1 leaver. Nash equilibrium."
+Ordinary game LLS: NOT AN EQUILIBRIUM | SECTION 1 Leaves −4 ▲ +1 by staying SECTION 2 Leaves −4 ▲ +1 by staying SECTION 3 Stays −3 ▼ −4 by leaving
+   -> NASH EQUILIBRIUM leavers=1 total=−7 live="Equilibrium reached: nobody gains by switching. Payoffs −3, −1, −3. 1 leaver. Nash equilibrium."
+Blowout SSS: NOT AN EQUILIBRIUM | SECTION 1 Stays −5 ▲ +4 by leaving SECTION 2 Stays −5 ▲ +4 by leaving SECTION 3 Stays −5 ▲ +4 by leaving
+   -> NASH EQUILIBRIUM leavers=2 total=−13 live="Equilibrium reached: nobody gains by switching. Payoffs −4, −4, −5. 2 leavers. Nash equilibrium."
+Blowout LLL: NOT AN EQUILIBRIUM | SECTION 1 Leaves −7 ▲ +2 by staying SECTION 2 Leaves −7 ▲ +2 by staying SECTION 3 Leaves −7 ▲ +2 by staying
+   -> NASH EQUILIBRIUM leavers=2 total=−13 live="Equilibrium reached: nobody gains by switching. Payoffs −5, −4, −4. 2 leavers. Nash equilibrium."
+Blowout LSS: NOT AN EQUILIBRIUM | SECTION 1 Leaves −1 ▼ −4 by staying SECTION 2 Stays −5 ▲ +1 by leaving SECTION 3 Stays −5 ▲ +1 by leaving
+   -> NASH EQUILIBRIUM leavers=2 total=−13 live="Equilibrium reached: nobody gains by switching. Payoffs −4, −4, −5. 2 leavers. Nash equilibrium."
+Blowout LLS: NASH EQUILIBRIUM | SECTION 1 Leaves −4 ▼ −1 by staying SECTION 2 Leaves −4 ▼ −1 by staying SECTION 3 Stays −5 ▼ −2 by leaving
+   -> NASH EQUILIBRIUM leavers=2 total=−13 live="Already a Nash equilibrium. Payoffs −4, −4, −5. 2 leavers. Nash equilibrium."
+after play phase: Post-game: the main exit jams
+LLL play end phase: Post-game: the stayers are gone, nobody is left to jam
+
+TIE T-V=t(2) [LSS]: NASH EQUILIBRIUM | Tie: T − V = t(2) = 4; a fan is indifferent and there is a continuum of equilibria. | Regime: T − V = t(2) (tie: a section is indifferent) (edited values) | adv: Tie: T − V = t(2) = 4; a fan is indifferent and there is a continuum of equilibria. | panel: Tie: Section 2 is indifferent (gain 0); the paper avoids ties, so the equilibrium is not unique. Tie: Section 3 is indifferent (gain 0); the paper avoids ties, so the equilibrium is not unique.
+TIE [LLS]: NASH EQUILIBRIUM | Tie: T − V = t(2) = 4; a fan is indifferent and there is a continuum of equilibria. | panel: Tie: Section 1 is indifferent (gain 0); the paper avoids ties, so the equilibrium is not unique. Tie: Section 2 is indifferent (gain 0); the paper avoids ties, so the equilibrium is not unique.
+TIE adjust from SSS -> NASH EQUILIBRIUM leavers 1 | live: Equilibrium reached: nobody gains by switching. Payoffs −1, −4, −4. 1 leaver. Nash equilibrium.
+TIE T-V=t(1) [SSS]: NASH EQUILIBRIUM | Tie: T − V = t(1) = 1; a fan is indifferent and there is a continuum of equilibria. | Regime: T − V = t(1) (tie: a section is indifferent) (edited values) | adv: Tie: T − V = t(1) = 1; a fan is indifferent and there is a continuum of equilibria.
+UNEVEN t=(1,2,9) blowout: NASH EQUILIBRIUM leavers 2 | SECTION 1 Leaves −2 ▼ −3 by staying SECTION 2 Leaves −2 ▼ −3 by staying SECTION 3 Stays −5 ▼ −4 by leaving | Regime: t(2) < T − V < t(3) → 2 leavers in every pure equilibrium (edited values) | expl: A stayer gets V − T = 1 − 6 = −5; a leaver gets −t(k): k = 1: −1, k = 2: −2, k = 3: −9.
+t(2)=4.9: SECTION 1 Leaves −4.9 ▼ −0.1 by staying SECTION 2 Leaves −4.9 ▼ −0.1 by staying SECTION 3 Stays −5 ▼ −4 by leaving | A stayer gets V − T = 1 − 6 = −5; a leaver gets −t(k): k = 1: −1, k = 2: −4.9, k = 3: −9.
+INVALID t=(1,9,8): NOT AN EQUILIBRIUM | Regime: invalid: t(1) < t(2) < t(3) fails (edited values) | adv: t(1) < t(2) < t(3) fails: early traffic should get worse with every extra leaver. | panel: Parameters break t(1) < t(2) < t(3): results shown but outside the paper’s model.
+t(1)=7>T? t=(7,9,10): Regime: T − V < t(1) → 0 leavers in every pure equilibrium (edited values) | adv: t(1) < T fails: leaving alone should beat the post-game jam.
+EMPTY t1: Regime: t(1) < T − V < t(2) → 1 leaver in every pure equilibrium (edited values) | expl: A stayer gets V − T = 1 − 6 = −5; a leaver gets −t(k): k = 1: −1, k = 2: −9, k = 3: −10. | reset disabled: false
+after reset: A stayer gets V − T = 1 − 6 = −5; a leaver gets −t(k): k = 1: −1, k = 2: −4, k = 3: −7. | Regime: t(2) < T − V < t(3) → 2 leavers in every pure equilibrium (paper values)
+
+POLICY Base model 
+  Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum 0 || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −3, −3) Best sum −7 || Blowout p = 0.20 Leavers in a pure equilibrium: 2 Per fan: (−4, −4, −5) Best sum −13 
+  −6.10 vs −6.10 | The base model is the benchmark. 
+  W/L: Reference case: nobody gains or loses. 
+  COND: Not applicable; this is the benchmark. 
+  WARN: -
+
+POLICY Post-game events 
+  Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (1.5, 1.5, 1.5) Best sum, base → policy 0 → 4.5 +4.5 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −1.5, −1.5) Best sum, base → policy −7 → −4 +3 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −3.5, −3.5) Best sum, base → policy −13 → −8 +5 for the crowd 
+  −6.10 vs −2.25 | At these probabilities: beats the base case by +3.85 
+  W/L: Helps in every state. Every fan who stays gains 1.5 directly, and in a blowout the pure equilibria drop from two leavers to one (best sum −13 to −8). The largest improvement of the policies compared. It has to be paid for every night. 
+  COND: Raising V by 1.5 helps in every state, so it beats the base model at any state probabilities. 
+  WARN: -
+
+POLICY Faster post-game exit 
+  Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (1.5, 1.5, 1.5) Best sum, base → policy 0 → 4.5 +4.5 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −1.5, −1.5) Best sum, base → policy −7 → −4 +3 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −3.5, −3.5) Best sum, base → policy −13 → −8 +5 for the crowd 
+  −6.10 vs −2.25 | At these probabilities: beats the base case by +3.85 
+  W/L: Identical to raising V by 1.5: payoffs depend on V - T only. Helps in every state; a faster exit is paid for once, a post-game event every night. 
+  COND: Lowering T by 1.5 helps in every state, so it beats the base model at any state probabilities. 
+  WARN: -
+
+POLICY Close exits until the final out 
+  Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−2.5, −3, −3) Best sum, base → policy −7 → −8.5 −1.5 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−2.5, −5, −5) Best sum, base → policy −13 → −12.5 +0.5 for the crowd 
+  −6.10 vs −6.75 | At these probabilities: does not beat the base case (−0.65) 
+  W/L: Fans who do leave pay 1.5 more. Best sum in ordinary games −7 to −8.5 (worse), in blowouts −13 to −12.5 (slightly better). At these probabilities the fans are worse off. 
+  COND: A blanket closure beats the base values only if blowouts are more than three times as likely as ordinary games (at the paper’s size of 1.5 utils). 
+  WARN: -
+
+POLICY Cap the early exit 
+  Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −3, −3) Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −5, −5) Best sum, base → policy −13 → −11 +2 for the crowd 
+  −6.10 vs −5.70 | At these probabilities: beats the base case by +0.40 
+  W/L: Raises the total in blowouts (−13 to −11), to the best the coalition can reach. Not a Pareto improvement: the fan who would have been the second leaver goes from −4 to −5. No fan actually pays the higher t(2) in equilibrium; the prospect of the crowded exit keeps the second third seated. 
+  COND: Needs the cap to raise t(2) by more than 1 util (T − V − t(2) in a blowout). A smaller increase leaves two leavers in a blowout and makes both worse off. 
+  WARN: -
+
+POLICY Rotating early-exit signal 
+  Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Expected per-fan payoff under the signal (every fan is treated alike). Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−7/3, −7/3, −7/3) Expected per-fan payoff under the signal (every fan is treated alike). Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: 2 Per fan: (−4, −4, −4) Correlated equilibrium: one or two groups leave, 1/2 each. Expected per-fan payoff. Best sum, base → policy −13 → −12 +1 for the crowd 
+  −6.10 vs −5.90 | At these probabilities: beats the base case by +0.20 
+  W/L: Changes no payoff. It makes the best equilibrium fair: each fan gets the same expected payoff. In an ordinary game it only selects among existing equilibria; in a blowout a correlated signal raises the expected sum from −13 to −12, better than any Nash equilibrium. 
+  COND: No condition on the parameters beyond obedience: following the signal is an equilibrium in an ordinary game and in a blowout, so it never lowers the total. 
+  WARN: -
+Post-game events Δ=0.5: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0.5, 0.5, 0.5) Best sum, base → policy 0 → 1.5 +1.5 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −2.5, −2.5) Best sum, base → policy −7 → −6 +1 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 2 Per fan: (−4, −4, −4.5) Best sum, base → policy −13 → −12.5 +0.5 for the crowd | −6.10 vs −5.05 | At these probabilities: beats the base case by +1.05 | WARN: -
+Post-game events Δ=1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (1, 1, 1) Best sum, base → policy 0 → 3 +3 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −2, −2) Best sum, base → policy −7 → −5 +2 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: tie (base: 2) Per fan: (−1, −4, −4) Best sum, base → policy −13 → −9 +4 for the crowd | −6.10 vs −3.40 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 1.0 (blowout): Tie: T − V = t(2) = 4; a fan is indifferent and there is a continuum of equilibria.
+Post-game events Δ=1.1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (1.1, 1.1, 1.1) Best sum, base → policy 0 → 3.3 +3.3 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −1.9, −1.9) Best sum, base → policy −7 → −4.8 +11/5 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −3.9, −3.9) Best sum, base → policy −13 → −8.8 +4.2 for | −6.10 vs −3.17 | At these probabilities: beats the base case by +2.93 | WARN: -
+Post-game events Δ=2: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (2, 2, 2) Best sum, base → policy 0 → 6 +6 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: tie (base: 1) Per fan: (−1, −1, −1) Best sum, base → policy −7 → −3 +4 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −3, −3) Best sum, base → policy −13 → −7 +6 for the crowd | −6.10 vs −1.10 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 2.0 (ordinary game): Tie: T − V = t(1) = 1; a fan is indifferent and there is a continuum of equilibria.
+Post-game events Δ=3: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (3, 3, 3) Best sum, base → policy 0 → 9 +9 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 0 (base: 1) Per fan: (0, 0, 0) Best sum, base → policy −7 → 0 +7 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −2, −2) Best sum, base → policy −13 → −5 +8 for the crowd | −6.10 vs 1.70 | At these probabilities: beats the base case by +7.80 | WARN: -
+Faster post-game exit Δ=0.5: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0.5, 0.5, 0.5) Best sum, base → policy 0 → 1.5 +1.5 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −2.5, −2.5) Best sum, base → policy −7 → −6 +1 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 2 Per fan: (−4, −4, −4.5) Best sum, base → policy −13 → −12.5 +0.5 for the crowd | −6.10 vs −5.05 | At these probabilities: beats the base case by +1.05 | WARN: -
+Faster post-game exit Δ=1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (1, 1, 1) Best sum, base → policy 0 → 3 +3 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −2, −2) Best sum, base → policy −7 → −5 +2 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: tie (base: 2) Per fan: (−1, −4, −4) Best sum, base → policy −13 → −9 +4 for the crowd | −6.10 vs −3.40 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 1.0 (blowout): Tie: T − V = t(2) = 4; a fan is indifferent and there is a continuum of equilibria.
+Faster post-game exit Δ=1.1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (1.1, 1.1, 1.1) Best sum, base → policy 0 → 3.3 +3.3 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −1.9, −1.9) Best sum, base → policy −7 → −4.8 +11/5 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −3.9, −3.9) Best sum, base → policy −13 → −8.8 +4.2 for | −6.10 vs −3.17 | At these probabilities: beats the base case by +2.93 | WARN: -
+Faster post-game exit Δ=2: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (2, 2, 2) Best sum, base → policy 0 → 6 +6 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: tie (base: 1) Per fan: (−1, −1, −1) Best sum, base → policy −7 → −3 +4 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −3, −3) Best sum, base → policy −13 → −7 +6 for the crowd | −6.10 vs −1.10 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 2.0 (ordinary game): Tie: T − V = t(1) = 1; a fan is indifferent and there is a continuum of equilibria.
+Faster post-game exit Δ=3: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (3, 3, 3) Best sum, base → policy 0 → 9 +9 for the crowd || Ordinary game p = 0.50 Leavers in a pure equilibrium: 0 (base: 1) Per fan: (0, 0, 0) Best sum, base → policy −7 → 0 +7 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −2, −2) Best sum, base → policy −13 → −5 +8 for the crowd | −6.10 vs 1.70 | At these probabilities: beats the base case by +7.80 | WARN: -
+Close exits until the final out Δ=0.5: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1.5, −3, −3) Best sum, base → policy −7 → −7.5 −0.5 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 2 Per fan: (−4.5, −4.5, −5) Best sum, base → policy −13 → −14 −1 for the crowd | −6.10 vs −6.55 | At these probabilities: does not beat the base case (−0.45) | WARN: -
+Close exits until the final out Δ=1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−2, −3, −3) Best sum, base → policy −7 → −8 −1 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: tie (base: 2) Per fan: (−2, −5, −5) Best sum, base → policy −13 → −12 +1 for the crowd | −6.10 vs −6.40 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 1.0 (blowout): Tie: T − V = t(2) = 5; a fan is indifferent and there is a continuum of equilibria.
+Close exits until the final out Δ=1.1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−2.1, −3, −3) Best sum, base → policy −7 → −8.1 −1.1 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−2.1, −5, −5) Best sum, base → policy −13 → −12.1 +0.9 for the crowd | −6.10 vs −6.47 | At these probabilities: does not beat the base case (−0.37) | WARN: -
+Close exits until the final out Δ=2: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: tie (base: 1) Per fan: (−3, −3, −3) Best sum, base → policy −7 → −9 −2 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−3, −5, −5) Best sum, base → policy −13 → −13 no change | −6.10 vs −7.10 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 2.0 (ordinary game): Tie: T − V = t(1) = 3; a fan is indifferent and there is a continuum of equilibria.
+Close exits until the final out Δ=3: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 0 (base: 1) Per fan: (−3, −3, −3) Best sum, base → policy −7 → −9 −2 for the crowd || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−4, −5, −5) Best sum, base → policy −13 → −14 −1 for the crowd | −6.10 vs −7.30 | At these probabilities: does not beat the base case (−1.20) | WARN: -
+Cap the early exit Δ=0.5: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −3, −3) Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: 2 Per fan: (−4.5, −4.5, −5) Best sum, base → policy −13 → −14 −1 for the crowd | −6.10 vs −6.30 | At these probabilities: does not beat the base case (−0.20) | WARN: -
+Cap the early exit Δ=1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −3, −3) Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: tie (base: 2) Per fan: (−1, −5, −5) Best sum, base → policy −13 → −11 +2 for the crowd | −6.10 vs −5.70 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 1.0 (blowout): Tie: T − V = t(2) = 5; a fan is indifferent and there is a continuum of equilibria. The paper requires t(2) to rise by more than 1 for the cap to remove the second leaver in a blowout; a raise of exactly 1 only ties.
+Cap the early exit Δ=1.1: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −3, −3) Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −5, −5) Best sum, base → policy −13 → −11 +2 for the crowd | −6.10 vs −5.70 | At these probabilities: beats the base case by +0.40 | WARN: -
+Cap the early exit Δ=2: Close game p = 0.30 Leavers in a pure equilibrium: 0 Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: 1 Per fan: (−1, −3, −3) Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: 1 (base: 2) Per fan: (−1, −5, −5) Best sum, base → policy −13 → −11 +2 for the crowd | −6.10 vs −5.70 | At these probabilities: beats the base case by +0.40 | WARN: -
+Cap the early exit Δ=3: Close game p = 0.30 Leavers in a pure equilibrium: tie (base: 0) Per fan: (0, 0, 0) Best sum, base → policy 0 → 0 no change || Ordinary game p = 0.50 Leavers in a pure equilibrium: tie (base: 1) Per fan: (−1, −3, −3) Best sum, base → policy −7 → −7 no change || Blowout p = 0.20 Leavers in a pure equilibrium: tie (base: 2) Per fan: (−1, −5, −5) Best sum, base → policy −13 → −11 +2 for the crowd | −6.10 vs −5.70 | No verdict at this change size: it leaves the paper’s model (see the warning). | WARN: Outside the paper’s model At Δ = 3.0 (close game, ordinary game, blowout): t(1) < t(2) < t(3) fails: early traffic should get worse with every extra leaver. The paper requires t(2) to rise by more than 1 for the cap to remove the second leaver in a blowout; a raise of exactly 1 only ties.
+
+PROB blowout=0.8: How likely is each kind of game? Close game 0.07 Ordinary game 0.13 Blowout 0.80 The three always sum to 1 (1.00). Reset to 0.3 / 0.5 / 0.2 | −11.31 vs −11.11 | At these probabilities: beats the base case by +0.21
+PROB ordinary=0.06: How likely is each kind of game? Close game 0.08 Ordinary game 0.06 Blowout 0.86 The three always sum to 1 (1.00). Reset to 0.3 / 0.5 / 0.2 | −11.60 vs −11.26 | At these probabilities: beats the base case by +0.34
+PROB close=1: How likely is each kind of game? Close game 1.00 Ordinary game 0.00 Blowout 0.00 The three always sum to 1 (1.00). Reset to 0.3 / 0.5 / 0.2 | 0.00 vs 0.00 | At these probabilities: ties with the base case (no change in the expected total)
+PROB close=1 then ordinary=.33: How likely is each kind of game? Close game 0.67 Ordinary game 0.33 Blowout 0.00 The three always sum to 1 (1.00). Reset to 0.3 / 0.5 / 0.2
+PROB after 20 random moves: How likely is each kind of game? Close game 0.28 Ordinary game 0.60 Blowout 0.12 The three always sum to 1 (1.00). Reset to 0.3 / 0.5 / 0.2
+
+EXTERNAL REQUESTS: 0 []
+CONSOLE ERRORS/WARNINGS: 0 []

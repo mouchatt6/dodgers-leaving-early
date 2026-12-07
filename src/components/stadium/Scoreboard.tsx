@@ -18,6 +18,8 @@ export interface ScoreboardProps {
   rows: readonly ScoreboardRow[];
   /** Lit status line, e.g. "NASH EQUILIBRIUM". */
   status?: string;
+  /** Announce status changes to screen readers (role="status"). Off for decorative boards like the hero. */
+  live?: boolean;
   /** Inning marker, e.g. "BOT 7". */
   inning?: string;
   /** Digit cells per row so numbers align (default 2). */
@@ -27,7 +29,7 @@ export interface ScoreboardProps {
 }
 
 /** Scoreboard-style panel. Sizes scale with its own width (container units). */
-export function Scoreboard({ title, rows, status, inning, digits = 2, className, children }: ScoreboardProps) {
+export function Scoreboard({ title, rows, status, inning, digits = 2, live = true, className, children }: ScoreboardProps) {
   return (
     <div className={[styles.board, className].filter(Boolean).join(' ')}>
       {(title || inning) && (
@@ -61,7 +63,7 @@ export function Scoreboard({ title, rows, status, inning, digits = 2, className,
       </ul>
       {children}
       {status && (
-        <div className={styles.status} role="status">
+        <div className={styles.status} role={live ? 'status' : undefined}>
           <span className={styles.statusText}>{status}</span>
         </div>
       )}

@@ -41,7 +41,8 @@ export function PolicyWhatIf() {
   const res = evaluatePolicy(id, probs, undefined, delta);
   const base = evaluatePolicy('base', probs, undefined, delta);
   const policy = res.policy;
-  const change = res.changeVsBase;
+  // Compare the totals as displayed (2 decimals) so the verdict never disagrees with the numbers beside it.
+  const change = round2(round2(res.expectedSum) - round2(base.expectedSum));
   // Parameters the chosen change produces; any tie or broken ordering is outside the paper's model.
   const changed = applyPolicy(id, PAPER_MODEL, delta);
   const issues = new Map<string, string[]>();
@@ -97,7 +98,7 @@ export function PolicyWhatIf() {
             </div>
           }
         />
-        <p className={styles.small}>
+        <p className={`${styles.small} ${styles.oSmall}`}>
           Totals use the most beneficial pure equilibrium in each state
           {id === 'rotating-signal'
             ? '; the signal’s expected total is computed by this site from the paper’s per-state values (' +
@@ -106,7 +107,7 @@ export function PolicyWhatIf() {
             : ', as in Table 10.'}
         </p>
         {outside && (
-          <div className={styles.warning} role="alert" data-testid="policy-warning">
+          <div className={`${styles.warning} ${styles.oWarn}`} role="alert" data-testid="policy-warning">
             <b>Outside the paper’s model</b>
             <ul>
               {[...issues].map(([w, where]) => (
@@ -123,11 +124,11 @@ export function PolicyWhatIf() {
             </ul>
           </div>
         )}
-        <div className={styles.verdict} data-tone={tone} aria-live="polite" data-testid="policy-verdict">
+        <div className={`${styles.verdict} ${styles.oVerdict}`} data-tone={tone} aria-live="polite" data-testid="policy-verdict">
           {verdict}
         </div>
 
-        <div className={styles.text}>
+        <div className={`${styles.text} ${styles.oText}`}>
           <h3>Who wins, who loses</h3>
           <p data-testid="policy-winners">{res.winnersLosers}</p>
           <h3>When does this beat the base case?</h3>
@@ -137,7 +138,7 @@ export function PolicyWhatIf() {
       </div>
 
       <div className={styles.panel}>
-        <fieldset className={styles.group}>
+        <fieldset className={`${styles.group} ${styles.oPolicy}`}>
           <legend className={styles.legend}>Policy (one at a time)</legend>
           <div className={styles.seg}>
             {POLICIES.map((p) => (
@@ -196,24 +197,24 @@ export function PolicyWhatIf() {
                 </div>
                 <div className={styles.ledgerDetail}>
                   <span>
-                    Leavers in a pure equilibrium: <b>{o.leaversInPure ?? 'tie'}</b>
-                    {id !== 'base' && b.leaversInPure !== o.leaversInPure && (
+                    Leavers in a pure equilibrium: <b>{outside ? '—' : (o.leaversInPure ?? 'tie')}</b>
+                    {id !== 'base' && !outside && b.leaversInPure !== o.leaversInPure && (
                       <span className={styles.muted}> (base: {b.leaversInPure ?? 'tie'})</span>
                     )}
                   </span>
                   <span>
-                    Per fan: <b>{tuple(o.perFan)}</b>
+                    Per fan: <b>{outside ? '—' : tuple(o.perFan)}</b>
                   </span>
-                  {o.note && <span className={styles.muted}>{o.note}</span>}
+                  {o.note && !outside && <span className={styles.muted}>{o.note}</span>}
                 </div>
                 <div className={styles.ledgerSum}>
                   <span className={styles.muted}>Best sum{id !== 'base' ? ', base → policy' : ''}</span>
                   <span className={styles.big}>
-                    {id === 'base' ? fmt(o.bestSum) : `${fmt(b.bestSum)} → ${fmt(o.bestSum)}`}
+                    {id === 'base' ? fmt(o.bestSum) : outside ? `${fmt(b.bestSum)} → —` : `${fmt(b.bestSum)} → ${fmt(o.bestSum)}`}
                   </span>
                   {id !== 'base' && (
-                    <span className={styles.delta} data-sign={d > EPS ? 'pos' : d < -EPS ? 'neg' : undefined}>
-                      {Math.abs(d) < EPS ? 'no change' : `${signed(d)} for the crowd`}
+                    <span className={styles.delta} data-sign={outside ? undefined : d > EPS ? 'pos' : d < -EPS ? 'neg' : undefined}>
+                      {outside ? 'invalid: t not increasing' : Math.abs(d) < EPS ? 'no change' : `${signed(d)} for the crowd`}
                     </span>
                   )}
                 </div>
@@ -233,10 +234,10 @@ export function PolicyWhatIf() {
             <div key={kind} className={styles.barRow}>
               <span>{label}</span>
               <div className={styles.track} aria-hidden="true">
-                <div className={styles.fill} data-kind={kind} style={{ width: `${(Math.abs(value) / maxAbs) * 100}%` }} />
+                <div className={styles.fill} data-kind={kind} style={{ width: kind === 'policy' && outside ? '0%' : `${(Math.abs(value) / maxAbs) * 100}%` }} />
               </div>
               <span className={styles.barVal} data-testid={`policy-total-${kind}`}>
-                {fixed(value)}
+                {kind === 'policy' && outside ? '—' : fixed(value)}
               </span>
             </div>
           ))}
