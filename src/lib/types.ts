@@ -36,6 +36,12 @@ export interface GameParams {
   T: number;
   /** Early-traffic cost per leaver when k = 1, 2, 3 fans leave: [t(1), t(2), t(3)]. */
   t: readonly [number, number, number];
+  /**
+   * Optional §7 extension: post-game cost when 1, 2 or 3 fans stay, [T(1), T(2), T(3)]
+   * (paper: 2, 4, 6). When present it replaces the constant T in the stayer payoff;
+   * `T` is then only the nominal base value. Absent in the base model.
+   */
+  Tbystayers?: readonly [number, number, number];
 }
 
 /** Parameters shared by all states; V varies by state. */
@@ -129,6 +135,8 @@ export interface PolicyStateOutcome {
   bestSum: number;
   /** Per-fan payoffs in that outcome (sorted: leavers first). */
   perFan: Payoffs;
+  /** Optional caveat, e.g. that the per-fan numbers are expected values under a signal. */
+  note?: string;
 }
 
 export interface PolicyResult {

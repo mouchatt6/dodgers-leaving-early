@@ -14,6 +14,7 @@
 - paper-analyst, game-engine, stadium-artist in parallel.
 
 ## Phase 2 — Interactives + assembly: pending
+## Phase 2.5 — ai-design-check (new agent, user request): pending — runs after assembly, before QA
 ## Phase 3 — QA: pending
 ## Phase 4 — Fix loop: pending
 ## Phase 5 — Deploy: pending
@@ -21,3 +22,7 @@
 ### Phase 1 status (in progress)
 - Agents launched in parallel: game-engine (src/lib, tests/unit), paper-analyst (content/, src/data), stadium-artist (src/components/stadium, src/styles, app/dev/stadium).
 - Orchestrator pre-built shell: src/components/shell/{KeyboardShortcuts,InningNav,CopyButton,CodeBlock,Reveal}.tsx (not wired into page yet).
+- game-engine: DONE (70 tests passing); revising policy bestSum to pure-equilibrium reading.
+- paper-analyst: DONE, committed 1f849fe.
+- stadium-artist: running.
+- New agent .claude/agents/ai-design-check.md defined (user request).

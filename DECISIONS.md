@@ -26,3 +26,5 @@
 - Correlated-signal obedience check (−3 vs −5 when told to leave; a −5/−5 tie when told to stay, with uniformly chosen groups) is our derivation, labeled as such. Orchestrator verified it by hand.
 - `sabr` in refs.bib is not cited in main.tex, so it is left out of References.
 - Inning 3 reader-facing title: "Play it out: crowd and traffic".
+- Policy outcomes use the most beneficial PURE equilibrium per state (bestOver: 'pure'). Reason: §6 argues from pure equilibria ("a smaller increase leaves two leavers in a blowout and makes both worse off"), and this matches Table 10 at Δ = 1.5. Under 'all', a cap raise below 1 has a partly mixed (1,q,q) equilibrium with sum ≈ −11.37 that would contradict the paper's wording.
+- Added a 6th subagent `ai-design-check` (at the user's request, 2026-12-07): it audits generic AI-design tells and fixes them in the presentation layer. It runs after Phase 2 assembly and before qa-reviewer, and again after visual fixes in Phase 4.
