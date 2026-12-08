@@ -7,7 +7,7 @@ import { Reveal } from '@/components/shell/Reveal';
 import { CodeBlock } from '@/components/shell/CodeBlock';
 import { CopyButton } from '@/components/shell/CopyButton';
 import { ReferenceList } from '@/components/shell/MdxParts';
-import { INNINGS, APPENDIX, TITLE, SUBTITLE, BYLINE } from '@/data/sections';
+import { INNINGS, APPENDIX, BYLINE } from '@/data/sections';
 import { TLDR_BULLETS, TLDR_CAVEAT } from '@/data/tldr';
 import { CODE_LISTINGS } from '@/data/code-listings';
 import { BIBTEX, CITATION_TEXT } from '@/data/citation';
@@ -68,12 +68,6 @@ export default function Home() {
           <div className="hero__lede">
             <Hero />
           </div>
-          <p className="hero__byline">
-            <span className="hero__subtitle">
-              {TITLE}: {SUBTITLE}
-            </span>
-            <span>{BYLINE}</span>
-          </p>
           <p className="hero__actions">
             <a className="btn btn-primary" href="#figure-4">
               Play it out
