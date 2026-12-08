@@ -19,7 +19,7 @@ const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrai
 export const metadata: Metadata = {
   title: 'Leaving the Dodgers Game Early — A Game-Theoretic Model of Beating the Traffic',
   description:
-    'An interactive companion to our Math 167 (UCLA) paper: when should a third of the crowd leave in the 7th inning?',
+    'An interactive companion to our paper: when should a third of the crowd leave in the 7th inning?',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

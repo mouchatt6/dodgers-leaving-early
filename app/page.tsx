@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { HeroScene, TldrCard, InningHeader } from '@/components/stadium';
 import { KeyboardShortcuts } from '@/components/shell/KeyboardShortcuts';
 import { InningNav } from '@/components/shell/InningNav';
+import { Landing } from '@/components/shell/Landing';
 import { Reveal } from '@/components/shell/Reveal';
 import { CodeBlock } from '@/components/shell/CodeBlock';
 import { CopyButton } from '@/components/shell/CopyButton';
@@ -60,8 +61,10 @@ export default function Home() {
       <KeyboardShortcuts />
       <InningNav />
       <main id="top">
+        <Landing articleId="article-start" />
+        <div id="article-start" tabIndex={-1}>
         <HeroScene cycle>
-          <h1 className="hero__title">Bottom of the 7th.</h1>
+          <h2 className="hero__title">Bottom of the 7th.</h2>
           <div className="hero__lede">
             <Hero />
           </div>
@@ -80,6 +83,7 @@ export default function Home() {
             </a>
           </p>
         </HeroScene>
+        </div>
 
         <div className="article">
           <section id="tldr" className="article__tldr" aria-label="TL;DR" tabIndex={-1}>

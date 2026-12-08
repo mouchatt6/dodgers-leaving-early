@@ -155,3 +155,41 @@ section[tabindex='-1']:focus { outline: none; }
 .subpage-nav__tools { margin-left: auto; }
 /* The back link stays visible on phones (the article nav hides its home link there). */
 @media (max-width: 900px) { .inning-nav .inning-nav__back { display: inline; } }
+
+/* Landing (title page) */
+.landing {
+  position: relative;
+  min-height: calc(100svh - var(--nav-height));
+  display: grid; place-items: center;
+  padding: var(--sp-7) var(--sp-4) var(--sp-8);
+  text-align: center;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 64%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 22% 72%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 52% 88%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 6% 46%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 50% 115%, rgb(255 209 92 / 0.16), transparent 70%),
+    linear-gradient(180deg, var(--c-night-900) 0%, var(--c-night-800) 100%);
+}
+.landing__inner { max-width: 62rem; }
+.landing__title { margin: 0; text-wrap: balance; color: var(--c-white); font-family: var(--font-display); font-weight: 700; line-height: 1.05; }
+.landing__title-main { display: block; font-size: clamp(2.6rem, 6.5vw, 5.5rem); text-transform: uppercase; letter-spacing: 0.01em; }
+.landing__title-sub { display: block; margin-top: var(--sp-3); font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 600; }
+.landing__authors { text-wrap: balance; margin: var(--sp-6) 0 0; color: var(--c-light-400); font: 600 clamp(1.1rem, 2vw, 1.5rem) / 1.4 var(--font-ui); }
+.landing__date { margin: var(--sp-2) 0 0; color: var(--text-muted); font: 500 var(--fs-1) / 1.4 var(--font-ui); }
+.landing__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin-top: var(--sp-6); }
+.landing__btn { text-decoration: none; min-width: 11rem; justify-content: center; font-size: var(--fs-2); padding: var(--sp-3) var(--sp-5); }
+.landing__cue {
+  position: absolute; left: 50%; bottom: var(--sp-5); translate: -50% 0;
+  color: var(--text-muted); padding: var(--sp-2); border-radius: 50%;
+  animation: landing-cue 2.2s var(--ease-out) infinite;
+}
+.landing__cue:hover { color: var(--c-light-400); }
+@keyframes landing-cue { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(8px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .landing__cue { animation: none; } }
+#article-start:focus { outline: none; }
+/* Land flush under the sticky nav (html's scroll-padding adds 16px of breathing room meant for headings). */
+#article-start { scroll-margin-top: -16px; }
+.landing__name { white-space: nowrap; }

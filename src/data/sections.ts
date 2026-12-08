@@ -1,7 +1,9 @@
 export const TITLE = 'Leaving the Dodgers Game Early';
 export const SUBTITLE = 'A Game-Theoretic Model of Beating the Traffic';
-export const BYLINE =
-  'Moulik Chatterjee, Andrew Chen, Devansh Mishra · Math 167, UCLA · December 2026';
+/** Authors in the paper's title-page order. */
+export const AUTHORS = ['Moulik Chatterjee', 'Andrew Chen', 'Devansh Mishra'] as const;
+export const DATE = 'December 2026';
+export const BYLINE = `${AUTHORS.join(', ')} · ${DATE}`;
 
 export interface Inning {
   n: number;

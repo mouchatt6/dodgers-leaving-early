@@ -19,11 +19,12 @@ Checks: `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` ·
 | TypeScript | clean |
 | Vitest | **91/91** (every number in CLAUDE.md, Tables 7–10, §5.5–5.6, §7 extension, `paper-numbers.ts` cross-check, property tests, policy wording at Δ ∈ {0.5, 1, 1.5, 3}) |
 | `next build` (static export) | passes |
-| Playwright | 4/4 (article smoke, keyboard, simulation sub-page, article→sub-page link) |
+| Playwright | 5/5 (landing, article smoke, keyboard, simulation sub-page, article→sub-page link) |
 | External network requests (local `out/` and production) | none (fonts self-hosted, KaTeX rendered at build) |
 | QA | round 1: 0 Critical / 2 High (fixed). Round 2 verdict: **ready to present**; the follow-up fix pass closed the remaining Mediums. Details in `qa/REPORT.md` |
 
 ## What was built, per inning
+- **Landing (title page)**: full-screen title "Leaving the Dodgers Game Early: A Game-Theoretic Model of Beating the Traffic" in white, authors in gold (paper order), "December 2026" in grey; "Read the article" (smooth scroll into the article, with an animated scroll cue) and "Simulation" (to `/simulation/`).
 - **Hero ("Bottom of the 7th.")**: original night stadium with three colored sections, light towers and a scoreboard cycling close/ordinary/blowout (with a pause button). The byline and links to the simulation and the PDF sit under the title. A TL;DR card follows, worded with the abstract's hedges.
 - **1st — The setting**: capacity, parking, bus/no rail, with citations (§2.1); the related games and the bottleneck framing.
 - **2nd — The model**: players, strategies, parameters, the two payoff rules, and assumptions. Figure 1 (Table 2), Figure 2 (Table 3), Figure 3 (Table 4).
@@ -53,7 +54,7 @@ See `DECISIONS.md`. Highlights: kickoff answers (your PDF used as-is, the field 
 ## 15-minute demo script
 | Time | Where | What to do / say |
 |---|---|---|
-| 0:00–1:00 | Hero | Press `P` for presenter mode. "Bottom of the 7th: leave now or stay?" Let the scoreboard cycle once, then pause it. |
+| 0:00–1:00 | Landing → Hero | Show the title page, press `P` for presenter mode, click **Read the article**. "Bottom of the 7th: leave now or stay?" Let the scoreboard cycle once, then pause it. |
 | 1:00–2:00 | TL;DR | Scroll down; read the four findings aloud. |
 | 2:00–3:00 | `1` → 1st inning | 56,000 seats, ~16,000 cars, a bus but no rail; the early road is only empty if few use it. |
 | 3:00–5:00 | `2` → 2nd inning | Three players, each a third of the crowd. Stayer gets V − T, leaver gets −t(k). Point at Figure 2 and Figure 3 (V = 6/3/1, T = 6). |
