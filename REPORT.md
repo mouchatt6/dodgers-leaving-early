@@ -19,7 +19,7 @@ Checks: `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` ·
 | TypeScript | clean |
 | Vitest | **91/91** (every number in CLAUDE.md, Tables 7–10, §5.5–5.6, §7 extension, `paper-numbers.ts` cross-check, property tests, policy wording at Δ ∈ {0.5, 1, 1.5, 3}) |
 | `next build` (static export) | passes |
-| Playwright smoke | 2/2 locally **and against production** |
+| Playwright | 4/4 (article smoke, keyboard, simulation sub-page, article→sub-page link) |
 | External network requests (local `out/` and production) | none (fonts self-hosted, KaTeX rendered at build) |
 | QA | round 1: 0 Critical / 2 High (fixed). Round 2 verdict: **ready to present**; the follow-up fix pass closed the remaining Mediums. Details in `qa/REPORT.md` |
 
@@ -34,6 +34,7 @@ Checks: `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` ·
 - **7th — What the numbers do and don't claim**: order-only vs value-dependent results, where the parameters come from, how they would be calibrated (labeled as not done in the paper).
 - **8th — Conclusions**: follows §8's wording and hedges.
 - **9th — Questions from the press box**: FAQ (why three players, where V/T/t come from, why t(3) > T, more players, the repeated game).
+- **Simulation sub-page (`/simulation/`)**: the crowd and traffic simulation on its own full-width page, with a back link to the 3rd inning, PDF, presenter mode and the illustrative-numbers caveat. Linked from the nav ("Simulation") and under Figure 4; keys `1`–`9` jump back to that inning in the article.
 - **Appendix (Extra innings)**: stability with Figure 10 (the §5.5 Nash-map field recomputed as an SVG), the repeated game and grim trigger, regimes and general t, the correlated equilibrium, extensions (§7), the Python code (highlighted, copy buttons), references, and BibTeX with a copy button. Panels are closed by default and deep-linkable.
 - **Shell**: sticky linescore nav; keys `1`–`9` (innings), `A` (all appendix panels), `P` (presenter mode). Reduced-motion support, visible focus rings, works from 390px to 1920px.
 

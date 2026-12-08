@@ -54,6 +54,9 @@ export function InningNav() {
         ))}
       </ol>
       <div className="inning-nav__tools">
+        <a className="inning-nav__tool inning-nav__hide-presenter" href="simulation/">
+          Simulation
+        </a>
         <a className="inning-nav__tool inning-nav__hide-presenter" href="#appendix">
           Appendix
         </a>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 const PRESENTER_KEY = 'dodgers:presenter';
 
@@ -48,6 +49,7 @@ function openHashTarget() {
 
 /** Global keys: 1–9 jump to innings, A toggles appendix panels, P toggles presenter mode. */
 export function KeyboardShortcuts() {
+  const router = useRouter();
   useEffect(() => {
     try {
       if (sessionStorage.getItem(PRESENTER_KEY) === '1') setPresenter(true);
@@ -67,6 +69,10 @@ export function KeyboardShortcuts() {
           el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
           history.replaceState(null, '', `#inning-${e.key}`);
           el.focus({ preventScroll: true });
+        } else {
+          e.preventDefault();
+          // No innings on this page (the simulation sub-page): go to that inning in the article.
+          router.push(`/#inning-${e.key}`);
         }
       } else if (e.key === 'a' || e.key === 'A') {
         e.preventDefault();
@@ -81,6 +87,6 @@ export function KeyboardShortcuts() {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('hashchange', openHashTarget);
     };
-  }, []);
+  }, [router]);
   return null;
 }
