@@ -278,7 +278,7 @@ export function CrowdSim() {
             <div className={styles.slot}>
               <div className={styles.slotTop}>
                 <span>{STATE_LABELS[state]}</span>
-                <span>{p === null ? 'BOT 7' : p < FINAL_OUT ? 'TOP 8' : 'FINAL'}</span>
+                <span>{p === null ? 'BOTTOM 7' : p < FINAL_OUT ? 'TOP 8' : 'FINAL'}</span>
               </div>
               <div className={styles.slotMain}>{caption(p, k)}</div>
             </div>

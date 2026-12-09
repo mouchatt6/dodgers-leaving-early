@@ -207,13 +207,6 @@ section[tabindex='-1']:focus { outline: none; }
 .landing__date { margin: var(--sp-2) 0 0; color: var(--text-muted); font: 500 var(--fs-1) / 1.4 var(--font-ui); }
 .landing__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; margin-top: var(--sp-5); }
 .landing__btn { text-decoration: none; min-width: 11rem; justify-content: center; font-size: var(--fs-2); padding: var(--sp-3) var(--sp-5); }
-.landing__cue {
-  position: absolute; z-index: 1; left: 50%; bottom: clamp(6rem, 12vw, 12rem); translate: -50% 0;
-  color: var(--text-muted); padding: var(--sp-1); border-radius: 50%;
-  animation: landing-cue 2.2s var(--ease-out) infinite;
-}
-.landing__cue:hover { color: var(--c-light-400); }
-@keyframes landing-cue { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(8px); opacity: 1; } }
 
 /* Lights-on reveal (only while .landing--intro): sign warms up, then the sheen sweeps the lettering. */
 .landing--intro .landing__panel { animation: landing-warm 0.9s 0.6s ease-out backwards; }
@@ -224,7 +217,6 @@ section[tabindex='-1']:focus { outline: none; }
 @keyframes landing-text { from { opacity: 0.4; } }
 @keyframes landing-sheen { 0% { opacity: 0; transform: translateX(-100%); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) {
-  .landing__cue { animation: none; }
   .landing--intro .landing__panel, .landing--intro .landing__posts b, .landing--intro .landing__title, .landing--intro .landing__sheen { animation: none; }
 }
 @media (max-width: 520px) { .landing__posts i:nth-of-type(1) { left: 14%; } .landing__posts i:nth-of-type(2) { right: 14%; } .landing__btn { min-width: 9.5rem; } }
@@ -232,3 +224,8 @@ section[tabindex='-1']:focus { outline: none; }
 /* Land flush under the sticky nav (html's scroll-padding adds 16px of breathing room meant for headings). */
 #article-start { scroll-margin-top: -16px; }
 .landing__name { white-space: nowrap; }
+
+/* Scroll gate on the title page (see landingGate.ts). scrollbar-gutter keeps the layout from
+   shifting when the scrollbar disappears and comes back. */
+html { scrollbar-gutter: stable; }
+html.landing-locked, html.landing-locked body { overflow: hidden; overscroll-behavior: none; }

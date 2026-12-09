@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AUTHORS, DATE, SUBTITLE, TITLE } from '@/data/sections';
 import { LandingScene } from '@/components/stadium/LandingScene';
 import { smoothScrollTo } from './smoothScroll';
+import { lockLanding, unlockLanding } from './landingGate';
 
 const SEEN_KEY = 'landing-lit';
 
@@ -11,6 +12,15 @@ const SEEN_KEY = 'landing-lit';
 export function Landing({ articleId }: { articleId: string }) {
   // Server HTML starts "dark" (intro on); returning visitors and reduced-motion users skip it on mount.
   const [intro, setIntro] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Gate: a fresh visit to the top of "/" can't scroll past the landing until "Read the article".
+  // Deep links (e.g. /#inning-3 from the simulation page) are never gated.
+  useEffect(() => {
+    if (!sectionRef.current || window.location.hash || window.scrollY > 4) return;
+    lockLanding(sectionRef.current);
+    return unlockLanding;
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,13 +52,14 @@ export function Landing({ articleId }: { articleId: string }) {
     const target = document.getElementById(articleId);
     if (!target) return;
     e.preventDefault();
+    unlockLanding();
     smoothScrollTo(target, 1600);
     history.replaceState(null, '', `#${articleId}`);
     target.focus({ preventScroll: true });
   };
 
   return (
-    <section className={`landing${intro ? ' landing--intro' : ''}`} aria-labelledby="landing-title">
+    <section ref={sectionRef} className={`landing${intro ? ' landing--intro' : ''}`} aria-labelledby="landing-title">
       <LandingScene intro={intro} />
       <div className="landing__inner">
         <div className="landing__sign">
@@ -88,11 +99,6 @@ export function Landing({ articleId }: { articleId: string }) {
           </a>
         </div>
       </div>
-      <a className="landing__cue" href={`#${articleId}`} onClick={toArticle} aria-label="Scroll to the article">
-        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-          <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </a>
     </section>
   );
 }

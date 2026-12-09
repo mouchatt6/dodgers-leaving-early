@@ -19,12 +19,12 @@ Checks: `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` ·
 | TypeScript | clean |
 | Vitest | **91/91** (every number in CLAUDE.md, Tables 7–10, §5.5–5.6, §7 extension, `paper-numbers.ts` cross-check, property tests, policy wording at Δ ∈ {0.5, 1, 1.5, 3}) |
 | `next build` (static export) | passes |
-| Playwright | 5/5 (landing, article smoke, keyboard, simulation sub-page, article→sub-page link) |
+| Playwright | 8/8 (landing, scroll gate ×3, article smoke, keyboard, simulation sub-page, article→sub-page link) |
 | External network requests (local `out/` and production) | none (fonts self-hosted, KaTeX rendered at build) |
 | QA | round 1: 0 Critical / 2 High (fixed). Round 2 verdict: **ready to present**; the follow-up fix pass closed the remaining Mediums. Details in `qa/REPORT.md` |
 
 ## What was built, per inning
-- **Landing (title page)**: an original mid-century ribbed-blue sign carrying the title, a once-per-visit lights-on reveal (towers flicker on, gold sheen, stars), and a river of jammed taillights with one car cruising the empty early-exit lane. Full-screen title "Leaving the Dodgers Game Early: A Game-Theoretic Model of Beating the Traffic" in white, authors in gold (paper order), "December 2026" in grey; "Read the article" (a 1.6 s eased glide into the article, with an animated scroll cue) and "Simulation" (to `/simulation/`).
+- **Landing (title page)**: an original mid-century ribbed-blue sign carrying the title, a once-per-visit lights-on reveal (towers flicker on, gold sheen, stars), and a river of jammed taillights with one car cruising the empty early-exit lane. Full-screen title "Leaving the Dodgers Game Early: A Game-Theoretic Model of Beating the Traffic" in white, authors in gold (paper order), "December 2026" in grey; "Read the article" (a 1.6 s eased glide into the article; until it's clicked, the landing can't be scrolled past) and "Simulation" (to `/simulation/`).
 - **Hero ("Bottom of the 7th.")**: a broadcast-style linescore (AWAY/HOME, innings 1–9, R/H/E, B/S/O) cycling three illustrative games (SF, TOR, NYY at LAD); the home 7th and home runs glow gold; trademark disclaimer underneath. Original description:: original night stadium with three colored sections, light towers and a scoreboard cycling close/ordinary/blowout (with a pause button). The byline and links to the simulation and the PDF sit under the title. A TL;DR card follows, worded with the abstract's hedges.
 - **1st — The setting**: capacity, parking, bus/no rail, with citations (§2.1); the related games and the bottleneck framing.
 - **2nd — The model**: players, strategies, parameters, the two payoff rules, and assumptions. Figure 1 (Table 2), Figure 2 (Table 3), Figure 3 (Table 4).
