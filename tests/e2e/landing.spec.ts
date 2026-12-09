@@ -22,7 +22,7 @@ test('landing: title, authors, date and the two ways in', async ({ page }) => {
   await expect(buttons).toHaveText(['Read the article', 'Simulation']);
 
   await landing.getByRole('link', { name: 'Read the article' }).click();
-  await expect(page).toHaveURL(/#article-start$/);
+  await expect(page).not.toHaveURL(/#/); // the URL stays clean so a reload returns to the gated title page
   await expect
     .poll(() => page.evaluate(() => Math.round(document.getElementById('article-start')!.getBoundingClientRect().top)))
     .toBeLessThanOrEqual(60);

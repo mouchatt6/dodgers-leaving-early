@@ -3,6 +3,7 @@ import { Source_Serif_4, Barlow, Barlow_Condensed, JetBrains_Mono } from 'next/f
 import './globals.css';
 import '@/styles/components.css';
 import './page.css';
+import { LANDING_GATE_BOOT } from '@/components/shell/landingGate';
 
 // Long-form reading face for the article; ballpark-signage sans (Barlow) for controls and captions,
 // its condensed cut for headings and the scoreboard.
@@ -24,7 +25,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${barlow.variable} ${barlowCondensed.variable} ${jetbrains.variable}`}>
+    // suppressHydrationWarning: the gate script below may add `landing-locked` to <html> before React hydrates.
+    <html
+      lang="en"
+      className={`${serif.variable} ${barlow.variable} ${barlowCondensed.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Lock the title page before first paint, so a scroll during page load can't slip past it. */}
+        <script dangerouslySetInnerHTML={{ __html: LANDING_GATE_BOOT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -5,6 +5,14 @@
  * also opens the gate, so nothing is ever unreachable.
  */
 const LOCK_CLASS = 'landing-locked';
+
+/** Hashes that still mean "the title page" (no hash, or the page top). Any other hash is a deep link. */
+export function isLandingUrl(): boolean {
+  return window.location.pathname === '/' && (window.location.hash === '' || window.location.hash === '#top');
+}
+
+/** Inline <head> script: same test as isLandingUrl, applied before first paint. */
+export const LANDING_GATE_BOOT = `try{var h=location.hash;if(location.pathname==='/'&&(h===''||h==='#top'))document.documentElement.classList.add('${LOCK_CLASS}')}catch(e){}`;
 const SCROLL_KEYS = new Set([' ', 'Spacebar', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'End', 'Home']);
 
 let release: (() => void) | null = null;
@@ -19,7 +27,8 @@ export function isLandingLocked(): boolean {
 }
 
 export function unlockLanding(): void {
-  release?.();
+  if (release) release();
+  else document.documentElement.classList.remove(LOCK_CLASS); // boot-script lock not yet adopted
 }
 
 export function lockLanding(landing: HTMLElement): void {

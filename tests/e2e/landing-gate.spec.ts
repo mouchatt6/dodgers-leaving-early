@@ -45,3 +45,23 @@ test('landing gate: deep links and deliberate navigation are never blocked', asy
   await page.locator('.inning-nav').getByRole('link', { name: '2', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Math.round(document.getElementById('inning-2')!.getBoundingClientRect().top)), { timeout: 4000 }).toBeLessThan(200);
 });
+
+test('landing gate: scrolling during page load and after a reload is still blocked', async ({ page }) => {
+  // Wheel as early as possible, before the app hydrates.
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.mouse.move(700, 450);
+  await page.mouse.wheel(0, 1500);
+  await page.waitForTimeout(600);
+  expect(await scrollY(page)).toBe(0);
+
+  // Read the article, go back to the top, reload: the title page is gated again.
+  await page.getByRole('link', { name: 'Read the article' }).click();
+  await page.waitForTimeout(2200);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.reload();
+  await page.waitForTimeout(800);
+  await page.mouse.move(700, 450);
+  await page.mouse.wheel(0, 1500);
+  await page.waitForTimeout(600);
+  expect(await scrollY(page)).toBe(0);
+});

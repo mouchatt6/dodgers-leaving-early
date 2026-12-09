@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AUTHORS, DATE, SUBTITLE, TITLE } from '@/data/sections';
 import { LandingScene } from '@/components/stadium/LandingScene';
 import { smoothScrollTo } from './smoothScroll';
-import { lockLanding, unlockLanding } from './landingGate';
+import { isLandingUrl, lockLanding, unlockLanding } from './landingGate';
 
 const SEEN_KEY = 'landing-lit';
 
@@ -17,8 +17,14 @@ export function Landing({ articleId }: { articleId: string }) {
   // Gate: a fresh visit to the top of "/" can't scroll past the landing until "Read the article".
   // Deep links (e.g. /#inning-3 from the simulation page) are never gated.
   useEffect(() => {
-    if (!sectionRef.current || window.location.hash || window.scrollY > 4) return;
-    lockLanding(sectionRef.current);
+    const landing = sectionRef.current;
+    // The <head> boot script already locked a landing URL; here we attach the event guards, or lift the
+    // lock if the browser restored a position down in the article (e.g. reload mid-read).
+    if (!landing || !isLandingUrl() || window.scrollY > landing.offsetHeight / 2) {
+      unlockLanding();
+      return;
+    }
+    lockLanding(landing);
     return unlockLanding;
   }, []);
 
@@ -53,8 +59,8 @@ export function Landing({ articleId }: { articleId: string }) {
     if (!target) return;
     e.preventDefault();
     unlockLanding();
+    // No #article-start in the URL: a reload should land on the (gated) title page, not a half-gated state.
     smoothScrollTo(target, 1600);
-    history.replaceState(null, '', `#${articleId}`);
     target.focus({ preventScroll: true });
   };
 
