@@ -88,4 +88,4 @@ Team names and abbreviations on the hero scoreboard are trademarks of their resp
 
 ## Authors
 
-Moulik Chatterjee, Andrew Chen, Devansh Mishra · December 2026
+Moulik Chatterjee, Andrew Chen, and Devansh Mishra
