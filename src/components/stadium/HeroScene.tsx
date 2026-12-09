@@ -103,7 +103,7 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
           title="Illustrated night stadium during the bottom of the 7th inning; the center-field board reads bottom of the 7th"
           scoreboard={
             <div className={styles.board} aria-hidden="true">
-              <span className={styles.boardInning}>BOT 7</span>
+              <span className={styles.boardInning}>BOTTOM 7</span>
               <span className={styles.boardLabel}>{score.label}</span>
             </div>
           }

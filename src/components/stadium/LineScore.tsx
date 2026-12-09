@@ -91,7 +91,7 @@ export function LineScore({ state, className }: LineScoreProps) {
         </div>
       </div>
       <p className={styles.state} aria-hidden="true">
-        <span>BOT 7</span>
+        <span>BOTTOM 7</span>
         <span>{l.label}</span>
       </p>
     </div>

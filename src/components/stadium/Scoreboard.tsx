@@ -20,7 +20,7 @@ export interface ScoreboardProps {
   status?: string;
   /** Announce status changes to screen readers (role="status"). Off for decorative boards like the hero. */
   live?: boolean;
-  /** Inning marker, e.g. "BOT 7". */
+  /** Inning marker, e.g. "BOTTOM 7". */
   inning?: string;
   /** Digit cells per row so numbers align (default 2). */
   digits?: number;
