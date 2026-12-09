@@ -38,6 +38,12 @@ disagree, the paper wins; log the conflict in `DECISIONS.md`.
   "Dodger Stadium" appears only as a factual place name in text. All art is drawn
   from scratch. The three sections are "Section 1/2/3" (or "Field level / Loge /
   Top deck"), never team names.
+  Exception (user decision, 2026-12-09): the article hero's linescore scoreboard
+  may show team abbreviations (LAD home; SF / TOR / NYY away) and, only if
+  official files are supplied in `public/logos/`, team logos. Never hand-drawn
+  copies of logos. A trademark disclaimer must sit under that scoreboard and in
+  the site footer. Everything else stays original art (no script wordmark,
+  interlocking "LA", uniforms, mascots, players or stadium photos).
 - Respect `prefers-reduced-motion` (animations become instant state changes).
 - Presenter-friendly: optimize for 1920x1080 and 1440x900; works down to 390px wide.
   Keyboard: `1`–`9` jump to innings, `A` toggles all appendix panels, `P` presenter

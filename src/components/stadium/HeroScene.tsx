@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import type { ScoreState } from '@/lib/types';
-import { Scoreboard } from './Scoreboard';
+import { LineScore } from './LineScore';
+import { LINESCORES } from './linescores';
 import { Stadium, type CrowdState, type SectionState } from './Stadium';
 import styles from './HeroScene.module.css';
 
@@ -18,13 +19,6 @@ export interface HeroSceneProps {
 }
 
 const ORDER: readonly ScoreState[] = ['close', 'ordinary', 'blowout'];
-
-/** Illustrative scores for the scoreboard; not data from the paper. */
-const SCORES: Record<ScoreState, { home: number; away: number; label: string }> = {
-  close: { home: 4, away: 3, label: 'CLOSE GAME' },
-  ordinary: { home: 6, away: 3, label: 'ORDINARY GAME' },
-  blowout: { home: 11, away: 1, label: 'BLOWOUT' },
-};
 
 /** Which sections have started leaving in each state (1 / 2 leavers for ordinary / blowout). */
 const LEAVING: Record<ScoreState, readonly boolean[]> = {
@@ -46,7 +40,7 @@ const STARS = (() => {
   }));
 })();
 
-/** Full-viewport night hero: stars, glowing stadium, scoreboard reading the inning and score state. */
+/** Full-viewport night hero: stars, glowing stadium, linescore reading the inning and score state. */
 export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, className, children }: HeroSceneProps) {
   const reduced = useReducedMotion();
   const [cycled, setCycled] = useState<ScoreState>(state);
@@ -62,7 +56,7 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
   }, [cycling, cycleMs]);
 
   const current = cycle && !reduced ? cycled : state;
-  const score = SCORES[current];
+  const score = LINESCORES[current];
 
   const sections = useMemo(
     () =>
@@ -93,29 +87,25 @@ export function HeroScene({ state = 'ordinary', cycle = false, cycleMs = 4500, c
       <div className={styles.horizon} aria-hidden="true" />
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.content}>{children}</div>
-      <p className={styles.chip} aria-hidden="true">
-        <span>Bottom 7</span>
-        <span aria-hidden="true">·</span>
-        <span>{score.label.toLowerCase()}</span>
-      </p>
+      <div className={styles.linescore}>
+        <LineScore state={current} />
+        <p className={styles.disclaimer}>
+          Team names and abbreviations are trademarks of their respective owners and are used for illustration only. This
+          site is not affiliated with or endorsed by Major League Baseball or any club.
+        </p>
+      </div>
       <div className={styles.stage}>
         <Stadium
           bare
           showNotToScale
           notToScaleSize="compact"
           sections={sections}
-          title="Illustrated night stadium during the bottom of the 7th inning; the scoreboard shows a game score that changes between close, ordinary and blowout states"
+          title="Illustrated night stadium during the bottom of the 7th inning; the center-field board reads bottom of the 7th"
           scoreboard={
-            <Scoreboard
-              live={false}
-              inning="BOT 7"
-              rows={[
-                { label: 'Home', value: score.home, color: 'var(--c-royal-400)' },
-                { label: 'Visitors', value: score.away, color: 'var(--c-white)' },
-              ]}
-              status={score.label}
-              digits={2}
-            />
+            <div className={styles.board} aria-hidden="true">
+              <span className={styles.boardInning}>BOT 7</span>
+              <span className={styles.boardLabel}>{score.label}</span>
+            </div>
           }
         />
       </div>

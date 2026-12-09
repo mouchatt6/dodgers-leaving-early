@@ -10,6 +10,7 @@ import { ReferenceList } from '@/components/shell/MdxParts';
 import { INNINGS, APPENDIX, BYLINE } from '@/data/sections';
 import { TLDR_BULLETS, TLDR_CAVEAT } from '@/data/tldr';
 import { CODE_LISTINGS } from '@/data/code-listings';
+import { ORIGINALITY_NOTE, TRADEMARK_NOTICE } from '@/data/legal';
 import { BIBTEX, CITATION_TEXT } from '@/data/citation';
 
 import Hero from '@content/hero.mdx';
@@ -148,10 +149,8 @@ export default function Home() {
       </main>
       <footer className="site-footer">
         <p>{BYLINE}</p>
-        <p className="site-footer__fine">
-          An independent student project. All illustrations are original; no team or league marks are used. &ldquo;Dodger Stadium&rdquo; is used only as a
-          place name.
-        </p>
+        <p className="site-footer__fine">{ORIGINALITY_NOTE}</p>
+        <p className="site-footer__fine">{TRADEMARK_NOTICE}</p>
         <p className="site-footer__keys">
           Keys: <kbd>1</kbd>–<kbd>9</kbd> innings · <kbd>A</kbd> appendix · <kbd>P</kbd> presenter mode
         </p>

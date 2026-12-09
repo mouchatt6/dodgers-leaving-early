@@ -4,6 +4,7 @@ import { Callout } from '@/components/stadium';
 import { KeyboardShortcuts } from '@/components/shell/KeyboardShortcuts';
 import { SubpageHeader } from '@/components/shell/SubpageHeader';
 import { BYLINE, TITLE } from '@/data/sections';
+import { ORIGINALITY_NOTE, TRADEMARK_NOTICE } from '@/data/legal';
 import { PAPER_MODEL } from '@/lib/game';
 import { fmt } from '@/components/figures/format';
 
@@ -49,6 +50,8 @@ export default function SimulationPage() {
       </main>
       <footer className="site-footer">
         <p>{BYLINE}</p>
+        <p className="site-footer__fine">{ORIGINALITY_NOTE}</p>
+        <p className="site-footer__fine">{TRADEMARK_NOTICE}</p>
       </footer>
     </>
   );

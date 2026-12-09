@@ -8,6 +8,8 @@ export { Scoreboard } from './Scoreboard';
 export type { ScoreboardProps, ScoreboardRow } from './Scoreboard';
 export { InningHeader, FigureFrame, TldrCard, Callout } from './Editorial';
 export type { InningHeaderProps, FigureFrameProps, TldrCardProps, CalloutProps } from './Editorial';
+export { LineScore } from './LineScore';
+export type { LineScoreProps } from './LineScore';
 export { HeroScene } from './HeroScene';
 export type { HeroSceneProps } from './HeroScene';
 export {

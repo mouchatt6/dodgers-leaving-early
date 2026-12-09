@@ -1,0 +1,174 @@
+.ribbon {
+  width: 100%;
+  border-radius: var(--r-2, 10px);
+  border: 2px solid #26407f;
+  background: linear-gradient(180deg, #0b0f1c, #05070f);
+  box-shadow: 0 0 0 1px #000, 0 10px 30px rgb(0 0 0 / 0.5);
+  color: #fff;
+}
+
+.scroll {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding: clamp(0.4rem, 1vw, 0.9rem) clamp(0.5rem, 1.5vw, 1.1rem);
+  overflow-x: auto;
+}
+
+.table {
+  flex: 1 1 auto;
+  border-collapse: separate;
+  border-spacing: clamp(2px, 0.4vw, 5px);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  min-width: 440px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.head {
+  position: relative;
+  padding: 0.1em 0;
+  font-weight: 600;
+  font-size: clamp(0.7rem, 1.4vw, 1.05rem);
+  letter-spacing: 0.08em;
+  color: #9fb3e6;
+  text-align: center;
+}
+
+.headTotal { color: #fff; }
+.headLive { color: var(--c-segment-on); }
+
+.marker {
+  position: absolute;
+  top: -0.75em;
+  left: 0;
+  right: 0;
+  font-size: 0.8em;
+  line-height: 1;
+  color: var(--c-segment-on);
+  text-shadow: 0 0 6px rgb(255 209 92 / 0.9);
+}
+
+.corner { width: clamp(5.5rem, 14vw, 9.5rem); }
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-right: 0.4em;
+  font-weight: 600;
+  text-align: left;
+}
+
+.role {
+  font-size: clamp(0.6rem, 1.1vw, 0.85rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb3e6;
+  min-width: 2.7em;
+}
+
+.chip {
+  display: inline-block;
+  min-width: 3.2em;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.9rem, 1.9vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.cell {
+  min-width: 1.9em;
+  padding: 0.05em 0.2em;
+  border-radius: 3px;
+  text-align: center;
+  font-size: clamp(1.05rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--c-segment-on);
+  background: #0d1428;
+  text-shadow: 0 0 6px rgb(255 209 92 / 0.45);
+}
+
+.total { color: #fff; background: #131c38; text-shadow: 0 0 6px rgb(255 255 255 / 0.35); }
+
+.live {
+  color: #fff4cf;
+  background: #4a3600;
+  box-shadow: 0 0 0 1px var(--c-segment-on), 0 0 14px rgb(255 209 92 / 0.65);
+  text-shadow: 0 0 8px rgb(255 209 92 / 1);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35em;
+  padding-left: clamp(0.5rem, 1.5vw, 1.1rem);
+  border-left: 1px solid #26407f;
+}
+
+.lampRow { display: flex; align-items: center; gap: 0.6em; }
+
+.lampLabel {
+  width: 1em;
+  font: 700 clamp(0.75rem, 1.4vw, 1.05rem) var(--font-display);
+  color: #9fb3e6;
+}
+
+.lamps { display: inline-flex; gap: 0.35em; }
+
+.lamp {
+  width: clamp(0.65rem, 1.3vw, 1rem);
+  height: clamp(0.65rem, 1.3vw, 1rem);
+  border-radius: 50%;
+  background: #1a2138;
+  box-shadow: inset 0 0 0 1px #2c3658;
+}
+
+.ball { background: #35d07f; box-shadow: 0 0 8px #35d07f; }
+.strike { background: #ffd15c; box-shadow: 0 0 8px #ffd15c; }
+.out { background: #ff4a3d; box-shadow: 0 0 8px #ff4a3d; }
+
+.state {
+  display: none;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.25rem 0.7rem 0.45rem;
+  font: 600 0.8rem var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-segment-on);
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--c-segment-on), 0 0 8px rgb(255 209 92 / 0.45); }
+  50% { box-shadow: 0 0 0 1px var(--c-segment-on), 0 0 18px rgb(255 209 92 / 0.85); }
+}
+
+@media (max-width: 640px) {
+  .state { display: flex; }
+  .table { min-width: 0; }
+  .corner { width: 4rem; }
+  .role { display: none; }
+  .chip { min-width: 2.6em; padding: 0.1em 0.3em; }
+  .cell { min-width: 1.3em; padding: 0.05em 0.1em; }
+  .scroll { flex-direction: column; padding: 0.5rem 0.4rem 0.35rem; gap: 0.35rem; }
+  .count { flex-direction: row; justify-content: space-around; padding: 0.35rem 0 0; border-left: 0; border-top: 1px solid #26407f; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live { animation: none; }
+}

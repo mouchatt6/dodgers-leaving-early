@@ -1,28 +1,75 @@
 'use client';
 
-import { useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { AUTHORS, DATE, SUBTITLE, TITLE } from '@/data/sections';
+import { LandingScene } from '@/components/stadium/LandingScene';
+import { smoothScrollTo } from './smoothScroll';
 
-/** Full-screen title page: title, authors, date, and the two ways in. */
+const SEEN_KEY = 'landing-lit';
+
+/** Full-screen title page: Googie-style stadium sign, lights-on reveal, taillight river, authors and the two ways in. */
 export function Landing({ articleId }: { articleId: string }) {
-  const reduce = useReducedMotion();
+  // Server HTML starts "dark" (intro on); returning visitors and reduced-motion users skip it on mount.
+  const [intro, setIntro] = useState(true);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === '1';
+      sessionStorage.setItem(SEEN_KEY, '1');
+    } catch {
+      /* storage unavailable: play the reveal */
+    }
+    if (reduced || seen) {
+      // sessionStorage is only readable after mount, so the skip decision has to be made in an effect
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIntro(false);
+      return;
+    }
+    const end = () => setIntro(false);
+    const timer = window.setTimeout(end, 2700);
+    window.addEventListener('pointerdown', end, { once: true });
+    window.addEventListener('keydown', end, { once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', end);
+      window.removeEventListener('keydown', end);
+    };
+  }, []);
 
   const toArticle = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById(articleId);
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    smoothScrollTo(target, 1600);
     history.replaceState(null, '', `#${articleId}`);
     target.focus({ preventScroll: true });
   };
 
   return (
-    <section className="landing" aria-labelledby="landing-title">
+    <section className={`landing${intro ? ' landing--intro' : ''}`} aria-labelledby="landing-title">
+      <LandingScene intro={intro} />
       <div className="landing__inner">
-        <h1 id="landing-title" className="landing__title">
-          <span className="landing__title-main">{TITLE}:</span>{' '}
-          <span className="landing__title-sub">{SUBTITLE}</span>
-        </h1>
+        <div className="landing__sign">
+          <div className="landing__frame-glow">
+            <div className="landing__frame">
+              <div className="landing__panel">
+                <h1 id="landing-title" className="landing__title">
+                  <span className="landing__title-main">{TITLE}:</span>{' '}
+                  <span className="landing__title-sub">{SUBTITLE}</span>
+                </h1>
+                <div className="landing__sheen" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+          <div className="landing__posts" aria-hidden="true">
+            <i />
+            <i />
+            <b />
+            <b />
+          </div>
+        </div>
         <p className="landing__authors">
           {AUTHORS.map((name, i) => (
             <span key={name}>

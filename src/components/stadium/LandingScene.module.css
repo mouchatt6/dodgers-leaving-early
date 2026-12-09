@@ -1,0 +1,53 @@
+/* Landing backdrop: stars, light-tower banks and the taillight river. Transforms/opacity only. */
+.scene { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.stars { position: absolute; inset: 0 0 30% 0; width: 100%; height: 70%; }
+.star { fill: #fff; }
+.starsIn { animation: starsIn 0.7s 1.9s ease-out backwards; }
+@keyframes starsIn { from { opacity: 0; } }
+.twinkle { animation: twinkle 5s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* overflow visible so the glow isn't clipped to the viewBox */
+.towers { overflow: visible; position: absolute; top: 3%; height: clamp(190px, 50%, 470px); aspect-ratio: 300 / 400; }
+.towersL { left: clamp(0px, 2vw, 60px); }
+.towersR { right: clamp(0px, 2vw, 60px); }
+.pole { fill: #1b2750; }
+.lampFrame { fill: #0e1736; stroke: #2b3a70; stroke-width: 2; }
+.lamp { fill: var(--c-light-300); }
+.glow { fill: url(#lt-glow); }
+.beam { fill: url(#lt-beam); }
+
+/* Each bank flickers on in turn (the --d delay), then stays lit. */
+.bank { opacity: 1; }
+.intro .bank { animation: bankOn 0.55s var(--d, 0s) steps(1, end) backwards; }
+@keyframes bankOn {
+  0% { opacity: 0.06; }
+  18% { opacity: 0.9; }
+  30% { opacity: 0.1; }
+  48% { opacity: 1; }
+  60% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+/* ---- Taillight river ---- */
+.road { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(96px, 11.5vw, 230px); }
+.crawl { animation: crawl 110s linear infinite; }
+.crawlB { animation-duration: 140s; }
+.crawlC { animation-duration: 95s; }
+/* Below 1600px the sign would cover the inner towers, so show one tower per side. */
+@media (max-width: 1600px) { .inner { display: none; } }
+@keyframes crawl { to { transform: translateX(800px); } }
+.cruise { animation: cruise 7s linear infinite; transform: translateX(-120px); }
+@keyframes cruise {
+  0% { transform: translateX(-120px); }
+  62%, 100% { transform: translateX(1720px); }
+}
+.tail { fill: var(--c-brake-500); }
+.tailGlow { fill: url(#lt-red); }
+.body { fill: #0c1636; }
+
+@media (prefers-reduced-motion: reduce) {
+  .crawl, .crawlB, .crawlC, .cruise, .twinkle, .starsIn, .intro .bank { animation: none; }
+  .cruise { transform: translateX(1000px); }
+}
