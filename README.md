@@ -1,4 +1,4 @@
-# Leaving the Dodgers Game Early
+# Leaving the Dodgers Game Early - Math 167 Final Paper
 
 **A Game-Theoretic Model of Beating the Traffic**: an interactive companion to our final paper.
 
